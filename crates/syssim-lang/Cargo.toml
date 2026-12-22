@@ -1,0 +1,7 @@
+[package]
+name="syssim-lang"
+version="1.4.0-rc.1"
+edition="2021"
+[dependencies]
+syssim-catalog={path="../syssim-catalog"}
+syssim-ir={path="../syssim-ir"}

@@ -1,0 +1,12 @@
+profile observed {
+  provenance: "telemetry_ingested"
+  # Async orders -> events_queue
+  # Sync edge -> orders
+  # Sync orders -> cache
+  # Sync orders -> db
+  endpoint /order {
+    cpu_cost: 290us payload_in: 1024B payload_out: 2048B
+    redis_ops: 1 db_reads: 1 db_writes: 1
+  }
+  usl orders { alpha: 0.002000000239 beta: 0.000009999994 r_squared: 1.00000000 }
+}

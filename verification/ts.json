@@ -1,0 +1,3941 @@
+[
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2499750
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 0,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108473720832
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 34
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 1,
+    "rps": 10000,
+    "p99_us": 710,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108473761792
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 176
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500250
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 2,
+    "rps": 10000,
+    "p99_us": 709,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108473802752
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 35
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 3,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108473849856
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 164
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 4,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108473876480
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 23
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 5,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108473923584
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 174
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2499750
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 6,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108473962496
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 30
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500250
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 7,
+    "rps": 10000,
+    "p99_us": 710,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108473993216
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 167
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 8,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474040320
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 178
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 9,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474071040
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 25
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 10,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474114048
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 30
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2499750
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 11,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474144768
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 33
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500250
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 12,
+    "rps": 10000,
+    "p99_us": 713,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474214400
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 165
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 13,
+    "rps": 10000,
+    "p99_us": 714,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474269696
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 37
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 14,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474302464
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 58
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 15,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474351616
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 36
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 16,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474386432
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 186
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 17,
+    "rps": 10000,
+    "p99_us": 709,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474402816
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 25
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 18,
+    "rps": 10000,
+    "p99_us": 710,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474427392
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 34
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 19,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474472448
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 27
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      4
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      5,
+      0
+    ],
+    "sec": 20,
+    "rps": 10000,
+    "p99_us": 807,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474669056
+    ],
+    "db_pool_pct": 5,
+    "repl_lag_us": 118
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      5,
+      0
+    ],
+    "sec": 21,
+    "rps": 10000,
+    "p99_us": 810,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474669056
+    ],
+    "db_pool_pct": 5,
+    "repl_lag_us": 125
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      5,
+      0
+    ],
+    "sec": 22,
+    "rps": 10000,
+    "p99_us": 810,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474669056
+    ],
+    "db_pool_pct": 5,
+    "repl_lag_us": 125
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      5,
+      0
+    ],
+    "sec": 23,
+    "rps": 10000,
+    "p99_us": 810,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474669056
+    ],
+    "db_pool_pct": 5,
+    "repl_lag_us": 131
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      5,
+      0
+    ],
+    "sec": 24,
+    "rps": 10000,
+    "p99_us": 809,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474669056
+    ],
+    "db_pool_pct": 5,
+    "repl_lag_us": 121
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 25,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474515456
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 60
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 26,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474546176
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 32
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2499750
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 27,
+    "rps": 10000,
+    "p99_us": 710,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474583040
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 28
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500250
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 28,
+    "rps": 10000,
+    "p99_us": 713,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474642432
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 157
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2499750
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 29,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474677248
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 28
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500250
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 30,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474730496
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 179
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 31,
+    "rps": 10000,
+    "p99_us": 708,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474755072
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 38
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 32,
+    "rps": 10000,
+    "p99_us": 713,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474802176
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 35
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 33,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474859520
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 34
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 34,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474910720
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 164
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2499750
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 35,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108474961920
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 32
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 36,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108475009024
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 173
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500250
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 37,
+    "rps": 10000,
+    "p99_us": 710,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108475037696
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 187
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 38,
+    "rps": 10000,
+    "p99_us": 713,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108475088896
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 173
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 39,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108475119616
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 30
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 40,
+    "rps": 10000,
+    "p99_us": 714,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108475170816
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 186
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 41,
+    "rps": 10000,
+    "p99_us": 713,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108475222016
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 179
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 42,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108475267072
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 36
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 43,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108475318272
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 35
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 44,
+    "rps": 10000,
+    "p99_us": 710,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108475348992
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 174
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2499750
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 45,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108475398144
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 33
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 46,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108475449344
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 30
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500250
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 47,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108475492352
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 30
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2499750
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 48,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108475531264
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 36
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500250
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 49,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108475576320
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 157
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      11
+    ],
+    "host_cpu_us": [
+      112925
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      20,
+      0,
+      1,
+      1
+    ],
+    "sec": 50,
+    "rps": 10000,
+    "p99_us": 41119,
+    "error_rate_bps": 9999,
+    "host_ram_bytes": [
+      108502308864
+    ],
+    "db_pool_pct": 1,
+    "repl_lag_us": 9
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "host_cpu_us": [
+      500
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sec": 51,
+    "rps": 10000,
+    "p99_us": 0,
+    "error_rate_bps": 10000,
+    "host_ram_bytes": [
+      108475969536
+    ],
+    "db_pool_pct": 0,
+    "repl_lag_us": 0
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "host_cpu_us": [
+      500
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sec": 52,
+    "rps": 10000,
+    "p99_us": 0,
+    "error_rate_bps": 10000,
+    "host_ram_bytes": [
+      108475973632
+    ],
+    "db_pool_pct": 0,
+    "repl_lag_us": 0
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "host_cpu_us": [
+      750
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sec": 53,
+    "rps": 10000,
+    "p99_us": 0,
+    "error_rate_bps": 10000,
+    "host_ram_bytes": [
+      108475979776
+    ],
+    "db_pool_pct": 0,
+    "repl_lag_us": 0
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "host_cpu_us": [
+      500
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      0,
+      0
+    ],
+    "sec": 54,
+    "rps": 10000,
+    "p99_us": 0,
+    "error_rate_bps": 10000,
+    "host_ram_bytes": [
+      108475983872
+    ],
+    "db_pool_pct": 0,
+    "repl_lag_us": 0
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      1789250
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 55,
+    "rps": 10000,
+    "p99_us": 707,
+    "error_rate_bps": 2844,
+    "host_ram_bytes": [
+      108476534784
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 24
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2499750
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 56,
+    "rps": 10000,
+    "p99_us": 710,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108476575744
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 28
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500250
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 57,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108476631040
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 176
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 58,
+    "rps": 10000,
+    "p99_us": 710,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108476669952
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 32
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2499750
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 59,
+    "rps": 10000,
+    "p99_us": 710,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108476715008
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 34
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500250
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 60,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108476780544
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 27
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 61,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108476803072
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 33
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 62,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108476844032
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 33
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 63,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108476901376
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 164
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 64,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108476940288
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 36
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 65,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108476975104
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 36
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 66,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477024256
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 181
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 67,
+    "rps": 10000,
+    "p99_us": 710,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477046784
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 29
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2499750
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 68,
+    "rps": 10000,
+    "p99_us": 709,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477081600
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 32
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500250
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 69,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477124608
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 58
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2499750
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 70,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477161472
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 176
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500250
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 71,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477210624
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 34
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 72,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477251584
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 172
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2499750
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 73,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477290496
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 29
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 74,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477335552
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 31
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500250
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 75,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477399040
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 32
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 76,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477458432
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 34
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 77,
+    "rps": 10000,
+    "p99_us": 710,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477505536
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 155
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 78,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477542400
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 37
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 79,
+    "rps": 10000,
+    "p99_us": 710,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477575168
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 28
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 80,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477614080
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 32
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 81,
+    "rps": 10000,
+    "p99_us": 710,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477652992
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 35
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 82,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477696000
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 31
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 83,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477734912
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 32
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 84,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477784064
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 160
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 85,
+    "rps": 10000,
+    "p99_us": 709,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477816832
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 38
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 86,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477865984
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 36
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2499750
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 87,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477913088
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 35
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500250
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 88,
+    "rps": 10000,
+    "p99_us": 710,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477947904
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 158
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 89,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108477990912
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 38
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2499750
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 90,
+    "rps": 10000,
+    "p99_us": 713,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108478042112
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 172
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 91,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108478076928
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 162
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500250
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 92,
+    "rps": 10000,
+    "p99_us": 710,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108478115840
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 35
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 93,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108478169088
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 33
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 94,
+    "rps": 10000,
+    "p99_us": 713,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108478216192
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 35
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2499750
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 95,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108478259200
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 31
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 96,
+    "rps": 10000,
+    "p99_us": 714,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108478320640
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 35
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 97,
+    "rps": 10000,
+    "p99_us": 711,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108478353408
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 21
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500250
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 98,
+    "rps": 10000,
+    "p99_us": 712,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108478398464
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 173
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      2500000
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      20,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 99,
+    "rps": 10000,
+    "p99_us": 710,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108478443520
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 180
+  },
+  {
+    "consumer_lag": [
+      0,
+      0,
+      0,
+      0,
+      3
+    ],
+    "host_cpu_us": [
+      0
+    ],
+    "active_replicas": [
+      0,
+      4,
+      0,
+      0,
+      0
+    ],
+    "failover_requests": 0,
+    "host_swap_bytes": [
+      0
+    ],
+    "node_load_pct": [
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    "sec": 100,
+    "rps": 0,
+    "p99_us": 716,
+    "error_rate_bps": 0,
+    "host_ram_bytes": [
+      108478312448
+    ],
+    "db_pool_pct": 2,
+    "repl_lag_us": 9
+  }
+]

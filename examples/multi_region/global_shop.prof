@@ -1,0 +1,1 @@
+profile shop { endpoint /buy { cpu_cost: 3ms } }

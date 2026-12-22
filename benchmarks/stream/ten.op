@@ -1,0 +1,1 @@
+scenario stream { seed: 42 duration: 100s workload /api constant 100000rps assert error_rate == 0% assert p99 < 5ms }

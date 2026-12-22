@@ -1,0 +1,28 @@
+{
+  "changes": [
+    {
+      "declared": {
+        "duration_us": 400000,
+        "enabled": true,
+        "limit": 2048,
+        "threshold_bps": 4000
+      },
+      "kind": "CIRCUIT_BREAKER_DRIFT",
+      "node": "edge",
+      "observed": {
+        "duration_us": 400000,
+        "enabled": true,
+        "limit": 2048,
+        "threshold_bps": 2500
+      },
+      "source": "compose"
+    },
+    {
+      "declared": 4,
+      "kind": "REPLICA_DRIFT",
+      "node": "orders",
+      "observed": 5,
+      "source": "compose"
+    }
+  ]
+}

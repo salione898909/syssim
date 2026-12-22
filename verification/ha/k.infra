@@ -1,0 +1,18 @@
+cluster imported {
+  host imported_host { ram: 11811160064B }
+  node cache redis on imported_host { maxmemory: 2147483648B eviction_lru: true }
+  node edge gateway on imported_host { timeout: 250000us max_rps: 2048rps max_requests: 2048 circuit_breaker: true cb_err_threshold: 40% cb_open_duration: 400000us }
+  node events-queue queue on imported_host {  }
+  node orders service on imported_host { image: "ghcr.io/syssim-app/orders:latest" replicas: 4 base_mem: 268435456B min_replicas: 2 max_retries: 3 timeout: 40ms }
+  node postgres-primary postgres on imported_host { primary_count: 1 replica_count: 2 pool_max: 80 }
+  link imported_link_0 edge -> orders {}
+  link imported_link_1 orders -> cache {}
+  link imported_link_2 orders -> events-queue {}
+  link imported_link_3 orders -> postgres-primary {}
+  route / {
+    edge -> orders
+    orders -> cache
+    async orders -> events-queue
+    on_miss orders -> postgres-primary
+  }
+}

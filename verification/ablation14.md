@@ -1,0 +1,9 @@
+# Drift diagnosis
+
+These are hypotheses. Change one parameter per experiment and validate on fresh holdouts.
+
+- **Cache offline · CACHE_OFFLINE_TIMEOUT_DRIFT** Median p50/p95/p99 and error offsets (observed minus predicted over observed) 22.5%, 16.8%, 13.6%, 16.4%. A stopped Redis client still pays DNS/TCP/DialTimeout before DB fallback. Measure healthy misses and stopped-cache calls at 1 RPS and set offline_latency on the redis node.
+
+- **Cache offline · BASELINE_OFFSET_DRIFT** Median p50/p95/p99 and error offsets (observed minus predicted over observed) 22.5%, 16.8%, 13.6%, 16.4%. Scale profile cpu_cost by measured/predicted p50 after subtracting link latency.
+
+- **Capacity · WITHIN_GRID_RESOLUTION** Absolute difference 0 RPS at ±25 RPS. Use a finer grid before changing the model.

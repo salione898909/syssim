@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SysSim Studio v0.4</title><link rel="icon" href="data:,"><style>/*STYLE*/</style></head>
+<body>
+<header>
+ <div class="brand"><svg width="31" height="34" viewBox="0 0 32 34" fill="none" stroke="#59e7ce" stroke-width="3.4" stroke-linejoin="round"><path d="M2 10 16 2l14 8-14 8zM2 17l14 8 14-8M2 24l14 8 14-8"/></svg> SysSim <span>Studio</span></div>
+ <div class="preset"><i data-i="folder"></i><select aria-label="Preset" id="preset"><option value="flash_sale">Flash sale</option><option value="compound">Fault lab</option><option value="windows">Traffic windows</option><option value="oom_stress">OOM stress</option><option value="fullstack_vite_go_kafka">Fullstack Vite Go Kafka</option><option value="polyglot_microservices">Polyglot Microservices</option><option value="edge_ai_realtime">Edge Ai Realtime</option><option value="real_world/ecommerce_payments">Ecommerce Payments</option><option value="real_world/ai_inference_pipeline">Ai Inference Pipeline</option><option value="real_world/fintech_ledger">Fintech Ledger</option></select></div>
+ <div class="spacer"></div>
+ <div id="engine"><b></b> v0.4 · local</div>
+ <button id="ingest"><i data-i="folder"></i> Ingest telemetry</button>
+ <button id="export"><i data-i="export"></i> Export IaC</button>
+ <button id="run" class="primary"><i data-i="play"></i><span>Run simulation</span></button>
+</header>
+<main>
+<aside>
+ <div class="title"><i data-i="code"></i> Source editor<div class="spacer"></div><button class="flat" id="import">Import</button><button class="flat" id="compare">Compare</button><button class="flat" id="reset" title="Restore preset" aria-label="Restore preset"><i data-i="reset"></i></button></div>
+ <nav id="tabs"><button data-tab="0">.infra</button><button data-tab="1">.prof</button><button data-tab="2">.op</button></nav>
+ <div id="editor"><pre id="syntax"></pre><textarea id="code" aria-label="Source" spellcheck="false" autocapitalize="off" wrap="off"></textarea></div>
+ <button id="diagnostic"></button>
+ <div id="editorFoot"><span id="file"></span><span class="spacer"></span><span id="pos"></span></div>
+</aside>
+<section id="stage">
+ <div class="heading"><h1>Simulation overview</h1><span id="confidence" class="mono"></span><span id="status">Loading engine</span><div class="spacer"></div><span class="mono" id="seed"></span></div>
+ <div id="metrics"></div>
+ <article id="topology">
+  <div class="title"><i data-i="graph"></i> Topology<select id="layout" aria-label="Architecture view"><option value="route">Route</option><option value="logical">Five layers</option><option value="host">Machines</option></select><div class="spacer"></div><div class="keys"><span>Sync</span><span>On miss</span><span>Async</span></div><button class="flat" id="expand" title="Expand topology" aria-label="Expand topology"><i data-i="expand"></i></button></div>
+  <div id="hop" aria-live="polite"></div><div id="grid"><svg id="graph" role="img" aria-label="Infrastructure topology"></svg></div>
+  <div id="replay"><div class="row"><button class="circle" id="play" aria-label="Play or pause"><i data-i="play"></i></button><strong>Replay</strong><span id="clock" class="mono"></span><div class="spacer"></div><span id="fault"></span></div>
+   <div id="track"><div id="zones"></div><input type="range" id="time" min="0" max="99" value="0" aria-label="Replay second"></div><div id="ticks"></div>
+  </div>
+ </article>
+ <div id="teleTitle" class="heading"><h2>Telemetry</h2><span class="mono">1s buckets</span><div class="spacer"></div><button id="blast"><i data-i="graph"></i> Blast radius</button><button id="hunt"><i data-i="target"></i> Hunt faults</button><button id="opt"><i data-i="spark"></i> Cost &amp; optimize</button></div>
+ <div id="plots"></div>
+</section>
+</main>
+<dialog id="modal"><div class="title"><strong id="modalTitle"></strong><div class="spacer"></div><button class="flat" id="close" aria-label="Close">✕</button></div><div id="body"></div></dialog>
+<script>/*SCRIPT*/</script></body></html>

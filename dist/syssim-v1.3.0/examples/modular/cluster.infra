@@ -1,0 +1,13 @@
+cluster storefront {
+  cloud: "aws"
+  region: "us-east-1"
+  import "hosts.infra"
+  import "services.infra"
+  link ingress edge -> orders {
+    bandwidth: 10Gbps
+    latency: 1ms
+  }
+  route /orders {
+    edge -> orders
+  }
+}

@@ -1,0 +1,24 @@
+ SYSSIM  v1.3    /    flash-sale    /    flash_sale                 [ESTIMATE]  
+ [1] Run [2] Blast [3] HA [4] Policy [5] IDE [6] IaC [7] Map                    
+ + Verdict -------+ + Latency --------+ + Traffic -------+ + Cost ------------+ 
+ | SLA: PASS      | | p99: 0.71 ms    | | 10,000 RPS     | | $8,856.86        | 
+ | FAIL P004      | | p50: 0.66 ms    | | OOM 0  SPOF 0  | | $0.3558 / 1M req | 
+ | orders retries | | Err 52,848 / 52 | | Limit: orders  | | Seed 42          | 
+ +----------------+ +-----------------+ +----------------+ +------------------+ 
+ + CLUSTER TOPOLOGY ------------------+ + LIVE TELEMETRY  /  now & peak ------+ 
+ | edge                   x1  20% OK  | | Latency p99 0.7/41.1ms              | 
+ | > orders               x4   0% OK  | | Error Rate 0.0/100.0%               | 
+ +------------------------------------+ | Host RAM 101.0/101.1GiB             | 
+ + SLA ASSERTIONS & POLICY -----------+ | Swap 0.0/0.0MiB                     | 
+ | P004 orders retries 4, maximum 3 [ | | DB Pool 2.0/5.0%                    | 
+ | [PASS] p99 Latency < 100.00 ms (ac | | Replica Lag 0.0/0.2ms               | 
+ | [PASS] Monthly Cost < $10,000.00 ( | | Active Replicas 4.0/4.0             | 
+ | [PASS] Error Rate < 6.00% (actual  | | ################################### | 
+ +------------------------------------+ +-------------------------------------+ 
+ Summary: POLICY FAIL - 10,000 RPS, p99 0.71 ms                                 
+ + REPLAY --------------------------------------------------------------------+ 
+ | [ Play ]   0 / 100s   No active fault                                      | 
+ | |-------------#####-----------------#####--------------------------------- | 
+ +----------------------------------------------------------------------------+ 
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] [ Open ] [ Save Report ] Ready         
+ 1-7 | Space play | Arrows scrub | ? Help | q Quit                              

@@ -1,0 +1,105 @@
+{
+  "assertions": [
+    [
+      "P99 Lt 100000",
+      712,
+      true
+    ],
+    [
+      "MonthlyCost Lt 1000000",
+      877993,
+      true
+    ],
+    [
+      "ErrorRate Lt 600",
+      528,
+      true
+    ],
+    [
+      "MaxRam(0) Lt 536870912000",
+      107697002496,
+      true
+    ],
+    [
+      "P99 Ne 0",
+      712,
+      true
+    ],
+    [
+      "Oom(0) Eq 0",
+      0,
+      true
+    ],
+    [
+      "Lag(3) Lt 1000000",
+      187,
+      true
+    ]
+  ],
+  "metrics": [
+    {
+      "base": 659,
+      "candidate": 659,
+      "delta": 0,
+      "metric": "p50",
+      "percent": 0.0,
+      "unit": "µs"
+    },
+    {
+      "base": 669,
+      "candidate": 669,
+      "delta": 0,
+      "metric": "p95",
+      "percent": 0.0,
+      "unit": "µs"
+    },
+    {
+      "base": 712,
+      "candidate": 712,
+      "delta": 0,
+      "metric": "p99",
+      "percent": 0.0,
+      "unit": "µs"
+    },
+    {
+      "base": 809,
+      "candidate": 809,
+      "delta": 0,
+      "metric": "p99.9",
+      "percent": 0.0,
+      "unit": "µs"
+    },
+    {
+      "base": 528,
+      "candidate": 528,
+      "delta": 0,
+      "metric": "Error rate",
+      "percent": 0.0,
+      "unit": "bps"
+    },
+    {
+      "base": 108502308864,
+      "candidate": 107697002496,
+      "delta": -805306368,
+      "metric": "Peak host RAM",
+      "percent": -0.742202056740926,
+      "unit": "B"
+    },
+    {
+      "base": 0,
+      "candidate": 0,
+      "delta": 0,
+      "metric": "OOM kills",
+      "percent": null,
+      "unit": ""
+    }
+  ],
+  "monthly_usd": {
+    "base": 8856.86,
+    "candidate": 8779.93,
+    "delta": -76.93
+  },
+  "scenario": "black_friday",
+  "seed": 42,
+  "verdict": "PASS"
+}

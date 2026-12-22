@@ -1,0 +1,7 @@
+cluster stream {
+  host linux { ram: 16GB cpu_cores: 16 }
+  node edge gateway on linux { max_rps: 150000rps timeout: 100ms }
+  node api service on linux { replicas: 4 workers_per_replica: 128 base_mem: 256MB }
+  link ingress edge -> api { bandwidth: 10Gbps latency: 100us }
+  route /api { edge -> api }
+}

@@ -1,0 +1,26 @@
+[
+  {
+    "error_bps": 0,
+    "monthly_usd": 5912.25,
+    "p99_us": 830463,
+    "pass": true,
+    "policy": true,
+    "scenario": "ai_inference_pipeline"
+  },
+  {
+    "error_bps": 20,
+    "monthly_usd": 1815.08,
+    "p99_us": 192383,
+    "pass": true,
+    "policy": true,
+    "scenario": "ecommerce_payments"
+  },
+  {
+    "error_bps": 0,
+    "monthly_usd": 1486.31,
+    "p99_us": 28207,
+    "pass": true,
+    "policy": true,
+    "scenario": "fintech_ledger"
+  }
+]

@@ -1,0 +1,19 @@
+cluster ai_inference_pipeline {
+ cloud: "aws" region: "us-east-1"
+ host app { ram: 32GB cpu_cores: 16 }
+node edge gateway on app { timeout: 3s circuit_breaker: true }
+node inference_api service on app { replicas: 2 timeout: 2s autoscale { min: 2 max: 8 target_load: 50% scale_up_delay: 1s } }
+node model_bucket object_store on app { storage_gb: 400 get_latency: 25ms put_latency: 45ms }
+node llm_provider external_api on app { rate_limit: 300rps cost_per_1k_calls_cents: 2 }
+node tasks queue on app { max_depth: 12 ack_latency: 5ms }
+ link hop0 edge -> inference_api { latency: 1ms bandwidth: 10Gbps }
+ link hop1 inference_api -> model_bucket { latency: 1ms bandwidth: 10Gbps }
+ link hop2 inference_api -> llm_provider { latency: 1ms bandwidth: 10Gbps }
+ link hop3 inference_api -> tasks { latency: 1ms bandwidth: 10Gbps }
+ route /api {
+edge -> inference_api
+inference_api -> model_bucket
+inference_api -> llm_provider
+async inference_api -> tasks
+ }
+}

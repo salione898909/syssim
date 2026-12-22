@@ -1,0 +1,258 @@
+{
+  "base": null,
+  "headline": "METASTABLE FAILURE: This retry change means a 5s spike never recovers (recovery p99 210.81 ms, error 81.68%, retries 16264). Fix: add retry_budget: 10% or lower max_retries.",
+  "pass": false,
+  "plan": {
+    "backoff": false,
+    "base": 450,
+    "bound": 24,
+    "budget": 10000,
+    "error_limit": 100,
+    "p99_limit": 50000,
+    "peak": 1125,
+    "slots": 8,
+    "timeout": 22000,
+    "tries": 4,
+    "trigger": 5,
+    "window": 20,
+    "work": 12000
+  },
+  "result": {
+    "baseline": {
+      "error_bps": 0,
+      "p99_us": 16207,
+      "requests": 2250,
+      "retries": 5,
+      "retries_suppressed_by_budget": 0
+    },
+    "baseline_ok": true,
+    "pass": false,
+    "recovery": {
+      "error_bps": 8168,
+      "p99_us": 210806,
+      "requests": 4500,
+      "retries": 16264,
+      "retries_suppressed_by_budget": 0
+    },
+    "spike": {
+      "error_bps": 9018,
+      "p99_us": 361275,
+      "requests": 5625,
+      "retries": 21218,
+      "retries_suppressed_by_budget": 0
+    },
+    "timeline": [
+      {
+        "error_bps": 0,
+        "p99_us": 20863,
+        "requests": 450,
+        "retries": 2,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 0,
+        "p99_us": 13490,
+        "requests": 450,
+        "retries": 0,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 0,
+        "p99_us": 14497,
+        "requests": 450,
+        "retries": 0,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 0,
+        "p99_us": 20263,
+        "requests": 450,
+        "retries": 3,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 0,
+        "p99_us": 13695,
+        "requests": 450,
+        "retries": 0,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 8888,
+        "p99_us": 201774,
+        "requests": 1125,
+        "retries": 4172,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 9333,
+        "p99_us": 251481,
+        "requests": 1125,
+        "retries": 4328,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 8915,
+        "p99_us": 312630,
+        "requests": 1125,
+        "retries": 4228,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 8906,
+        "p99_us": 339556,
+        "requests": 1125,
+        "retries": 4222,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 9048,
+        "p99_us": 391203,
+        "requests": 1125,
+        "retries": 4268,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 8866,
+        "p99_us": 347800,
+        "requests": 450,
+        "retries": 1696,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 9177,
+        "p99_us": 192349,
+        "requests": 450,
+        "retries": 1717,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 8911,
+        "p99_us": 194059,
+        "requests": 450,
+        "retries": 1683,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 8977,
+        "p99_us": 189293,
+        "requests": 450,
+        "retries": 1711,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 8955,
+        "p99_us": 193990,
+        "requests": 450,
+        "retries": 1708,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 8911,
+        "p99_us": 193930,
+        "requests": 450,
+        "retries": 1685,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 9088,
+        "p99_us": 193295,
+        "requests": 450,
+        "retries": 1720,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 9088,
+        "p99_us": 185781,
+        "requests": 450,
+        "retries": 1726,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 8688,
+        "p99_us": 197047,
+        "requests": 450,
+        "retries": 1711,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 8866,
+        "p99_us": 213422,
+        "requests": 450,
+        "retries": 1690,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 8977,
+        "p99_us": 208154,
+        "requests": 450,
+        "retries": 1708,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 8822,
+        "p99_us": 196124,
+        "requests": 450,
+        "retries": 1698,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 8244,
+        "p99_us": 211394,
+        "requests": 450,
+        "retries": 1629,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 8511,
+        "p99_us": 197867,
+        "requests": 450,
+        "retries": 1659,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 8088,
+        "p99_us": 215340,
+        "requests": 450,
+        "retries": 1618,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 7488,
+        "p99_us": 246869,
+        "requests": 450,
+        "retries": 1537,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 7977,
+        "p99_us": 203896,
+        "requests": 450,
+        "retries": 1579,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 7711,
+        "p99_us": 210891,
+        "requests": 450,
+        "retries": 1597,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 8488,
+        "p99_us": 196345,
+        "requests": 450,
+        "retries": 1652,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 7377,
+        "p99_us": 216049,
+        "requests": 450,
+        "retries": 1587,
+        "retries_suppressed_by_budget": 0
+      }
+    ]
+  },
+  "source": "HTTP client observations"
+}

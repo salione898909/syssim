@@ -1,0 +1,36 @@
+ SYSSIM  v1.3    /    flash-sale    /    test                                                                           
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map    
+ + VERDICT & POLICY --------+ + LATENCY & ERRORS ---------+ + THROUGHPUT & HEALTH -----+ + MONTHLY COST --------------+ 
+ | SLA: PASS     [ESTIMATE] | | p99: 0.71 ms              | | 50 RPS                   | | $4,606.57                  | 
+ | Policy: FAIL P004        | | p50: 0.66 ms              | | OOM 0  SPOF 0            | | $35.0576 / 1M req          | 
+ | orders retries 4, maximu | | Err 0 / 0 bps             | | Limit: orders            | | Seed 42                    | 
+ +--------------------------+ +---------------------------+ +--------------------------+ +----------------------------+ 
+ + CLUSTER TOPOLOGY --------------------------------------+ + LIVE TELEMETRY  /  now & peak --------------------------+ 
+ | edge                                       x1   0% OK  | | Latency p99      0.72 ms     peak    0.72 ms            | 
+ | edge --[ > ]--> orders                     x4   0% OK  | | ####################################################### | 
+ | orders --[ > ]--> cache                    x1   0% OK  | | Error Rate       0.00 %      peak    0.00 %             | 
+ | orders --[ > ]--> db                                                                     ......................... | 
+ | orders --[ > ]--> events_ +- QUICK CHAOS ----------------------------------------------+ ......................... | 
+ |                           |                                                            | eak  101.02 GiB           | 
+ |                           | Up/down select   Left/right adjust   Enter apply           | ######################### | 
+ +-------------------------- | > Fault        < kill >                                    | ......................... | 
+ + SLA ASSERTIONS & POLICY - |   Target       < edge >                                    | eak    0.00 MiB           | 
+ | P004 orders retries 4, ma |   Start        < 9s >                                      | ......................... | 
+ | [PASS] Error Rate < 5.00% |   Duration     < 5s >                                      | ......................... | 
+ | [PASS] p99 Latency < 100. |   [ Inject & Run ]                                         | eak    1.00 %             | 
+ |                           |   [ Clear Custom Faults ]                                  | ######################### | 
+ |                           |                                                            | ......................... | 
+ |                           | [ Close ]                                                  | eak    0.01 ms            | 
+ |                           +------------------------------------------------------------+ ######################### | 
+ |                                                                                          ========================= | 
+ |                                                        | | Active Replicas    4.00        peak    4.00             | 
+ |                                                        | | ####################################################### | 
+ |                                                        | | ======================================================= | 
+ +--------------------------------------------------------+ +---------------------------------------------------------+ 
+ Summary: POLICY FAIL - 50 RPS across 1 region (p99 0.71 ms, $4,606.57/mo). Ctrl+P for actions.                         
+ + REPLAY ---------------------------------------------------- [t=00s] STEADY 50 rps | p99 0.72ms | 0 bps ------------+ 
+ | [ Play ]   0 / 10s   No active fault                                                                               | 
+ | |----------------------------------------------------------------------------------------------------------------- | 
+ +--------------------------------------------------------------------------------------------------------------------+ 
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] [ Open ] [ Save Report ] [ Actions ] Ready                                     
+ Ctrl+P actions | 1-7 tabs | Space play | Arrows scrub | ? Help | q Quit                                                

@@ -1,0 +1,15 @@
+cluster bench {
+ host ubuntu { ram: 8GB cpu_cores: 4 }
+ node edge gateway on ubuntu { timeout: 2s }
+ node orders service on ubuntu { replicas: 4 workers_per_replica: 8 timeout: 2s }
+ node cache redis on ubuntu { maxmemory: 128MB hit_rate: 99% base_latency: 100us }
+ node db postgres on ubuntu { replica_count: 0 pool_max: 32 max_iops: 5000 }
+ link ingress edge -> orders { latency: 50us }
+ link lookup orders -> cache { latency: 50us }
+ link query orders -> db { latency: 50us }
+ route /order {
+    edge -> orders
+    orders -> cache
+    on_miss orders -> db
+  }
+}

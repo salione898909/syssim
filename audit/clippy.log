@@ -1,0 +1,7 @@
+    Checking syssim-core v1.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-core)
+    Checking syssim-hunt v1.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-hunt)
+    Checking syssim-live v1.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-live)
+    Checking syssim-tui v1.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-tui)
+    Checking syssim-wasm v1.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-wasm)
+    Checking syssim-cli v1.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cli)
+    Finished `dev` profile [unoptimized] target(s) in 3.20s

@@ -1,0 +1,39 @@
+name: SysSim infrastructure gate
+description: Check production policy and compare simulated SLAs and monthly costs
+inputs:
+  base_infra:
+    description: Base infrastructure path
+    required: true
+  candidate_infra:
+    description: Proposed infrastructure path
+    required: true
+  profile:
+    description: Shared profile path
+    required: true
+  op:
+    description: Shared scenario file
+    required: true
+  policy:
+    description: Trusted policy file
+    required: true
+  hunt_budget:
+    description: Optional single-fault discovery budget, zero disables discovery
+    default: '0'
+  post_pr_comment:
+    description: Post using gh on pull requests with write permission
+    default: 'false'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        BASE_INFRA: ${{ inputs.base_infra }}
+        CANDIDATE_INFRA: ${{ inputs.candidate_infra }}
+        PROFILE: ${{ inputs.profile }}
+        OP: ${{ inputs.op }}
+        POLICY: ${{ inputs.policy }}
+        HUNT_BUDGET: ${{ inputs.hunt_budget }}
+        POST_PR_COMMENT: ${{ inputs.post_pr_comment }}
+        GH_TOKEN: ${{ inputs.post_pr_comment == 'true' && github.token || '' }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+      run: bash "$GITHUB_ACTION_PATH/entrypoint.sh"

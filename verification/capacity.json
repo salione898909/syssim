@@ -1,0 +1,195 @@
+{
+  "max_sustainable_rps": 2400,
+  "first_failure_rps": 2401,
+  "bottleneck": "edge",
+  "first_failing_metric": "error_rate",
+  "rows": [
+    {
+      "rps": 1000,
+      "p50_us": 4003,
+      "p99_us": 4003,
+      "error_bps": 0,
+      "peak_replicas": 2,
+      "monthly_usd": 1361.57,
+      "pass": true,
+      "bottleneck": "checkout",
+      "failure": null
+    },
+    {
+      "rps": 1428,
+      "p50_us": 4003,
+      "p99_us": 4003,
+      "error_bps": 0,
+      "peak_replicas": 2,
+      "monthly_usd": 1458.11,
+      "pass": true,
+      "bottleneck": "checkout",
+      "failure": null
+    },
+    {
+      "rps": 1857,
+      "p50_us": 4003,
+      "p99_us": 4003,
+      "error_bps": 0,
+      "peak_replicas": 2,
+      "monthly_usd": 1554.88,
+      "pass": true,
+      "bottleneck": "checkout",
+      "failure": null
+    },
+    {
+      "rps": 2285,
+      "p50_us": 4003,
+      "p99_us": 4003,
+      "error_bps": 0,
+      "peak_replicas": 2,
+      "monthly_usd": 1651.42,
+      "pass": true,
+      "bottleneck": "checkout",
+      "failure": null
+    },
+    {
+      "rps": 2392,
+      "p50_us": 4003,
+      "p99_us": 4003,
+      "error_bps": 0,
+      "peak_replicas": 2,
+      "monthly_usd": 1675.56,
+      "pass": true,
+      "bottleneck": "checkout",
+      "failure": null
+    },
+    {
+      "rps": 2398,
+      "p50_us": 4003,
+      "p99_us": 4003,
+      "error_bps": 0,
+      "peak_replicas": 2,
+      "monthly_usd": 1676.91,
+      "pass": true,
+      "bottleneck": "checkout",
+      "failure": null
+    },
+    {
+      "rps": 2399,
+      "p50_us": 4003,
+      "p99_us": 4003,
+      "error_bps": 0,
+      "peak_replicas": 2,
+      "monthly_usd": 1677.14,
+      "pass": true,
+      "bottleneck": "checkout",
+      "failure": null
+    },
+    {
+      "rps": 2400,
+      "p50_us": 4003,
+      "p99_us": 4003,
+      "error_bps": 0,
+      "peak_replicas": 2,
+      "monthly_usd": 1677.36,
+      "pass": true,
+      "bottleneck": "checkout",
+      "failure": null
+    },
+    {
+      "rps": 2401,
+      "p50_us": 4003,
+      "p99_us": 4003,
+      "error_bps": 4,
+      "peak_replicas": 2,
+      "monthly_usd": 1677.36,
+      "pass": false,
+      "bottleneck": "edge",
+      "failure": "error_rate"
+    },
+    {
+      "rps": 2405,
+      "p50_us": 4003,
+      "p99_us": 4003,
+      "error_bps": 20,
+      "peak_replicas": 2,
+      "monthly_usd": 1677.36,
+      "pass": false,
+      "bottleneck": "edge",
+      "failure": "error_rate"
+    },
+    {
+      "rps": 2418,
+      "p50_us": 4003,
+      "p99_us": 4003,
+      "error_bps": 74,
+      "peak_replicas": 2,
+      "monthly_usd": 1677.36,
+      "pass": false,
+      "bottleneck": "edge",
+      "failure": "error_rate"
+    },
+    {
+      "rps": 2445,
+      "p50_us": 4003,
+      "p99_us": 4003,
+      "error_bps": 184,
+      "peak_replicas": 2,
+      "monthly_usd": 1677.36,
+      "pass": false,
+      "bottleneck": "edge",
+      "failure": "error_rate"
+    },
+    {
+      "rps": 2499,
+      "p50_us": 4003,
+      "p99_us": 4003,
+      "error_bps": 396,
+      "peak_replicas": 2,
+      "monthly_usd": 1677.36,
+      "pass": false,
+      "bottleneck": "edge",
+      "failure": "error_rate"
+    },
+    {
+      "rps": 2714,
+      "p50_us": 4003,
+      "p99_us": 4003,
+      "error_bps": 2137,
+      "peak_replicas": 2,
+      "monthly_usd": 1617.36,
+      "pass": false,
+      "bottleneck": "edge",
+      "failure": "error_rate"
+    },
+    {
+      "rps": 3142,
+      "p50_us": 4003,
+      "p99_us": 4003,
+      "error_bps": 3889,
+      "peak_replicas": 2,
+      "monthly_usd": 1569.09,
+      "pass": false,
+      "bottleneck": "edge",
+      "failure": "error_rate"
+    },
+    {
+      "rps": 3571,
+      "p50_us": 1002,
+      "p99_us": 4003,
+      "error_bps": 5110,
+      "peak_replicas": 2,
+      "monthly_usd": 1529.84,
+      "pass": false,
+      "bottleneck": "edge",
+      "failure": "error_rate"
+    },
+    {
+      "rps": 4000,
+      "p50_us": 1002,
+      "p99_us": 4003,
+      "error_bps": 6000,
+      "peak_replicas": 2,
+      "monthly_usd": 1496.91,
+      "pass": false,
+      "bottleneck": "edge",
+      "failure": "error_rate"
+    }
+  ]
+}

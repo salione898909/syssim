@@ -1,0 +1,1 @@
+profile typical { endpoint /api { cpu_cost: 50us ram_alloc: 32KB payload_in: 1KB payload_out: 2KB } }

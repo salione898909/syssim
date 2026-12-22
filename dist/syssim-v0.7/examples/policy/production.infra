@@ -1,0 +1,69 @@
+cluster flash-sale {
+  cloud: "aws" region: "us-east-1"
+
+  host ubuntu {
+    ram: 1000GB swap: 16GB
+    cpu_cores: 16 disk_iops: 50000
+    swappiness: 60 page_cache: 10%
+    oom_killer: true
+  }
+
+  node edge gateway on ubuntu {
+    max_rps: 50_000rps
+    max_requests: 2048
+    timeout: 250ms
+    circuit_breaker: true
+    cb_err_threshold: 40%
+    cb_open_duration: 400ms
+  }
+
+  node orders service on ubuntu {
+    image: "ghcr.io/syssim-app/orders:latest"
+    replicas: 4 min_replicas: 2
+    workers_per_replica: 512
+    base_mem: 256MB
+    timeout: 40ms max_retries: 3
+    exponential_backoff: true
+  }
+
+  node cache redis on ubuntu {
+    maxmemory: 2GB hit_rate: 99.8%
+    base_latency: 100us
+    eviction_lru: true
+  }
+
+  node db postgres on ubuntu {
+    primary_count: 1 replica_count: 2
+    pool_max: 80 max_iops: 20000
+    wal: 1Gbps lock_contention: 2%
+    read_from_replicas: true
+  }
+
+  node events_queue queue on ubuntu {
+    partitions: 4 max_depth: 1024
+    ack_latency: 250us
+  }
+
+  link publish orders -> events_queue {
+    bandwidth: 10Gbps latency: 1ms
+  }
+  link ingress edge -> orders {
+    protocol: http bandwidth: 10Gbps
+    latency: 80us jitter: 20us
+  }
+  link lookup orders -> cache {
+    protocol: redis bandwidth: 10Gbps
+    latency: 60us
+  }
+  link query orders -> db {
+    protocol: postgres bandwidth: 10Gbps
+    latency: 100us
+  }
+
+  route /order {
+    edge -> orders
+    orders -> cache
+    async orders -> events_queue
+    on_miss orders -> db
+  }
+}

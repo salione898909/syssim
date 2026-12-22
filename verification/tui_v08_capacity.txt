@@ -1,0 +1,36 @@
+ SYSSIM  v1.3    /    flash-sale    /    test                                                                           
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map    
+ [ Metastable ] [ Capacity Curve ] [ Scan Blast ] [ Compound Search ] [ Replay Fault ]                                  
+ CAPACITY CURVE   /   b returns to Blast Radius  ---------------------------------------------------------------------- 
+ Max sustainable RPS 200   Bottleneck -   -                                                                             
+                                                                                                                        
+      RPS    p50 us    p99 us   Err bps   Replicas   Monthly USD   Status                                               
+        5       657       719         0          4       4586.27   PASS                                                 
+       32       659       713         0          4       4598.45   PASS                                                 
+       60       660       712         0          4       4611.08   PASS                                                 
+       88       659       712         0          4       4623.71   PASS                                                 
+      116       659       712         0          4       4636.34   PASS                                                 
+      144       659       712         0          4       4648.97   PASS                                                 
+      172       659       712         0          4       4661.60   PASS                                                 
+      200       659       712         0          4       4674.24   PASS                                                 
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] [ Open ] [ Save Report ] [ Actions ] Ready                                     
+ Ctrl+P actions | 1-7 tabs | Double click to replay | ? Help | q Quit                                                   

@@ -1,0 +1,95 @@
+services:
+  cache:
+    command:
+    - redis-server
+    - --maxmemory
+    - '2147483648'
+    - --maxmemory-policy
+    - allkeys-lru
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 2147483648B
+    environment: {}
+    image: redis:7-alpine
+  edge:
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 134217728B
+    environment: {}
+    image: envoyproxy/envoy:v1.31-latest
+    ports:
+    - 127.0.0.1::8080
+    volumes:
+    - ./envoy.yaml:/etc/envoy/envoy.yaml:ro
+  events-queue:
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 536870912B
+    environment: {}
+    image: rabbitmq:4-alpine
+  orders:
+    deploy:
+      replicas: 4
+      resources:
+        limits:
+          memory: 268435456B
+    environment:
+      MAX_RETRIES: '3'
+      SYSSIM_MIN_REPLICAS: '2'
+      UPSTREAM_TIMEOUT_MS: '40'
+    image: ghcr.io/syssim-app/orders:latest
+  postgres-primary:
+    deploy:
+      replicas: 1
+      resources:
+        limits:
+          memory: 536870912B
+    entrypoint:
+    - /bin/sh
+    - -ec
+    - |
+      set -eu
+      # The official entrypoint sources this hook once, after initdb.
+      cat >/docker-entrypoint-initdb.d/10-replication.sh <<'INIT'
+      echo 'host replication postgres all scram-sha-256' >> "$$PGDATA/pg_hba.conf"
+      INIT
+      exec docker-entrypoint.sh postgres -c wal_level=replica -c max_wal_senders="$$WAL_SENDERS" -c max_connections="$$POOL_MAX"
+    environment:
+      POOL_MAX: '80'
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-test-only}
+      WAL_SENDERS: '10'
+    image: postgres:16-bookworm
+  postgres-replica:
+    depends_on:
+    - postgres-primary
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          memory: 536870912B
+    entrypoint:
+    - /bin/sh
+    - -ec
+    - |
+      set -eu
+      export PGPASSWORD="$$POSTGRES_PASSWORD"
+      if [ ! -s "$$PGDATA/PG_VERSION" ]; then
+          mkdir -p "$$PGDATA"
+          chown postgres:postgres "$$PGDATA"
+          chmod 700 "$$PGDATA"
+          until pg_isready -h "$$PRIMARY_HOST" -U postgres; do sleep 2; done
+          gosu postgres pg_basebackup -h "$$PRIMARY_HOST" -U postgres -D "$$PGDATA" -R -X stream -w
+      fi
+      exec docker-entrypoint.sh postgres -c hot_standby=on -c max_wal_senders="$$WAL_SENDERS" -c max_connections="$$POOL_MAX"
+    environment:
+      POOL_MAX: '80'
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-test-only}
+      PRIMARY_HOST: postgres-primary
+      WAL_SENDERS: '10'
+    image: postgres:16-bookworm

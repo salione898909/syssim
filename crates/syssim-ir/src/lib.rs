@@ -1,0 +1,382 @@
+use serde::{Deserialize, Serialize};
+pub type SimTimeUs = u64;
+pub type HostId = u32;
+pub type LinkId = u32;
+pub type NodeId = u32;
+pub type EndpointId = u32;
+pub type ReqId = u32;
+macro_rules! record {($name:ident {$($(#[$attribute:meta])* $field:ident:$ty:ty),*})=>{
+#[derive(Debug,Clone,Default,Serialize,Deserialize,PartialEq)]
+#[serde(deny_unknown_fields)]
+pub struct $name {$($(#[$attribute])* pub $field:$ty),*}
+}}
+fn estimate() -> String {
+    "catalog_estimate".into()
+}
+impl SysSimIr {
+    pub fn badge(&self) -> &'static str {
+        match self.provenance.as_str() {
+            "empirical_calibrated" => "CALIBRATED",
+            "telemetry_ingested" => "TELEMETRY",
+            _ => "ESTIMATE",
+        }
+    }
+    pub fn confidence(&self) -> &'static str {
+        match self.badge() {
+            "CALIBRATED" => "CALIBRATED (empirical)",
+            "TELEMETRY" => "TELEMETRY (ingested)",
+            _ => "ESTIMATE (uncalibrated catalog defaults - run 'syssim blind-test' to calibrate)",
+        }
+    }
+}
+record!(SysSimIr{#[serde(default="estimate")] provenance:String,cluster_name:String,hosts:Vec<HostIr>,nodes:Vec<NodeIr>,links:Vec<LinkIr>,endpoints:Vec<EndpointIr>,scenarios:Vec<ScenarioIr>});
+record!(HostIr {
+    #[serde(default)]
+    mesh: String,
+    id: HostId,
+    cloud: String,
+    region: String,
+    #[serde(default)]
+    zone: String,
+    name: String,
+    ram_bytes: u64,
+    swap_bytes: u64,
+    cpu_cores: u32,
+    disk_iops: u32,
+    swappiness: u32,
+    page_cache_bps: u32,
+    oom_killer: bool
+});
+record!(EngineIr{spec:Option<syssim_catalog::EngineSpec>,runtime:String,framework:String,ssr:bool,bundle_kb:u32,cdn_cache_hit:u32,api_calls_per_visit:u32,shards:u32,consistency:String,scan_cost_us:u64,eviction_policy:String,topics:u32,replication_factor:u32,consumer_groups:u32,batch_size:u32,retention_gb:u32,ttft_ms:u32,tokens_per_sec:u32,vram_gb:u32,max_batch_size:u32,cost_per_1m_tokens:f64});
+record!(NodeIr {#[serde(default)]engine:EngineIr,
+    id: NodeId,
+    name: String,
+    host_id: HostId,
+    kind: NodeKindIr,
+ image:Option<String>,
+    max_requests: Option<u32>,
+    usl_alpha: f32,
+    usl_beta: f32
+});
+record!(AutoscaleIr {
+    min: u32,
+    max: u32,
+    target_load_bps: u32,
+    scale_up_delay_us: u64,
+    scale_down_delay_us: u64
+});
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
+#[serde(deny_unknown_fields)]
+pub enum NodeKindIr {
+    Cdn {
+        hit_rate_bps: u32,
+        edge_latency_us: u64,
+        bandwidth_gbps: u64,
+        origin_shield: bool,
+    },
+    ObjectStore {
+        get_latency_us: u64,
+        put_latency_us: u64,
+        max_rps: u32,
+        storage_gb: u32,
+        egress_per_gb_cents: u32,
+    },
+    ExternalApi {
+        base_latency_us: u64,
+        tail_latency_us: u64,
+        rate_limit_rps: u32,
+        error_rate_bps: u32,
+        cost_per_1k_calls_cents: u32,
+    },
+    Gateway {
+        max_rps: u32,
+        timeout_us: u64,
+        circuit_breaker: bool,
+        cb_err_threshold_bps: u32,
+        cb_open_duration_us: u64,
+    },
+    Service {
+        #[serde(default)]
+        min_replicas: Option<u32>,
+        #[serde(default)]
+        autoscale: Option<AutoscaleIr>,
+        replicas: u32,
+        workers_per_replica: u32,
+        timeout_us: u64,
+        max_retries: u32,
+        #[serde(default = "default_retry_budget_bps")]
+        retry_budget_bps: u32,
+        exponential_backoff: bool,
+        base_mem_bytes: u64,
+        oom_score_adj: i32,
+    },
+    Redis {
+        maxmemory_bytes: u64,
+        hit_rate_bps: u32,
+        base_latency_us: u64,
+        max_clients: u32,
+        eviction_lru: bool,
+        #[serde(default)]
+        offline_latency_us: u64,
+    },
+    PostgresCluster {
+        primary_count: u32,
+        replica_count: u32,
+        pool_max: u32,
+        max_iops: u32,
+        wal_bytes_per_sec: u64,
+        lock_contention_bps: u32,
+        read_from_replicas: bool,
+        #[serde(default)]
+        pool_acquire_timeout_us: u64,
+    },
+    Queue {
+        max_depth: u32,
+        partitions: u32,
+        ack_latency_us: u64,
+    },
+}
+impl Default for NodeKindIr {
+    fn default() -> Self {
+        Self::Service {
+            min_replicas: None,
+            autoscale: None,
+            replicas: 1,
+            workers_per_replica: 32,
+            timeout_us: 1000000,
+            max_retries: 0,
+            retry_budget_bps: default_retry_budget_bps(),
+            exponential_backoff: false,
+            base_mem_bytes: 0,
+            oom_score_adj: 0,
+        }
+    }
+}
+record!(LinkIr {
+    #[serde(default)]
+    protocol: String,
+    id: LinkId,
+    name: String,
+    from: NodeId,
+    to: NodeId,
+    base_latency_us: u64,
+    jitter_us: u64,
+    bandwidth_bytes_per_sec: u64,
+    loss_bps: u32,
+    buffer_pkts: u32
+});
+#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, PartialEq)]
+pub enum Call {
+    #[default]
+    Sync,
+    OnMiss,
+    Async,
+    Failover,
+    Canary(u32),
+    Shadow,
+}
+record!(StepIr{node:NodeId,link:Option<LinkId>,call:Call});
+record!(EndpointIr{#[serde(default)]service_sigma:f32,#[serde(default)]base_err_bps:u32,id:EndpointId,path:String,steps:Vec<StepIr>,cpu_cost_us:u64,ram_alloc_bytes:u64,ram_leak_on_err_bytes:u64,payload_in_bytes:u64,payload_out_bytes:u64,redis_ops:u32,db_reads:u32,db_writes:u32});
+record!(ScenarioIr{name:String,seed:u64,duration_us:u64,workloads:Vec<WorkloadIr>,chaos_events:Vec<ChaosEventIr>,assertions:Vec<AssertionIr>});
+#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, PartialEq)]
+pub enum Pattern {
+    #[default]
+    Constant,
+    Ramp,
+    Spike,
+    Poisson,
+}
+record!(WorkloadIr {
+    target: EndpointId,
+    pattern: Pattern,
+    rps: u32,
+    peak: u32,
+    start_us: SimTimeUs,
+    end_us: SimTimeUs,
+    hold_us: SimTimeUs
+});
+#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, PartialEq)]
+pub enum Fault {
+    #[default]
+    Kill,
+    Delay,
+    Loss,
+    Leak,
+    Partition,
+    CpuThrottle,
+    KillHost,
+    KillRegion,
+}
+record!(ChaosEventIr {
+    at: u64,
+    end: u64,
+    target: u32,
+    fault: Fault,count:Option<u32>,
+    value: u64
+});
+#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, PartialEq)]
+pub enum Metric {
+    #[default]
+    P50,
+    P95,
+    P99,
+    ErrorRate,
+    MonthlyCost,
+    SpofCount,
+    Oom(HostId),
+    MaxRam(HostId),
+    Lag(NodeId),
+    MaxReplicas(NodeId),
+    MaxLag(NodeId),
+    PoolTimeouts,
+}
+#[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, PartialEq)]
+pub enum Op {
+    Lt,
+    Le,
+    #[default]
+    Eq,
+    Ne,
+    Ge,
+    Gt,
+}
+record!(AssertionIr {
+    metric: Metric,
+    op: Op,
+    value: u64
+});
+impl SysSimIr {
+    pub fn binary(&self) -> bincode::Result<Vec<u8>> {
+        bincode::serialize(self)
+    }
+    pub fn from_binary(b: &[u8]) -> bincode::Result<Self> {
+        bincode::deserialize(b)
+    }
+    pub fn json(&self) -> serde_json::Result<String> {
+        serde_json::to_string_pretty(self)
+    }
+}
+
+pub const INPUT_LIMIT: usize = 16 * 1024 * 1024;
+pub fn check_input(src: &str, yaml: bool) -> Result<(), String> {
+    if src.len() > INPUT_LIMIT {
+        return Err("E013 input exceeds 16 MiB".into());
+    }
+    let mut depth = 0usize;
+    let mut quoted = false;
+    let mut escaped = false;
+    for c in src.chars() {
+        if escaped {
+            escaped = false;
+            continue;
+        }
+        if quoted && c == '\\' {
+            escaped = true;
+            continue;
+        }
+        if c == '"' {
+            quoted = !quoted;
+            continue;
+        }
+        if quoted {
+            continue;
+        }
+        if c == '{' || c == '[' {
+            depth += 1;
+            if depth > 64 {
+                return Err("E013 nesting exceeds 64".into());
+            }
+        } else if c == '}' || c == ']' {
+            depth = depth.saturating_sub(1)
+        }
+    }
+    if yaml {
+        let mut levels = vec![];
+        for l in src.lines() {
+            let t = l.trim_start();
+            if t.is_empty() || t.starts_with('#') {
+                continue;
+            }
+            let indent = l.len() - t.len();
+            while levels.last().is_some_and(|x| *x >= indent) {
+                levels.pop();
+            }
+            levels.push(indent);
+            if levels.len() > 64
+                || t.matches("- ").count() > 64
+                || t.split_whitespace().any(|s| s.starts_with(['*', '&']))
+            {
+                return Err("E013 YAML depth or alias unsupported".into());
+            }
+        }
+    }
+    Ok(())
+}
+#[cfg(not(target_arch = "wasm32"))]
+pub fn read_text(p: impl AsRef<std::path::Path>) -> std::io::Result<String> {
+    use std::io::Read;
+    let f = std::fs::File::open(p)?;
+    let mut text = String::new();
+    f.take(INPUT_LIMIT as u64 + 1).read_to_string(&mut text)?;
+    if text.len() > INPUT_LIMIT {
+        return Err(std::io::Error::new(
+            std::io::ErrorKind::InvalidData,
+            "E013 input exceeds 16 MiB",
+        ));
+    }
+    Ok(text)
+}
+pub fn default_retry_budget_bps() -> u32 {
+    10000
+}
+impl SysSimIr {
+    pub fn audit_binary(&self, v12: bool) -> bincode::Result<Vec<u8>> {
+        let mut bytes = bincode::serialize(&(
+            &self.provenance,
+            &self.cluster_name,
+            &self.hosts,
+            self.nodes.len() as u64,
+        ))?;
+        for n in &self.nodes {
+            let mut node = bincode::serialize(n)?;
+            if let NodeKindIr::Redis {
+                offline_latency_us, ..
+            } = n.kind
+            {
+                if offline_latency_us != 0 {
+                    return Err(Box::new(bincode::ErrorKind::Custom(
+                        "historical model lacks offline latency".into(),
+                    )));
+                }
+                let end = bincode::serialized_size(&(&n.engine, n.id, &n.name, n.host_id, &n.kind))?
+                    as usize;
+                node.drain(end - 8..end);
+            }
+            if let NodeKindIr::PostgresCluster {
+                pool_acquire_timeout_us,
+                ..
+            } = n.kind
+            {
+                if !v12 {
+                    bytes.extend(node);
+                    continue;
+                }
+                if pool_acquire_timeout_us != 0 {
+                    return Err(Box::new(bincode::ErrorKind::Custom(
+                        "v1.2 lacks pool timeout".into(),
+                    )));
+                }
+                let end = bincode::serialized_size(&(&n.engine, n.id, &n.name, n.host_id, &n.kind))?
+                    as usize;
+                node.drain(end - 8..end);
+            }
+            bytes.extend(node);
+        }
+        bytes.extend(bincode::serialize(&(
+            &self.links,
+            &self.endpoints,
+            &self.scenarios,
+        ))?);
+        Ok(bytes)
+    }
+}

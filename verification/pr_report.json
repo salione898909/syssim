@@ -1,0 +1,85 @@
+{
+  "assertions": [
+    [
+      "P99 Lt 100000",
+      711,
+      true
+    ],
+    [
+      "ErrorRate Lt 600",
+      0,
+      true
+    ],
+    [
+      "SpofCount Eq 0",
+      0,
+      true
+    ]
+  ],
+  "metrics": [
+    {
+      "base": 659,
+      "candidate": 659,
+      "delta": 0,
+      "metric": "p50",
+      "percent": 0.0,
+      "unit": "µs"
+    },
+    {
+      "base": 669,
+      "candidate": 669,
+      "delta": 0,
+      "metric": "p95",
+      "percent": 0.0,
+      "unit": "µs"
+    },
+    {
+      "base": 711,
+      "candidate": 711,
+      "delta": 0,
+      "metric": "p99",
+      "percent": 0.0,
+      "unit": "µs"
+    },
+    {
+      "base": 760,
+      "candidate": 760,
+      "delta": 0,
+      "metric": "p99.9",
+      "percent": 0.0,
+      "unit": "µs"
+    },
+    {
+      "base": 0,
+      "candidate": 0,
+      "delta": 0,
+      "metric": "Error rate",
+      "percent": null,
+      "unit": "bps"
+    },
+    {
+      "base": 108473761792,
+      "candidate": 108473761792,
+      "delta": 0,
+      "metric": "Peak host RAM",
+      "percent": 0.0,
+      "unit": "B"
+    },
+    {
+      "base": 0,
+      "candidate": 0,
+      "delta": 0,
+      "metric": "OOM kills",
+      "percent": null,
+      "unit": ""
+    }
+  ],
+  "monthly_usd": {
+    "base": 9095.27,
+    "candidate": 9095.27,
+    "delta": 0.0
+  },
+  "scenario": "compound",
+  "seed": 42,
+  "verdict": "PASS"
+}

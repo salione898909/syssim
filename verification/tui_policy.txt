@@ -1,0 +1,36 @@
+ SYSSIM  v1.3    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map    
+ [ Re-run ]                                                                                                             
+ POLICY FAIL  /  see failed rules  ------------------------------------------------------------------------------------ 
+ P001   PASS    Monthly USD 8856.86 <= 12000                                                                            
+ P002   PASS    Replica floor 2  | orders 4                                                                             
+ P003   PASS    Breaker required true  | edge true                                                                      
+ P004   FAIL    orders retries 4, maximum 3                                                                             
+ P005   PASS    Backoff required true  | orders true                                                                    
+ P006   PASS    Forbid OOM true  | 0 kills                                                                              
+ P007   PASS    p99 regression +0.00%  | limit 10%                                                                      
+ P008   PASS    Cost regression +0.00%  | limit 5%                                                                      
+ ARCHITECTURE               Base      Working        Delta                                                              
+ p50 us                   659.00       659.00        +0.00                                                              
+ p95 us                   669.00       669.00        +0.00                                                              
+ p99 us                   712.00       712.00        +0.00                                                              
+ p99.9 us                 809.00       809.00        +0.00                                                              
+ Error rate bps           528.00       528.00        +0.00                                                              
+ Peak host RAM MiB     103475.87    103475.87        +0.00                                                              
+ OOM kills                  0.00         0.00        +0.00                                                              
+ SPOF count                 0.00         0.00        +0.00                                                              
+ Monthly cost USD        8856.86      8856.86        +0.00                                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] [ Open ] [ Save Report ] [ Actions ] Ready                                     
+ Ctrl+P actions | 1-7 tabs | Scroll to see deltas | ? Help | q Quit                                                     

@@ -1,0 +1,214 @@
+{
+  "created_utc": "2026-12-22T07:51:18Z",
+  "fault": {
+    "completed_rps": 480.0,
+    "error_bps": 7972,
+    "p50_us": 50111,
+    "p95_us": 50111,
+    "p99_us": 50111,
+    "rps": 480
+  },
+  "high": {
+    "completed_rps": 480.0,
+    "error_bps": 0,
+    "p50_us": 12431,
+    "p95_us": 15623,
+    "p99_us": 17391,
+    "rps": 480
+  },
+  "limits_pct": [
+    25.0,
+    20.0
+  ],
+  "low": [
+    {
+      "concurrency": 1,
+      "err_bps": 0,
+      "p50_us": 12287,
+      "p95_us": 14775,
+      "p99_us": 16527,
+      "rps": 80
+    },
+    {
+      "concurrency": 2,
+      "err_bps": 0,
+      "p50_us": 12199,
+      "p95_us": 14727,
+      "p99_us": 16295,
+      "rps": 120
+    },
+    {
+      "concurrency": 3,
+      "err_bps": 0,
+      "p50_us": 12383,
+      "p95_us": 15231,
+      "p99_us": 16367,
+      "rps": 160
+    }
+  ],
+  "max_sustainable_rps": 675,
+  "model_sha256": "ed79b8be82277ff9e8b118cb75c58acb55d0f46cc17ef9d232cb0c808be5ea6e",
+  "prediction_sha256": "ee07a65e7afae228d8b903fe52b4c799ec4e86ef88f5b4d80d5ae58ec0b0ff4b",
+  "profile_sha256": "9d453dea305e6cc9366b1ecd14778b8c773d688fc1937391076a17b3fc34ca44",
+  "protocol": "syssim-blind-v2",
+  "request_sha256": "33f445ad6bfaab5faf60fa55fccf6edd6b60f41c45b4cf40f46314dafcfe51ed",
+  "seconds": {
+    "fault": 3,
+    "high": 3,
+    "sweep": 1
+  },
+  "seed": 577,
+  "sla": {
+    "max_error_bps": 100,
+    "max_p99_us": 50000,
+    "min_delivery_pct": 95
+  },
+  "step_rps": 25,
+  "sweep": [
+    {
+      "completed_rps": 475.0,
+      "error_bps": 0,
+      "p50_us": 12351,
+      "p95_us": 15615,
+      "p99_us": 16623,
+      "rps": 475
+    },
+    {
+      "completed_rps": 500.0,
+      "error_bps": 0,
+      "p50_us": 12351,
+      "p95_us": 15551,
+      "p99_us": 17103,
+      "rps": 500
+    },
+    {
+      "completed_rps": 525.0,
+      "error_bps": 0,
+      "p50_us": 12399,
+      "p95_us": 15431,
+      "p99_us": 16431,
+      "rps": 525
+    },
+    {
+      "completed_rps": 550.0,
+      "error_bps": 0,
+      "p50_us": 12415,
+      "p95_us": 15711,
+      "p99_us": 17999,
+      "rps": 550
+    },
+    {
+      "completed_rps": 575.0,
+      "error_bps": 0,
+      "p50_us": 12479,
+      "p95_us": 15599,
+      "p99_us": 17583,
+      "rps": 575
+    },
+    {
+      "completed_rps": 600.0,
+      "error_bps": 0,
+      "p50_us": 12551,
+      "p95_us": 15519,
+      "p99_us": 17839,
+      "rps": 600
+    },
+    {
+      "completed_rps": 625.0,
+      "error_bps": 0,
+      "p50_us": 12631,
+      "p95_us": 15687,
+      "p99_us": 16687,
+      "rps": 625
+    },
+    {
+      "completed_rps": 650.0,
+      "error_bps": 0,
+      "p50_us": 13199,
+      "p95_us": 16399,
+      "p99_us": 18111,
+      "rps": 650
+    },
+    {
+      "completed_rps": 675.0,
+      "error_bps": 0,
+      "p50_us": 26655,
+      "p95_us": 39359,
+      "p99_us": 41567,
+      "rps": 675
+    },
+    {
+      "completed_rps": 700.0,
+      "error_bps": 1842,
+      "p50_us": 41119,
+      "p95_us": 50111,
+      "p99_us": 50111,
+      "rps": 700
+    },
+    {
+      "completed_rps": 725.0,
+      "error_bps": 4455,
+      "p50_us": 49759,
+      "p95_us": 50111,
+      "p99_us": 50111,
+      "rps": 725
+    },
+    {
+      "completed_rps": 750.0,
+      "error_bps": 5960,
+      "p50_us": 50111,
+      "p95_us": 50111,
+      "p99_us": 50111,
+      "rps": 750
+    },
+    {
+      "completed_rps": 775.0,
+      "error_bps": 7264,
+      "p50_us": 50111,
+      "p95_us": 50111,
+      "p99_us": 50111,
+      "rps": 775
+    },
+    {
+      "completed_rps": 800.0,
+      "error_bps": 7512,
+      "p50_us": 50111,
+      "p95_us": 50111,
+      "p99_us": 50111,
+      "rps": 800
+    },
+    {
+      "completed_rps": 825.0,
+      "error_bps": 7490,
+      "p50_us": 50111,
+      "p95_us": 50111,
+      "p99_us": 50111,
+      "rps": 825
+    },
+    {
+      "completed_rps": 850.0,
+      "error_bps": 7764,
+      "p50_us": 50111,
+      "p95_us": 50111,
+      "p99_us": 50111,
+      "rps": 850
+    },
+    {
+      "completed_rps": 875.0,
+      "error_bps": 7897,
+      "p50_us": 50111,
+      "p95_us": 50111,
+      "p99_us": 50111,
+      "rps": 875
+    },
+    {
+      "completed_rps": 900.0,
+      "error_bps": 7966,
+      "p50_us": 50111,
+      "p95_us": 50111,
+      "p99_us": 50111,
+      "rps": 900
+    }
+  ],
+  "target": "http://127.0.0.1:41303/api/order"
+}

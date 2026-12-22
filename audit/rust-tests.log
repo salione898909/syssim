@@ -1,0 +1,368 @@
+   Compiling syssim-core v1.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-core)
+   Compiling syssim-hunt v1.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-hunt)
+   Compiling syssim-live v1.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-live)
+   Compiling syssim-tui v1.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-tui)
+   Compiling syssim-wasm v1.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-wasm)
+   Compiling syssim-cli v1.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cli)
+    Finished `test` profile [unoptimized] target(s) in 3.57s
+     Running unittests src/lib.rs (target/debug/deps/syssim_cal-853ba5dab2d9b87f)
+
+running 2 tests
+test tail_fit ... ok
+test recover ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_catalog-7bd5a45e0e14acf7)
+
+running 1 test
+test embedded ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/syssim-844057b6986d5a9f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_core-8670313f955f91a1)
+
+running 2 tests
+test storm::sliding_budget ... ok
+test tail_tests::lognormal_quantiles_and_neutral_rng ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+     Running tests/budget.rs (target/debug/deps/budget-040d4b9cdb123f37)
+
+running 1 test
+test budget_in_cents_and_region_override ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/cloud.rs (target/debug/deps/cloud-936bbbb791cc7c9c)
+
+running 2 tests
+test origin_and_rate ... ok
+test rollouts ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/empirical.rs (target/debug/deps/empirical-3d276b865ef7d597)
+
+running 1 test
+test profiles_are_neutral_by_default ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/hardening.rs (target/debug/deps/hardening-ccd39382af18d9e0)
+
+running 10 tests
+test amplified_page_faults ... ok
+test overlapping_windows_comments_ram ... ok
+test expired_pool_ids_cannot_cancel_reused_requests ... ok
+test partial_service_kill_and_restoration ... ok
+test parallel_replicas_and_partial_db_kill ... ok
+test strict_fifo_release_order ... ok
+test postgres_and_redis_victims ... ok
+test dag_hit_miss_write_and_async ... ok
+test arena_grows_and_limits ... ok
+test concurrent_capacity_above_v01_limit ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.84s
+
+     Running tests/kernel.rs (target/debug/deps/kernel-c7a8f6e7ee289984)
+
+running 10 tests
+test roundtrip ... ok
+test oom ... ok
+test swap_latency ... ok
+test wal_backlog ... ok
+test seeded_replay_and_loss ... ok
+test stampede ... ok
+test breaker ... ok
+test budget_suppresses_retries_in_the_regular_kernel ... ok
+test queued_pool_timeout ... ok
+test million ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.17s
+
+     Running tests/regional.rs (target/debug/deps/regional-a5ebf8df61a9eabf)
+
+running 2 tests
+test open_breaker_bypasses_primary ... ok
+test host_and_region_recover_with_delayed_scaling ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.28s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_cost-d2f3bb06c6abb680)
+
+running 1 test
+test monthly ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_emit-51e2a2556ece0ca9)
+
+running 1 test
+test tests::manifests ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/hcl.rs (target/debug/deps/hcl-91bc65395094c165)
+
+running 3 tests
+test hcl_from_cli ... ok
+test regional_hpa ... ok
+test hcl_modules ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_hunt-9364f40044a88854)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/production.rs (target/debug/deps/production-75a92cd8ec29560b)
+
+running 3 tests
+test reject_candidate_that_only_passes_with_both_replicas ... ok
+test floors_and_spof ... ok
+test replay_every_cell_and_pair ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.40s
+
+     Running tests/search.rs (target/debug/deps/search-37e46ebf3aa4550c)
+
+running 3 tests
+test passing_frontier ... ok
+test counterexample_replay ... ok
+test delay_and_load_search ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_import-29b02297dba3505c)
+
+running 3 tests
+test envoy::route_selects_upstream_and_parses_ejection ... ok
+test compose_dependencies ... ok
+test round_trip ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/malformed.rs (target/debug/deps/malformed-4437679cf89270a7)
+
+running 1 test
+test invalid_manifests ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_ingest-3e3e035fcc053028)
+
+running 2 tests
+test tests::range_shapes ... ok
+test tests::otlp_overlap_operations_and_usl ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/malformed.rs (target/debug/deps/malformed-9c29e193e9e14cfa)
+
+running 1 test
+test invalid_telemetry ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_ir-adc0cf275a11905b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_lang-fedda24272b8c369)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/check.rs (target/debug/deps/check-f8bf436e8adfc852)
+
+running 16 tests
+test E001 ... ok
+test E002 ... ok
+test E004 ... ok
+test E003 ... ok
+test E006 ... ok
+test E005 ... ok
+test E007 ... ok
+test E009 ... ok
+test E008 ... ok
+test bad_bounds ... ok
+test comments_and_redis_budget ... ok
+test E010 ... ok
+test exact_location ... ok
+test cyclic_call_plan ... ok
+test units ... ok
+test window_bounds ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fuzz_safety.rs (target/debug/deps/fuzz_safety-a1dd1332f9724102)
+
+running 2 tests
+test scale_bounds ... ok
+test invalid_quantities_and_references ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running tests/project.rs (target/debug/deps/project-a62b2648344a0ce7)
+
+running 3 tests
+test import_limits ... ok
+test comments_and_ir ... ok
+test virtual_team_modules ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_live-ae977ad6d4440d6e)
+
+running 3 tests
+test blind::tests::absolute_error_bound ... ok
+test blind::tests::deadline_is_not_latency_accuracy ... ok
+test tests::chunked_reuse ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/ref_server.rs (target/debug/deps/ref_server-4ce86f48c204613e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_lsp-4cde0dd396248fd8)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_tui-f20234e2642b5596)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/tui.rs (target/debug/deps/tui-e87c84d5b50fbee6)
+
+running 18 tests
+test architecture_views ... ok
+test editor_and_packets ... ok
+test inject_clear_and_report ... ok
+test controls_while_busy_and_stale_results ... ok
+test mouse_actions_and_drag ... ok
+test ha_optimization_confirmation_apply_and_policy ... ok
+test live_import_edit_recovers ... ok
+test scroll_one_pane_at_a_time ... ok
+test default_frames_safe_at_console_sizes ... ok
+test exact_frames_and_monochrome ... ok
+test press_only_and_palette ... ok
+test small_sizes_and_pipes ... ok
+test tuning_diagnostics_and_rollback ... ok
+test regional_playback_and_capacity_button ... ok
+test export_targets_and_ingest ... ok
+test replay_and_scrubber ... ok
+test recovery_button_and_budget_knob ... ok
+test synergistic_replay ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.83s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_wasm-d5db26b18c94d2cc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_cal
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_catalog
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_cost
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_emit
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_hunt
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_import
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_ingest
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_ir
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_lang
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_live
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_lsp
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_tui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_wasm
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

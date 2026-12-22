@@ -1,0 +1,28 @@
+name: SysSim PR
+on:
+  pull_request:
+    paths: ['**/*.infra', '**/*.prof', '**/*.op', 'examples/policy/*.json']
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: proposed
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          path: trusted
+      - uses: ./trusted/action
+        with:
+          base_infra: trusted/examples/policy/production.infra
+          candidate_infra: proposed/examples/policy/production.infra
+          profile: proposed/examples/flash_sale/order_api.prof
+          op: proposed/examples/flash_sale/black_friday.op
+          policy: trusted/examples/policy/production_policy.json
+          hunt_budget: '0'
+          post_pr_comment: 'false'

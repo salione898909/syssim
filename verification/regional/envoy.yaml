@@ -1,0 +1,92 @@
+static_resources:
+  clusters:
+  - circuit_breakers:
+      thresholds:
+      - max_requests: 2400
+        priority: DEFAULT
+    connect_timeout: 1s
+    lb_policy: ROUND_ROBIN
+    load_assignment:
+      cluster_name: checkout
+      endpoints:
+      - lb_endpoints:
+        - endpoint:
+            address:
+              socket_address:
+                address: checkout
+                port_value: 80
+    name: checkout
+    outlier_detection:
+      base_ejection_time: 1.000000s
+      enforcing_consecutive_5xx: 0
+      enforcing_failure_percentage: 100
+      enforcing_success_rate: 0
+      failure_percentage_minimum_hosts: 1
+      failure_percentage_request_volume: 16
+      failure_percentage_threshold: 50
+      interval: 1s
+      max_ejection_percent: 100
+      max_ejection_time: 1.000000s
+    type: STRICT_DNS
+  - circuit_breakers:
+      thresholds:
+      - max_requests: 2400
+        priority: DEFAULT
+    connect_timeout: 1s
+    lb_policy: ROUND_ROBIN
+    load_assignment:
+      cluster_name: checkout-west
+      endpoints:
+      - lb_endpoints:
+        - endpoint:
+            address:
+              socket_address:
+                address: checkout-west
+                port_value: 80
+    name: checkout-west
+    outlier_detection:
+      base_ejection_time: 1.000000s
+      enforcing_consecutive_5xx: 0
+      enforcing_failure_percentage: 100
+      enforcing_success_rate: 0
+      failure_percentage_minimum_hosts: 1
+      failure_percentage_request_volume: 16
+      failure_percentage_threshold: 50
+      interval: 1s
+      max_ejection_percent: 100
+      max_ejection_time: 1.000000s
+    type: STRICT_DNS
+  listeners:
+  - address:
+      socket_address:
+        address: 0.0.0.0
+        port_value: 8080
+    filter_chains:
+    - filters:
+      - name: envoy.filters.network.http_connection_manager
+        typed_config:
+          '@type': type.googleapis.com/envoy.extensions.filters.network.http_connection_manager.v3.HttpConnectionManager
+          http_filters:
+          - name: envoy.filters.http.router
+            typed_config:
+              '@type': type.googleapis.com/envoy.extensions.filters.http.router.v3.Router
+          internal_address_config: {}
+          route_config:
+            name: routes
+            virtual_hosts:
+            - domains:
+              - '*'
+              name: app
+              routes:
+              - match:
+                  path: /buy
+                route:
+                  cluster: checkout
+                  timeout: 0.200000s
+              - match:
+                  path: /buy
+                route:
+                  cluster: checkout-west
+                  timeout: 0.200000s
+          stat_prefix: ingress
+    name: ingress

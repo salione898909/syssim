@@ -1,0 +1,711 @@
+Gate 1 · Formatting and lint
+$ cargo fmt --all --check
+
+$ cargo clippy --workspace --all-targets --locked -- -D warnings
+    Checking syssim-import v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-import)
+    Checking syssim-hunt v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-hunt)
+    Checking syssim-emit v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-emit)
+    Checking syssim-cli v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cli)
+    Checking syssim-wasm v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-wasm)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.09s
+
+Gate 2 · Rust suite
+$ cargo test --workspace --locked
+   Compiling syssim-emit v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-emit)
+   Compiling syssim-ingest v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ingest)
+   Compiling syssim-import v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-import)
+   Compiling syssim-hunt v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-hunt)
+   Compiling syssim-wasm v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-wasm)
+   Compiling syssim-cli v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.78s
+     Running unittests src/lib.rs (target/debug/deps/syssim_cal-3090b49f3994a5e8)
+
+running 1 test
+test recover ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/syssim-1f3b889ff02ccdfa)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_core-8bc1fb4276132e05)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/budget.rs (target/debug/deps/budget-e9a42fe65fcad49d)
+
+running 1 test
+test budget_in_cents_and_region_override ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/hardening.rs (target/debug/deps/hardening-20435ce09ebd1f5a)
+
+running 10 tests
+test expired_pool_ids_cannot_cancel_reused_requests ... ok
+test amplified_page_faults ... ok
+test parallel_replicas_and_partial_db_kill ... ok
+test partial_service_kill_and_restoration ... ok
+test overlapping_windows_comments_ram ... ok
+test strict_fifo_release_order ... ok
+test postgres_and_redis_victims ... ok
+test dag_hit_miss_write_and_async ... ok
+test arena_grows_and_limits ... ok
+test concurrent_capacity_above_v01_limit ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.07s
+
+     Running tests/kernel.rs (target/debug/deps/kernel-3d34cf4f5b952106)
+
+running 9 tests
+test roundtrip ... ok
+test oom ... ok
+test swap_latency ... ok
+test wal_backlog ... ok
+test stampede ... ok
+test seeded_replay_and_loss ... ok
+test breaker ... ok
+test queued_pool_timeout ... ok
+test million ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.78s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_cost-029f620028c5d368)
+
+running 1 test
+test monthly ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_emit-86ca55dc54d12dc2)
+
+running 1 test
+test tests::manifests ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/hcl.rs (target/debug/deps/hcl-60332ac57453fff2)
+
+running 2 tests
+test hcl_from_cli ... ok
+test hcl_modules ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_hunt-128fb1c17fe963ee)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/production.rs (target/debug/deps/production-fcc46256c0022312)
+
+running 3 tests
+test reject_candidate_that_only_passes_with_both_replicas ... ok
+test floors_and_spof ... ok
+test replay_every_cell_and_pair ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.17s
+
+     Running tests/search.rs (target/debug/deps/search-008491cec172bfc5)
+
+running 3 tests
+test passing_frontier ... ok
+test counterexample_replay ... ok
+test delay_and_load_search ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_import-1e275db7d34ebabf)
+
+running 3 tests
+test envoy::route_selects_upstream_and_parses_ejection ... ok
+test compose_dependencies ... ok
+test round_trip ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_ingest-a9b11cfd0ebd6355)
+
+running 2 tests
+test tests::range_shapes ... ok
+test tests::otlp_overlap_operations_and_usl ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_ir-b25c24d32c15f446)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_lang-9f804c394106655b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/check.rs (target/debug/deps/check-70f81a5be7ed6730)
+
+running 16 tests
+test E003 ... ok
+test E001 ... ok
+test E002 ... ok
+test E004 ... ok
+test E005 ... ok
+test E006 ... ok
+test E007 ... ok
+test E009 ... ok
+test E008 ... ok
+test E010 ... ok
+test comments_and_redis_budget ... ok
+test exact_location ... ok
+test bad_bounds ... ok
+test cyclic_call_plan ... ok
+test units ... ok
+test window_bounds ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_wasm-e8b14655907b9cd4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_cal
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_cost
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_emit
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_hunt
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_import
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_ingest
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_ir
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_lang
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_wasm
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+52 tests passed
+Gate 3 · Release determinism, speed and peak child RSS
+$ cargo build --release --locked -p syssim-cli
+   Compiling syssim-import v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-import)
+   Compiling syssim-emit v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-emit)
+   Compiling syssim-hunt v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-hunt)
+   Compiling syssim-ingest v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ingest)
+   Compiling syssim-cli v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cli)
+    Finished `release` profile [optimized] target(s) in 4.82s
+
+Event size 32 B asserted by compiler
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python verification/performance.py
+black_friday  seed 42  1000000 requests  52848 errors (528 bps)
+p50 659 us  p95 669 us  p99 712 us  p99.9 809 us
+bottleneck orders  OOM 0  max repl lag 187 us  retries 454  shed 52848  pool timeouts 0
+PASS  P99 Lt 100000                    actual 712
+PASS  MonthlyCost Lt 1000000           actual 885686
+PASS  ErrorRate Lt 600                 actual 528
+PASS  MaxRam(0) Lt 536870912000        actual 108502308864
+PASS  P99 Ne 0                         actual 712
+PASS  Oom(0) Eq 0                      actual 0
+PASS  Lag(3) Lt 1000000                actual 187
+Monthly USD $8856.86 · per 1M successes $0.355824
+Host ubuntu $8856.86
+Node edge $24.82
+Node orders $102.57
+Node cache $70.08
+Node db $679.60
+Node events_queue $24.82
+verification/a.json 0.6266 s · peak child RSS 8832 KiB
+black_friday  seed 42  1000000 requests  52848 errors (528 bps)
+p50 659 us  p95 669 us  p99 712 us  p99.9 809 us
+bottleneck orders  OOM 0  max repl lag 187 us  retries 454  shed 52848  pool timeouts 0
+PASS  P99 Lt 100000                    actual 712
+PASS  MonthlyCost Lt 1000000           actual 885686
+PASS  ErrorRate Lt 600                 actual 528
+PASS  MaxRam(0) Lt 536870912000        actual 108502308864
+PASS  P99 Ne 0                         actual 712
+PASS  Oom(0) Eq 0                      actual 0
+PASS  Lag(3) Lt 1000000                actual 187
+Monthly USD $8856.86 · per 1M successes $0.355824
+Host ubuntu $8856.86
+Node edge $24.82
+Node orders $102.57
+Node cache $70.08
+Node db $679.60
+Node events_queue $24.82
+verification/b.json 0.6198 s · peak child RSS 9088 KiB
+PASS 1M requests · byte-identical replay · performance and memory
+
+$ target/release/syssim run examples/oom_stress/stress.infra --profile examples/oom_stress/stress.prof examples/oom_stress/stress.op
+stress  seed 42  7500 requests  1245 errors (1660 bps)
+p50 726 us  p95 170751 us  p99 256767 us  p99.9 430591 us
+bottleneck api  OOM 4  max repl lag 0 us  retries 0  shed 0  pool timeouts 0
+FAIL  Oom(0) Eq 0                      actual 4
+FAIL  ErrorRate Lt 100                 actual 1660
+Monthly USD $227.77 · per 1M successes $0.415686
+Host ubuntu $227.77
+Node edge $22.63
+Node api $46.79
+Node cache $2.05
+
+Expected exit 1
+Gate 4 · HA floor and N-1 verification
+$ target/release/syssim check /tmp/tmpkyc1d05b/floor.infra
+/tmp/tmpkyc1d05b/floor.infra:22:15 E011 service orders has 1 replicas below min_replicas 2
+    replicas: 1 min_replicas: 2
+              ^
+
+Expected exit 2
+$ target/release/syssim optimize examples/flash_sale/flash_sale.infra --profile examples/flash_sale/order_api.prof examples/flash_sale/black_friday.op --trials 3 --min-replicas 2 --ha-n-minus-1 --write-best verification/optimized.infra --json verification/production-ha.json
+ha_n_minus_1_verified: true
+3 candidates, 1 Pareto points
+Cheapest passing $8805.57/mo · p99 712 us · 528 bps
+--- original.infra
++++ optimized.infra
+@@ -22,1 +22,1 @@
+-    replicas: 4
++    replicas: 2
+
+Balanced $8805.57/mo · p99 712 us · 528 bps
+--- original.infra
++++ optimized.infra
+@@ -22,1 +22,1 @@
+-    replicas: 4
++    replicas: 2
+
+Highest safety $8805.57/mo · p99 712 us · 528 bps
+--- original.infra
++++ optimized.infra
+@@ -22,1 +22,1 @@
+-    replicas: 4
++    replicas: 2
+
+
+$ target/release/syssim check verification/optimized.infra
+OK flash-sale · 5 nodes · 1 endpoints
+
+$ target/release/syssim run verification/optimized.infra --profile examples/flash_sale/order_api.prof examples/flash_sale/black_friday.op
+black_friday  seed 42  1000000 requests  52848 errors (528 bps)
+p50 659 us  p95 669 us  p99 712 us  p99.9 809 us
+bottleneck orders  OOM 0  max repl lag 187 us  retries 454  shed 52848  pool timeouts 0
+PASS  P99 Lt 100000                    actual 712
+PASS  MonthlyCost Lt 1000000           actual 880557
+PASS  ErrorRate Lt 600                 actual 528
+PASS  MaxRam(0) Lt 536870912000        actual 107965437952
+PASS  P99 Ne 0                         actual 712
+PASS  Oom(0) Eq 0                      actual 0
+PASS  Lag(3) Lt 1000000                actual 187
+Monthly USD $8805.57 · per 1M successes $0.353763
+Host ubuntu $8805.57
+Node edge $24.82
+Node orders $51.28
+Node cache $70.08
+Node db $679.60
+Node events_queue $24.82
+
+$ target/release/syssim optimize examples/flash_sale/flash_sale.infra --profile examples/flash_sale/order_api.prof examples/policy/compound.op --trials 4 --min-replicas 2 --ha-n-minus-1 --write-best /tmp/tmpkyc1d05b/short.infra --json verification/ha.json
+ha_n_minus_1_verified: true
+4 candidates, 1 Pareto points
+Cheapest passing $9043.98/mo · p99 711 us · 0 bps
+--- original.infra
++++ optimized.infra
+@@ -22,1 +22,1 @@
+-    replicas: 4
++    replicas: 2
+
+Balanced $9043.98/mo · p99 711 us · 0 bps
+--- original.infra
++++ optimized.infra
+@@ -22,1 +22,1 @@
+-    replicas: 4
++    replicas: 2
+
+Highest safety $9043.98/mo · p99 711 us · 0 bps
+--- original.infra
++++ optimized.infra
+@@ -22,1 +22,1 @@
+-    replicas: 4
++    replicas: 2
+
+
+$ target/release/syssim check /tmp/tmpkyc1d05b/short.infra
+OK flash-sale · 5 nodes · 1 endpoints
+
+$ target/release/syssim run /tmp/tmpkyc1d05b/short.infra --profile examples/flash_sale/order_api.prof examples/policy/compound.op
+compound  seed 42  20000 requests  0 errors (0 bps)
+p50 659 us  p95 669 us  p99 711 us  p99.9 760 us
+bottleneck orders  OOM 0  max repl lag 176 us  retries 0  shed 0  pool timeouts 0
+PASS  P99 Lt 100000                    actual 711
+PASS  ErrorRate Lt 600                 actual 0
+PASS  SpofCount Eq 0                   actual 0
+Monthly USD $9043.98 · per 1M successes $0.344139
+Host ubuntu $9043.98
+Node edge $24.82
+Node orders $51.28
+Node cache $70.08
+Node db $679.60
+Node events_queue $24.82
+
+Gate 5 · Compose, Kubernetes, mounted, adjacent and explicit Envoy
+$ target/release/syssim build examples/policy/production.infra --target compose --out verification/ha
+verification/ha/docker-compose.yml
+
+$ target/release/syssim import --from-compose verification/ha/docker-compose.yml --out verification/imported_with_envoy.infra
+Checked and wrote verification/imported_with_envoy.infra
+
+$ target/release/syssim check verification/imported_with_envoy.infra
+OK imported · 5 nodes · 1 endpoints
+
+$ target/release/syssim import --from-compose verification/ha/docker-compose.yml --envoy verification/ha/envoy.yaml --out /tmp/tmpkyc1d05b/round.infra
+Checked and wrote /tmp/tmpkyc1d05b/round.infra
+
+$ target/release/syssim import --from-compose /tmp/tmpkyc1d05b/docker-compose.yml --out /tmp/tmpkyc1d05b/round.infra
+Checked and wrote /tmp/tmpkyc1d05b/round.infra
+
+$ target/release/syssim build examples/policy/production.infra --target k8s --out verification/ha
+verification/ha/kubernetes.yaml
+
+$ target/release/syssim import --from-k8s verification/ha/kubernetes.yaml --out verification/ha/k.infra
+Checked and wrote verification/ha/k.infra
+
+$ target/release/syssim check verification/ha/k.infra
+OK imported · 5 nodes · 1 endpoints
+
+$ target/release/syssim import --from-k8s verification/ha/kubernetes.yaml --envoy verification/ha/envoy.yaml --out /tmp/tmpkyc1d05b/round.infra
+Checked and wrote /tmp/tmpkyc1d05b/round.infra
+
+$ target/release/syssim import --from-k8s /tmp/tmpkyc1d05b/kubernetes.yaml --out /tmp/tmpkyc1d05b/round.infra
+Checked and wrote /tmp/tmpkyc1d05b/round.infra
+
+Gate 6 · Offline telemetry
+$ target/release/syssim ingest --infra examples/flash_sale/flash_sale.infra --from-otel examples/telemetry/otel_flash_sale.json --from-prom examples/telemetry/prom_flash_sale.json --out-prof verification/ingested.prof --out-op verification/ingested.op
+108 spans, "Spike" workload
+
+$ target/release/syssim check examples/flash_sale/flash_sale.infra --profile verification/ingested.prof verification/ingested.op
+OK flash-sale · 5 nodes · 1 endpoints
+
+$ target/release/syssim run examples/flash_sale/flash_sale.infra --profile verification/ingested.prof verification/ingested.op
+observed  seed 42  43200 requests  0 errors (0 bps)
+p50 700 us  p95 709 us  p99 749 us  p99.9 759 us
+bottleneck orders  OOM 0  max repl lag 9 us  retries 0  shed 0  pool timeouts 0
+PASS  P99 Le 21000                     actual 749
+PASS  ErrorRate Le 90                  actual 0
+Monthly USD $5193.03 · per 1M successes $1.463732
+Host ubuntu $5193.03
+Node edge $24.82
+Node orders $102.57
+Node cache $70.08
+Node db $679.60
+Node events_queue $24.82
+
+Gate 7 · Terraform syntax, references and determinism
+$ cargo test --locked -p syssim-emit --test hcl
+   Compiling syssim-emit v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-emit)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.70s
+     Running tests/hcl.rs (target/debug/deps/hcl-ee7340701790b39d)
+
+running 2 tests
+test hcl_from_cli ... ok
+test hcl_modules ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+$ target/release/syssim build examples/flash_sale/flash_sale.infra --target terraform --out verification/terraform
+
+$ target/release/syssim build examples/flash_sale/flash_sale.infra --target terraform --out /tmp/tmpkyc1d05b/second
+
+$ cargo test --locked -p syssim-emit --test hcl hcl_from_cli
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests/hcl.rs (target/debug/deps/hcl-ee7340701790b39d)
+
+running 1 test
+test hcl_from_cli ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+
+$ terraform fmt -check verification/terraform
+
+$ target/release/syssim build /tmp/tmpkyc1d05b/gcp.infra --target terraform --out verification/terraform-gcp
+
+$ target/release/syssim build /tmp/tmpkyc1d05b/gcp.infra --target terraform --out /tmp/tmpkyc1d05b/second
+
+$ cargo test --locked -p syssim-emit --test hcl hcl_from_cli
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.03s
+     Running tests/hcl.rs (target/debug/deps/hcl-ee7340701790b39d)
+
+running 1 test
+test hcl_from_cli ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+
+$ terraform fmt -check verification/terraform-gcp
+
+Gate 8 · Synergistic pair, bounded search and exact replay
+$ target/release/syssim hunt examples/flash_sale/flash_sale.infra --profile examples/flash_sale/order_api.prof examples/policy/compound.op --compound --budget 80 --matrix verification/blast_radius.json --out-counterexample verification/compound_fail.op
+15 cells, 8 compound pairs
+Synergy orders + db · Delay + Loss
+
+$ target/release/syssim run examples/flash_sale/flash_sale.infra --profile examples/flash_sale/order_api.prof /tmp/tmpkyc1d05b/single.op
+counterexample  seed 42  20000 requests  0 errors (0 bps)
+p50 667 us  p95 50687 us  p99 51487 us  p99.9 51935 us
+bottleneck orders  OOM 0  max repl lag 176 us  retries 0  shed 0  pool timeouts 0
+PASS  P99 Lt 100000                    actual 51487
+PASS  ErrorRate Lt 600                 actual 0
+PASS  SpofCount Eq 0                   actual 0
+Monthly USD $9095.27 · per 1M successes $0.346091
+Host ubuntu $9095.27
+Node edge $24.82
+Node orders $102.57
+Node cache $70.08
+Node db $679.60
+Node events_queue $24.82
+
+$ target/release/syssim run examples/flash_sale/flash_sale.infra --profile examples/flash_sale/order_api.prof /tmp/tmpkyc1d05b/single.op
+counterexample  seed 42  20000 requests  0 errors (0 bps)
+p50 660 us  p95 669 us  p99 2207 us  p99.9 4707 us
+bottleneck orders  OOM 0  max repl lag 176 us  retries 431  shed 0  pool timeouts 0
+PASS  P99 Lt 100000                    actual 2207
+PASS  ErrorRate Lt 600                 actual 0
+PASS  SpofCount Eq 0                   actual 0
+Monthly USD $9095.27 · per 1M successes $0.346091
+Host ubuntu $9095.27
+Node edge $24.82
+Node orders $102.57
+Node cache $70.08
+Node db $679.60
+Node events_queue $24.82
+
+$ target/release/syssim run examples/flash_sale/flash_sale.infra --profile examples/flash_sale/order_api.prof verification/compound_fail.op --json /tmp/tmpkyc1d05b/pair.json
+counterexample  seed 42  20000 requests  0 errors (0 bps)
+p50 667 us  p95 50719 us  p99 102207 us  p99.9 104063 us
+bottleneck orders  OOM 0  max repl lag 176 us  retries 354  shed 0  pool timeouts 0
+FAIL  P99 Lt 100000                    actual 102207
+PASS  ErrorRate Lt 600                 actual 0
+PASS  SpofCount Eq 0                   actual 0
+Monthly USD $9095.27 · per 1M successes $0.346091
+Host ubuntu $9095.27
+Node edge $24.82
+Node orders $102.57
+Node cache $70.08
+Node db $679.60
+Node events_queue $24.82
+
+Expected exit 1
+Gate 9 · Policy decisions P001 through P008
+$ target/release/syssim check examples/policy/production.infra --profile examples/flash_sale/order_api.prof examples/policy/compound.op --policy examples/policy/production_policy.json
+OK flash-sale · 5 nodes · 1 endpoints
+
+$ target/release/syssim diff examples/policy/production.infra examples/policy/production.infra --profile examples/flash_sale/order_api.prof examples/policy/compound.op --policy examples/policy/production_policy.json --md verification/pr_report.md --json verification/pr_report.json
+## SysSim · compound · PASS
+
+Seed 42 · 20000 candidate requests
+
+| Metric | Base | Candidate | Change |
+|---|---:|---:|---:|
+| p50 | 659 µs | 659 µs | +0 µs (+0.00%) |
+| p95 | 669 µs | 669 µs | +0 µs (+0.00%) |
+| p99 | 711 µs | 711 µs | +0 µs (+0.00%) |
+| p99.9 | 760 µs | 760 µs | +0 µs (+0.00%) |
+| Error rate | 0 bps | 0 bps | +0 bps |
+| Peak host RAM | 108473761792 B | 108473761792 B | +0 B |
+| OOM kills | 0  | 0  | +0  |
+| Monthly cost | $9095.27 | $9095.27 | +$0.00/mo |
+
+
+$ target/release/syssim check /tmp/tmpkyc1d05b/unsafe.infra --profile examples/flash_sale/order_api.prof examples/policy/compound.op --policy examples/policy/production_policy.json
+P003 edge circuit_breaker false, required true
+P002 orders replicas 1, minimum 2
+P004 orders retries 4, maximum 3
+P005 orders exponential_backoff false, required true for 4 retries
+P001 compound monthly USD 15588.34, maximum 12000.00
+
+Expected exit 2
+$ target/release/syssim diff examples/policy/production.infra /tmp/tmpkyc1d05b/unsafe.infra --profile examples/flash_sale/order_api.prof examples/policy/compound.op --policy examples/policy/production_policy.json
+## SysSim · compound · FAIL
+
+Seed 42 · 20000 candidate requests
+
+| Metric | Base | Candidate | Change |
+|---|---:|---:|---:|
+| p50 | 659 µs | 2579 µs | +1920 µs (+291.35%) |
+| p95 | 669 µs | 2589 µs | +1920 µs (+287.00%) |
+| p99 | 711 µs | 2631 µs | +1920 µs (+270.04%) |
+| p99.9 | 760 µs | 2679 µs | +1919 µs (+252.50%) |
+| Error rate | 0 bps | 0 bps | +0 bps |
+| Peak host RAM | 108473761792 B | 322416805888 B | +213943044096 B |
+| OOM kills | 0  | 0  | +0  |
+| Monthly cost | $9095.27 | $15588.34 | +$6493.07/mo |
+
+- Failed `SpofCount Eq 0` with 1
+## Policy failure
+- P003 edge circuit_breaker false, required true
+- P002 orders replicas 1, minimum 2
+- P004 orders retries 4, maximum 3
+- P005 orders exponential_backoff false, required true for 4 retries
+- P001 compound monthly USD 15588.34, maximum 12000.00
+- P007 compound p99 us 711 -> 2631, maximum increase 10%
+- P008 compound monthly USD 9095.27 -> 15588.34, maximum increase 5%
+P003 edge circuit_breaker false, required true
+P002 orders replicas 1, minimum 2
+P004 orders retries 4, maximum 3
+P005 orders exponential_backoff false, required true for 4 retries
+P001 compound monthly USD 15588.34, maximum 12000.00
+P007 compound p99 us 711 -> 2631, maximum increase 10%
+P008 compound monthly USD 9095.27 -> 15588.34, maximum increase 5%
+
+Expected exit 2
+$ target/release/syssim check examples/oom_stress/stress.infra --profile examples/oom_stress/stress.prof examples/oom_stress/stress.op --policy examples/policy/production_policy.json
+P003 edge circuit_breaker false, required true
+P006 stress OOM kills 4, maximum 0
+
+Expected exit 2
+Gate 10 · Composite action local dry runs
+$ bash -n action/entrypoint.sh
+
+$ bash action/entrypoint.sh
+
+## SysSim gate · exit 0
+
+    OK flash-sale · 5 nodes · 1 endpoints
+    kill orders count 4 · seed 43 · adjacent lower value passes
+
+## SysSim · compound · PASS
+
+Seed 42 · 20000 candidate requests
+
+| Metric | Base | Candidate | Change |
+|---|---:|---:|---:|
+| p50 | 659 µs | 659 µs | +0 µs (+0.00%) |
+| p95 | 669 µs | 669 µs | +0 µs (+0.00%) |
+| p99 | 711 µs | 711 µs | +0 µs (+0.00%) |
+| p99.9 | 760 µs | 760 µs | +0 µs (+0.00%) |
+| Error rate | 0 bps | 0 bps | +0 bps |
+| Peak host RAM | 108473761792 B | 108473761792 B | +0 B |
+| OOM kills | 0  | 0  | +0  |
+| Monthly cost | $9095.27 | $9095.27 | +$0.00/mo |
+
+
+$ bash action/entrypoint.sh
+
+Expected exit 1
+## SysSim gate · exit 1
+
+    OK flash-sale · 5 nodes · 1 endpoints
+
+## SysSim · compound · REGRESSION
+
+Seed 42 · 20000 candidate requests
+
+| Metric | Base | Candidate | Change |
+|---|---:|---:|---:|
+| p50 | 659 µs | 659 µs | +0 µs (+0.00%) |
+| p95 | 669 µs | 669 µs | +0 µs (+0.00%) |
+| p99 | 711 µs | 710 µs | -1 µs (-0.14%) |
+| p99.9 | 760 µs | 760 µs | +0 µs (+0.00%) |
+| Error rate | 0 bps | 107 bps | +107 bps |
+| Peak host RAM | 108473761792 B | 108473763840 B | +2048 B |
+| OOM kills | 0  | 0  | +0  |
+| Monthly cost | $9095.27 | $9047.00 | -$48.27/mo |
+
+
+$ bash action/entrypoint.sh
+
+Expected exit 2
+## SysSim gate · exit 2
+
+    P004 orders retries 4, maximum 3
+
+## SysSim · compound · PASS
+
+Seed 42 · 20000 candidate requests
+
+| Metric | Base | Candidate | Change |
+|---|---:|---:|---:|
+| p50 | 659 µs | 659 µs | +0 µs (+0.00%) |
+| p95 | 669 µs | 669 µs | +0 µs (+0.00%) |
+| p99 | 711 µs | 711 µs | +0 µs (+0.00%) |
+| p99.9 | 760 µs | 760 µs | +0 µs (+0.00%) |
+| Error rate | 0 bps | 0 bps | +0 bps |
+| Peak host RAM | 108473761792 B | 108473761792 B | +0 B |
+| OOM kills | 0  | 0  | +0  |
+| Monthly cost | $9095.27 | $9095.27 | +$0.00/mo |
+
+## Policy failure
+- P004 orders retries 4, maximum 3
+
+Gate 11 · Rebuild, WASM parity and offline Chromium
+$ sh studio/build.sh
+   Compiling syssim-import v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-import)
+   Compiling syssim-ingest v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ingest)
+   Compiling syssim-emit v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-emit)
+   Compiling syssim-hunt v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-hunt)
+   Compiling syssim-wasm v0.4.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-wasm)
+    Finished `release` profile [optimized] target(s) in 3.00s
+
+$ node studio/smoke.cjs
+WASM smoke passed. Complete report matches native JSON including buckets and cost.
+WASM importer and CI diff passed.
+Native and WASM agree on serialized simulation, Markdown, HCL, telemetry, HA frontier and blast radius.
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python studio/browser_test.py
+PASS offline heatmap, replay, HA comparison and apply, Terraform download and sample ingestion
+PASS offline Chromium · presets, diagnostic spans, scrubber, charts, cost, recommendation apply, hunt, import, diff, 3 manifests, download, mobile overflow and console
+
+Gate 12 · Release archive and CRC check
+SysSim v0.4 gates 1-12 passed

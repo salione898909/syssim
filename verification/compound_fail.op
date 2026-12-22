@@ -1,0 +1,9 @@
+scenario counterexample {
+  seed: 42 duration: 2000000us
+  workload /order window 0us..2000000us constant 10000rps
+  chaos at 400000us delay ingress 50ms for 800000us
+  chaos at 400000us loss query 5% for 800000us
+  assert p99 < 100000us
+  assert error_rate < 6.00%
+  assert spof_count == 0
+}

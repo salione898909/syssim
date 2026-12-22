@@ -1,0 +1,40 @@
+{
+  "high": {
+    "outcomes": {
+      "success": 1440
+    },
+    "queued": 3,
+    "admitted": 67,
+    "doomed": 0,
+    "after_34ms": 0,
+    "doomed_after_34ms": 0,
+    "busy_us": 223378,
+    "doomed_us": 0,
+    "doomed_pct": 0.0,
+    "median_doomed_slack_us": null,
+    "median_doomed_wait_us": null,
+    "required_us": [
+      3334
+    ]
+  },
+  "fault": {
+    "outcomes": {
+      "success": 292,
+      "expired_holding": 942,
+      "expired_waiting": 206
+    },
+    "queued": 1435,
+    "admitted": 1230,
+    "doomed": 942,
+    "after_34ms": 1032,
+    "doomed_after_34ms": 848,
+    "busy_us": 3027802,
+    "doomed_us": 2067610,
+    "doomed_pct": 68.28749039732453,
+    "median_doomed_slack_us": 2083.0,
+    "median_doomed_wait_us": 35567.5,
+    "required_us": [
+      3334
+    ]
+  }
+}

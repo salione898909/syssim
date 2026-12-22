@@ -1,0 +1,16 @@
+[package]
+name="syssim-core"
+version="1.4.0-rc.1"
+edition="2021"
+[dependencies]
+libm="0.2"
+syssim-catalog={path="../syssim-catalog"}
+syssim-cost={path="../syssim-cost"}
+syssim-ir={path="../syssim-ir"}
+rand_core="0.6"
+rand_pcg="0.3"
+hdrhistogram={version="7",default-features=false}
+serde={version="1",features=["derive"]}
+
+[dev-dependencies]
+syssim-lang={path="../syssim-lang"}

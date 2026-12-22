@@ -1,0 +1,2346 @@
+Gate 1 · Formatting and lint
+$ cargo fmt --all --check
+
+$ cargo clippy --workspace --all-targets --locked -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.27s
+
+Gate 2 · Rust suite
+$ cargo test --workspace --locked
+   Compiling syssim-core v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-core)
+   Compiling syssim-hunt v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-hunt)
+   Compiling syssim-tui v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-tui)
+   Compiling syssim-wasm v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-wasm)
+   Compiling syssim-cli v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.14s
+     Running unittests src/lib.rs (target/debug/deps/syssim_cal-3e6bf3ed3eac4569)
+
+running 1 test
+test recover ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/syssim-e4c285d00e2742fe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_core-b1bb81c870f32cdc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/budget.rs (target/debug/deps/budget-136870b5be6ba775)
+
+running 1 test
+test budget_in_cents_and_region_override ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/hardening.rs (target/debug/deps/hardening-9fedcbc3775eae0c)
+
+running 10 tests
+test postgres_and_redis_victims ... ok
+test expired_pool_ids_cannot_cancel_reused_requests ... ok
+test amplified_page_faults ... ok
+test strict_fifo_release_order ... ok
+test parallel_replicas_and_partial_db_kill ... ok
+test partial_service_kill_and_restoration ... ok
+test overlapping_windows_comments_ram ... ok
+test dag_hit_miss_write_and_async ... ok
+test arena_grows_and_limits ... ok
+test concurrent_capacity_above_v01_limit ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.18s
+
+     Running tests/kernel.rs (target/debug/deps/kernel-177474c9200a9166)
+
+running 9 tests
+test roundtrip ... ok
+test wal_backlog ... ok
+test swap_latency ... ok
+test oom ... ok
+test seeded_replay_and_loss ... ok
+test stampede ... ok
+test breaker ... ok
+test queued_pool_timeout ... ok
+test million ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.77s
+
+     Running tests/regional.rs (target/debug/deps/regional-cec12b3504dadd96)
+
+running 2 tests
+test open_breaker_bypasses_primary ... ok
+test host_and_region_recover_with_delayed_scaling ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.56s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_cost-abd737852f4176fb)
+
+running 1 test
+test monthly ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_emit-4f0f37ef8c4ced60)
+
+running 1 test
+test tests::manifests ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running tests/hcl.rs (target/debug/deps/hcl-30238b4e8037819e)
+
+running 3 tests
+test hcl_from_cli ... ok
+test regional_hpa ... ok
+test hcl_modules ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_hunt-4a8e6bc1a52e52f1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/production.rs (target/debug/deps/production-cf34fa79fdf1d19f)
+
+running 3 tests
+test reject_candidate_that_only_passes_with_both_replicas ... ok
+test floors_and_spof ... ok
+test replay_every_cell_and_pair ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.61s
+
+     Running tests/search.rs (target/debug/deps/search-0f52b052e0e7a45d)
+
+running 3 tests
+test counterexample_replay ... ok
+test passing_frontier ... ok
+test delay_and_load_search ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_import-0eb4d12992b0eee5)
+
+running 3 tests
+test envoy::route_selects_upstream_and_parses_ejection ... ok
+test compose_dependencies ... ok
+test round_trip ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/malformed.rs (target/debug/deps/malformed-bac421f5410702b6)
+
+running 1 test
+test invalid_manifests ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_ingest-7a40cbb6d3e9bd44)
+
+running 2 tests
+test tests::range_shapes ... ok
+test tests::otlp_overlap_operations_and_usl ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running tests/malformed.rs (target/debug/deps/malformed-5e3ee0b48b909585)
+
+running 1 test
+test invalid_telemetry ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_ir-9b3ab707707b1367)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_lang-0975ba00133c18d3)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/check.rs (target/debug/deps/check-943589ab47cb07ce)
+
+running 16 tests
+test E002 ... ok
+test E003 ... ok
+test E004 ... ok
+test E005 ... ok
+test E001 ... ok
+test E007 ... ok
+test E006 ... ok
+test E008 ... ok
+test E009 ... ok
+test E010 ... ok
+test bad_bounds ... ok
+test cyclic_call_plan ... ok
+test exact_location ... ok
+test comments_and_redis_budget ... ok
+test units ... ok
+test window_bounds ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/fuzz_safety.rs (target/debug/deps/fuzz_safety-e1fbcc569f42491c)
+
+running 2 tests
+test scale_bounds ... ok
+test invalid_quantities_and_references ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_tui-72c078e5dd313824)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/tui.rs (target/debug/deps/tui-b1b8060925a8d90d)
+
+running 11 tests
+test small_sizes_and_pipes ... ok
+test controls_while_busy_and_stale_results ... ok
+test mouse_actions_and_drag ... ok
+test replay_and_scrubber ... ok
+test ha_optimization_confirmation_apply_and_policy ... ok
+test exact_frames_and_monochrome ... ok
+test default_frames_safe_at_console_sizes ... ok
+test export_targets_and_ingest ... ok
+test regional_playback_and_capacity_button ... ok
+test tuning_diagnostics_and_rollback ... ok
+test synergistic_replay ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.92s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_wasm-c7b6480b94848f28)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_cal
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_cost
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_emit
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_hunt
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_import
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_ingest
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_ir
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_lang
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_tui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_wasm
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+70 tests passed
+Gate 3 · Release determinism, speed and peak child RSS
+$ cargo build --release --locked -p syssim-cli
+    Finished `release` profile [optimized] target(s) in 0.10s
+
+Event size 32 B asserted by compiler
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python verification/performance.py
+black_friday  seed 42  1000000 requests  52848 errors (528 bps)
+p50 659 us  p95 669 us  p99 712 us  p99.9 809 us
+bottleneck orders  OOM 0  max repl lag 187 us  retries 454  shed 52848  pool timeouts 0
+PASS  P99 Lt 100000                    actual 712
+PASS  MonthlyCost Lt 1000000           actual 885686
+PASS  ErrorRate Lt 600                 actual 528
+PASS  MaxRam(0) Lt 536870912000        actual 108502308864
+PASS  P99 Ne 0                         actual 712
+PASS  Oom(0) Eq 0                      actual 0
+PASS  Lag(3) Lt 1000000                actual 187
+Monthly USD $8856.86 · per 1M successes $0.355824
+Host ubuntu $8856.86
+Node edge $24.82
+Node orders $102.57
+Node cache $70.08
+Node db $679.60
+Node events_queue $24.82
+verification/a.json 0.7979 s · peak child RSS 8832 KiB
+black_friday  seed 42  1000000 requests  52848 errors (528 bps)
+p50 659 us  p95 669 us  p99 712 us  p99.9 809 us
+bottleneck orders  OOM 0  max repl lag 187 us  retries 454  shed 52848  pool timeouts 0
+PASS  P99 Lt 100000                    actual 712
+PASS  MonthlyCost Lt 1000000           actual 885686
+PASS  ErrorRate Lt 600                 actual 528
+PASS  MaxRam(0) Lt 536870912000        actual 108502308864
+PASS  P99 Ne 0                         actual 712
+PASS  Oom(0) Eq 0                      actual 0
+PASS  Lag(3) Lt 1000000                actual 187
+Monthly USD $8856.86 · per 1M successes $0.355824
+Host ubuntu $8856.86
+Node edge $24.82
+Node orders $102.57
+Node cache $70.08
+Node db $679.60
+Node events_queue $24.82
+verification/b.json 0.9356 s · peak child RSS 9216 KiB
+PASS 1M requests · byte-identical replay · performance and memory
+
+$ target/release/syssim run examples/oom_stress/stress.infra --profile examples/oom_stress/stress.prof examples/oom_stress/stress.op
+stress  seed 42  7500 requests  1245 errors (1660 bps)
+p50 726 us  p95 170751 us  p99 256767 us  p99.9 430591 us
+bottleneck api  OOM 4  max repl lag 0 us  retries 0  shed 0  pool timeouts 0
+FAIL  Oom(0) Eq 0                      actual 4
+FAIL  ErrorRate Lt 100                 actual 1660
+Monthly USD $227.77 · per 1M successes $0.415686
+Host ubuntu $227.77
+Node edge $22.63
+Node api $46.79
+Node cache $2.05
+
+Expected exit 1
+Gate 4 · HA floor and N-1 verification
+$ target/release/syssim check /tmp/tmpevq2oxjy/floor.infra
+/tmp/tmpevq2oxjy/floor.infra:22:15 E011 service orders has 1 replicas below min_replicas 2
+    replicas: 1 min_replicas: 2
+              ^
+
+Expected exit 2
+$ target/release/syssim optimize examples/flash_sale/flash_sale.infra --profile examples/flash_sale/order_api.prof examples/flash_sale/black_friday.op --trials 3 --min-replicas 2 --ha-n-minus-1 --write-best verification/optimized.infra --json verification/production-ha.json
+ha_n_minus_1_verified: true
+3 candidates, 1 Pareto points
+Cheapest passing $8805.57/mo · p99 712 us · 528 bps
+--- original.infra
++++ optimized.infra
+@@ -22,1 +22,1 @@
+-    replicas: 4
++    replicas: 2
+
+Balanced $8805.57/mo · p99 712 us · 528 bps
+--- original.infra
++++ optimized.infra
+@@ -22,1 +22,1 @@
+-    replicas: 4
++    replicas: 2
+
+Highest safety $8805.57/mo · p99 712 us · 528 bps
+--- original.infra
++++ optimized.infra
+@@ -22,1 +22,1 @@
+-    replicas: 4
++    replicas: 2
+
+
+$ target/release/syssim check verification/optimized.infra
+OK flash-sale · 5 nodes · 1 endpoints
+
+$ target/release/syssim run verification/optimized.infra --profile examples/flash_sale/order_api.prof examples/flash_sale/black_friday.op
+black_friday  seed 42  1000000 requests  52848 errors (528 bps)
+p50 659 us  p95 669 us  p99 712 us  p99.9 809 us
+bottleneck orders  OOM 0  max repl lag 187 us  retries 454  shed 52848  pool timeouts 0
+PASS  P99 Lt 100000                    actual 712
+PASS  MonthlyCost Lt 1000000           actual 880557
+PASS  ErrorRate Lt 600                 actual 528
+PASS  MaxRam(0) Lt 536870912000        actual 107965437952
+PASS  P99 Ne 0                         actual 712
+PASS  Oom(0) Eq 0                      actual 0
+PASS  Lag(3) Lt 1000000                actual 187
+Monthly USD $8805.57 · per 1M successes $0.353763
+Host ubuntu $8805.57
+Node edge $24.82
+Node orders $51.28
+Node cache $70.08
+Node db $679.60
+Node events_queue $24.82
+
+$ target/release/syssim optimize examples/flash_sale/flash_sale.infra --profile examples/flash_sale/order_api.prof examples/policy/compound.op --trials 4 --min-replicas 2 --ha-n-minus-1 --write-best /tmp/tmpevq2oxjy/short.infra --json verification/ha.json
+ha_n_minus_1_verified: true
+4 candidates, 1 Pareto points
+Cheapest passing $9043.98/mo · p99 711 us · 0 bps
+--- original.infra
++++ optimized.infra
+@@ -22,1 +22,1 @@
+-    replicas: 4
++    replicas: 2
+
+Balanced $9043.98/mo · p99 711 us · 0 bps
+--- original.infra
++++ optimized.infra
+@@ -22,1 +22,1 @@
+-    replicas: 4
++    replicas: 2
+
+Highest safety $9043.98/mo · p99 711 us · 0 bps
+--- original.infra
++++ optimized.infra
+@@ -22,1 +22,1 @@
+-    replicas: 4
++    replicas: 2
+
+
+$ target/release/syssim check /tmp/tmpevq2oxjy/short.infra
+OK flash-sale · 5 nodes · 1 endpoints
+
+$ target/release/syssim run /tmp/tmpevq2oxjy/short.infra --profile examples/flash_sale/order_api.prof examples/policy/compound.op
+compound  seed 42  20000 requests  0 errors (0 bps)
+p50 659 us  p95 669 us  p99 711 us  p99.9 760 us
+bottleneck orders  OOM 0  max repl lag 176 us  retries 0  shed 0  pool timeouts 0
+PASS  P99 Lt 100000                    actual 711
+PASS  ErrorRate Lt 600                 actual 0
+PASS  SpofCount Eq 0                   actual 0
+Monthly USD $9043.98 · per 1M successes $0.344139
+Host ubuntu $9043.98
+Node edge $24.82
+Node orders $51.28
+Node cache $70.08
+Node db $679.60
+Node events_queue $24.82
+
+Gate 5 · Compose, Kubernetes, mounted, adjacent and explicit Envoy
+$ target/release/syssim build examples/policy/production.infra --target compose --out verification/ha
+verification/ha/docker-compose.yml
+
+$ target/release/syssim import --from-compose verification/ha/docker-compose.yml --out verification/imported_with_envoy.infra
+Checked and wrote verification/imported_with_envoy.infra
+
+$ target/release/syssim check verification/imported_with_envoy.infra
+OK imported · 5 nodes · 1 endpoints
+
+$ target/release/syssim import --from-compose verification/ha/docker-compose.yml --envoy verification/ha/envoy.yaml --out /tmp/tmpevq2oxjy/round.infra
+Checked and wrote /tmp/tmpevq2oxjy/round.infra
+
+$ target/release/syssim import --from-compose /tmp/tmpevq2oxjy/docker-compose.yml --out /tmp/tmpevq2oxjy/round.infra
+Checked and wrote /tmp/tmpevq2oxjy/round.infra
+
+$ target/release/syssim build examples/policy/production.infra --target k8s --out verification/ha
+verification/ha/kubernetes.yaml
+
+$ target/release/syssim import --from-k8s verification/ha/kubernetes.yaml --out verification/ha/k.infra
+Checked and wrote verification/ha/k.infra
+
+$ target/release/syssim check verification/ha/k.infra
+OK imported · 5 nodes · 1 endpoints
+
+$ target/release/syssim import --from-k8s verification/ha/kubernetes.yaml --envoy verification/ha/envoy.yaml --out /tmp/tmpevq2oxjy/round.infra
+Checked and wrote /tmp/tmpevq2oxjy/round.infra
+
+$ target/release/syssim import --from-k8s /tmp/tmpevq2oxjy/kubernetes.yaml --out /tmp/tmpevq2oxjy/round.infra
+Checked and wrote /tmp/tmpevq2oxjy/round.infra
+
+Gate 6 · Offline telemetry
+$ target/release/syssim ingest --infra examples/flash_sale/flash_sale.infra --from-otel examples/telemetry/otel_flash_sale.json --from-prom examples/telemetry/prom_flash_sale.json --out-prof verification/ingested.prof --out-op verification/ingested.op
+108 spans, "Spike" workload
+
+$ target/release/syssim check examples/flash_sale/flash_sale.infra --profile verification/ingested.prof verification/ingested.op
+OK flash-sale · 5 nodes · 1 endpoints
+
+$ target/release/syssim run examples/flash_sale/flash_sale.infra --profile verification/ingested.prof verification/ingested.op
+observed  seed 42  43200 requests  0 errors (0 bps)
+p50 700 us  p95 709 us  p99 749 us  p99.9 759 us
+bottleneck orders  OOM 0  max repl lag 9 us  retries 0  shed 0  pool timeouts 0
+PASS  P99 Le 21000                     actual 749
+PASS  ErrorRate Le 90                  actual 0
+Monthly USD $5193.03 · per 1M successes $1.463732
+Host ubuntu $5193.03
+Node edge $24.82
+Node orders $102.57
+Node cache $70.08
+Node db $679.60
+Node events_queue $24.82
+
+Gate 7 · Terraform syntax, references and determinism
+$ cargo test --locked -p syssim-emit --test hcl
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running tests/hcl.rs (target/debug/deps/hcl-dad299853fa5ad61)
+
+running 3 tests
+test hcl_from_cli ... ok
+test regional_hpa ... ok
+test hcl_modules ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+$ target/release/syssim build examples/flash_sale/flash_sale.infra --target terraform --out verification/terraform
+
+$ target/release/syssim build examples/flash_sale/flash_sale.infra --target terraform --out /tmp/tmpevq2oxjy/second
+
+$ cargo test --locked -p syssim-emit --test hcl hcl_from_cli
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running tests/hcl.rs (target/debug/deps/hcl-dad299853fa5ad61)
+
+running 1 test
+test hcl_from_cli ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+$ terraform fmt -check verification/terraform
+
+$ target/release/syssim build /tmp/tmpevq2oxjy/gcp.infra --target terraform --out verification/terraform-gcp
+
+$ target/release/syssim build /tmp/tmpevq2oxjy/gcp.infra --target terraform --out /tmp/tmpevq2oxjy/second
+
+$ cargo test --locked -p syssim-emit --test hcl hcl_from_cli
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s
+     Running tests/hcl.rs (target/debug/deps/hcl-dad299853fa5ad61)
+
+running 1 test
+test hcl_from_cli ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+$ terraform fmt -check verification/terraform-gcp
+
+Gate 8 · Synergistic pair, bounded search and exact replay
+$ target/release/syssim hunt examples/flash_sale/flash_sale.infra --profile examples/flash_sale/order_api.prof examples/policy/compound.op --compound --budget 80 --matrix verification/blast_radius.json --out-counterexample verification/compound_fail.op
+15 cells, 8 compound pairs
+Synergy orders + db · Delay + Loss
+
+$ target/release/syssim run examples/flash_sale/flash_sale.infra --profile examples/flash_sale/order_api.prof /tmp/tmpevq2oxjy/single.op
+counterexample  seed 42  20000 requests  0 errors (0 bps)
+p50 667 us  p95 50687 us  p99 51487 us  p99.9 51935 us
+bottleneck orders  OOM 0  max repl lag 176 us  retries 0  shed 0  pool timeouts 0
+PASS  P99 Lt 100000                    actual 51487
+PASS  ErrorRate Lt 600                 actual 0
+PASS  SpofCount Eq 0                   actual 0
+Monthly USD $9095.27 · per 1M successes $0.346091
+Host ubuntu $9095.27
+Node edge $24.82
+Node orders $102.57
+Node cache $70.08
+Node db $679.60
+Node events_queue $24.82
+
+$ target/release/syssim run examples/flash_sale/flash_sale.infra --profile examples/flash_sale/order_api.prof /tmp/tmpevq2oxjy/single.op
+counterexample  seed 42  20000 requests  0 errors (0 bps)
+p50 660 us  p95 669 us  p99 2207 us  p99.9 4707 us
+bottleneck orders  OOM 0  max repl lag 176 us  retries 431  shed 0  pool timeouts 0
+PASS  P99 Lt 100000                    actual 2207
+PASS  ErrorRate Lt 600                 actual 0
+PASS  SpofCount Eq 0                   actual 0
+Monthly USD $9095.27 · per 1M successes $0.346091
+Host ubuntu $9095.27
+Node edge $24.82
+Node orders $102.57
+Node cache $70.08
+Node db $679.60
+Node events_queue $24.82
+
+$ target/release/syssim run examples/flash_sale/flash_sale.infra --profile examples/flash_sale/order_api.prof verification/compound_fail.op --json /tmp/tmpevq2oxjy/pair.json
+counterexample  seed 42  20000 requests  0 errors (0 bps)
+p50 667 us  p95 50719 us  p99 102207 us  p99.9 104063 us
+bottleneck orders  OOM 0  max repl lag 176 us  retries 354  shed 0  pool timeouts 0
+FAIL  P99 Lt 100000                    actual 102207
+PASS  ErrorRate Lt 600                 actual 0
+PASS  SpofCount Eq 0                   actual 0
+Monthly USD $9095.27 · per 1M successes $0.346091
+Host ubuntu $9095.27
+Node edge $24.82
+Node orders $102.57
+Node cache $70.08
+Node db $679.60
+Node events_queue $24.82
+
+Expected exit 1
+Gate 9 · Policy decisions P001 through P008
+$ target/release/syssim check examples/policy/production.infra --profile examples/flash_sale/order_api.prof examples/policy/compound.op --policy examples/policy/production_policy.json
+OK flash-sale · 5 nodes · 1 endpoints
+
+$ target/release/syssim diff examples/policy/production.infra examples/policy/production.infra --profile examples/flash_sale/order_api.prof examples/policy/compound.op --policy examples/policy/production_policy.json --md verification/pr_report.md --json verification/pr_report.json
+## SysSim · compound · PASS
+
+Seed 42 · 20000 candidate requests
+
+| Metric | Base | Candidate | Change |
+|---|---:|---:|---:|
+| p50 | 659 µs | 659 µs | +0 µs (+0.00%) |
+| p95 | 669 µs | 669 µs | +0 µs (+0.00%) |
+| p99 | 711 µs | 711 µs | +0 µs (+0.00%) |
+| p99.9 | 760 µs | 760 µs | +0 µs (+0.00%) |
+| Error rate | 0 bps | 0 bps | +0 bps |
+| Peak host RAM | 108473761792 B | 108473761792 B | +0 B |
+| OOM kills | 0  | 0  | +0  |
+| Monthly cost | $9095.27 | $9095.27 | +$0.00/mo |
+
+
+$ target/release/syssim check /tmp/tmpevq2oxjy/unsafe.infra --profile examples/flash_sale/order_api.prof examples/policy/compound.op --policy examples/policy/production_policy.json
+P003 edge circuit_breaker false, required true
+P002 orders replicas 1, minimum 2
+P004 orders retries 4, maximum 3
+P005 orders exponential_backoff false, required true for 4 retries
+P001 compound monthly USD 15588.34, maximum 12000.00
+
+Expected exit 2
+$ target/release/syssim diff examples/policy/production.infra /tmp/tmpevq2oxjy/unsafe.infra --profile examples/flash_sale/order_api.prof examples/policy/compound.op --policy examples/policy/production_policy.json
+## SysSim · compound · FAIL
+
+Seed 42 · 20000 candidate requests
+
+| Metric | Base | Candidate | Change |
+|---|---:|---:|---:|
+| p50 | 659 µs | 2579 µs | +1920 µs (+291.35%) |
+| p95 | 669 µs | 2589 µs | +1920 µs (+287.00%) |
+| p99 | 711 µs | 2631 µs | +1920 µs (+270.04%) |
+| p99.9 | 760 µs | 2679 µs | +1919 µs (+252.50%) |
+| Error rate | 0 bps | 0 bps | +0 bps |
+| Peak host RAM | 108473761792 B | 322416805888 B | +213943044096 B |
+| OOM kills | 0  | 0  | +0  |
+| Monthly cost | $9095.27 | $15588.34 | +$6493.07/mo |
+
+- Failed `SpofCount Eq 0` with 1
+## Policy failure
+- P003 edge circuit_breaker false, required true
+- P002 orders replicas 1, minimum 2
+- P004 orders retries 4, maximum 3
+- P005 orders exponential_backoff false, required true for 4 retries
+- P001 compound monthly USD 15588.34, maximum 12000.00
+- P007 compound p99 us 711 -> 2631, maximum increase 10%
+- P008 compound monthly USD 9095.27 -> 15588.34, maximum increase 5%
+P003 edge circuit_breaker false, required true
+P002 orders replicas 1, minimum 2
+P004 orders retries 4, maximum 3
+P005 orders exponential_backoff false, required true for 4 retries
+P001 compound monthly USD 15588.34, maximum 12000.00
+P007 compound p99 us 711 -> 2631, maximum increase 10%
+P008 compound monthly USD 9095.27 -> 15588.34, maximum increase 5%
+
+Expected exit 2
+$ target/release/syssim check examples/oom_stress/stress.infra --profile examples/oom_stress/stress.prof examples/oom_stress/stress.op --policy examples/policy/production_policy.json
+P003 edge circuit_breaker false, required true
+P006 stress OOM kills 4, maximum 0
+
+Expected exit 2
+Gate 10 · Composite action local dry runs
+$ bash -n action/entrypoint.sh
+
+$ bash action/entrypoint.sh
+
+## SysSim gate · exit 0
+
+    OK flash-sale · 5 nodes · 1 endpoints
+    kill orders count 4 · seed 43 · adjacent lower value passes
+
+## SysSim · compound · PASS
+
+Seed 42 · 20000 candidate requests
+
+| Metric | Base | Candidate | Change |
+|---|---:|---:|---:|
+| p50 | 659 µs | 659 µs | +0 µs (+0.00%) |
+| p95 | 669 µs | 669 µs | +0 µs (+0.00%) |
+| p99 | 711 µs | 711 µs | +0 µs (+0.00%) |
+| p99.9 | 760 µs | 760 µs | +0 µs (+0.00%) |
+| Error rate | 0 bps | 0 bps | +0 bps |
+| Peak host RAM | 108473761792 B | 108473761792 B | +0 B |
+| OOM kills | 0  | 0  | +0  |
+| Monthly cost | $9095.27 | $9095.27 | +$0.00/mo |
+
+
+$ bash action/entrypoint.sh
+
+Expected exit 1
+## SysSim gate · exit 1
+
+    OK flash-sale · 5 nodes · 1 endpoints
+
+## SysSim · compound · REGRESSION
+
+Seed 42 · 20000 candidate requests
+
+| Metric | Base | Candidate | Change |
+|---|---:|---:|---:|
+| p50 | 659 µs | 659 µs | +0 µs (+0.00%) |
+| p95 | 669 µs | 669 µs | +0 µs (+0.00%) |
+| p99 | 711 µs | 710 µs | -1 µs (-0.14%) |
+| p99.9 | 760 µs | 760 µs | +0 µs (+0.00%) |
+| Error rate | 0 bps | 107 bps | +107 bps |
+| Peak host RAM | 108473761792 B | 108473763840 B | +2048 B |
+| OOM kills | 0  | 0  | +0  |
+| Monthly cost | $9095.27 | $9047.00 | -$48.27/mo |
+
+
+$ bash action/entrypoint.sh
+
+Expected exit 2
+## SysSim gate · exit 2
+
+    P004 orders retries 4, maximum 3
+
+## SysSim · compound · PASS
+
+Seed 42 · 20000 candidate requests
+
+| Metric | Base | Candidate | Change |
+|---|---:|---:|---:|
+| p50 | 659 µs | 659 µs | +0 µs (+0.00%) |
+| p95 | 669 µs | 669 µs | +0 µs (+0.00%) |
+| p99 | 711 µs | 711 µs | +0 µs (+0.00%) |
+| p99.9 | 760 µs | 760 µs | +0 µs (+0.00%) |
+| Error rate | 0 bps | 0 bps | +0 bps |
+| Peak host RAM | 108473761792 B | 108473761792 B | +0 B |
+| OOM kills | 0  | 0  | +0  |
+| Monthly cost | $9095.27 | $9095.27 | +$0.00/mo |
+
+## Policy failure
+- P004 orders retries 4, maximum 3
+
+Gate 11 · Rebuild, WASM parity and offline Chromium
+$ sh studio/build.sh
+   Compiling syssim-core v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-core)
+   Compiling syssim-hunt v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-hunt)
+   Compiling syssim-wasm v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-wasm)
+    Finished `release` profile [optimized] target(s) in 4.28s
+
+$ node studio/smoke.cjs
+WASM smoke passed. Complete report matches native JSON including buckets and cost.
+WASM importer and CI diff passed.
+Native and WASM agree on serialized simulation, Markdown, HCL, telemetry, HA frontier and blast radius.
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python studio/browser_test.py
+PASS offline heatmap, replay, HA comparison and apply, Terraform download and sample ingestion
+PASS offline Chromium · presets, diagnostic spans, scrubber, charts, cost, recommendation apply, hunt, import, diff, 3 manifests, download, mobile overflow and console
+
+Gate 12 · Release archive and CRC check
+SysSim v0.4 gates 1-12 passed
+Gate 13 · Native terminal UI and deterministic TestBackend snapshots
+$ cargo test --locked -p syssim-tui
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running unittests src/lib.rs (target/debug/deps/syssim_tui-0a450272d3c5c867)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/tui.rs (target/debug/deps/tui-18df292946fd0744)
+
+running 11 tests
+test small_sizes_and_pipes ... ok
+test controls_while_busy_and_stale_results ... ok
+test mouse_actions_and_drag ... ok
+test exact_frames_and_monochrome ... ok
+test replay_and_scrubber ... ok
+test default_frames_safe_at_console_sizes ... ok
+test ha_optimization_confirmation_apply_and_policy ... ok
+test export_targets_and_ingest ... ok
+test regional_playback_and_capacity_button ... ok
+test tuning_diagnostics_and_rollback ... ok
+test synergistic_replay ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.91s
+
+   Doc-tests syssim_tui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+$ cargo tree --locked -p syssim-ir --edges normal
+syssim-ir v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir)
+├── bincode v1.3.3
+│   └── serde v1.0.230
+│       ├── serde_core v1.0.230
+│       └── serde_derive v1.0.230 (proc-macro)
+│           ├── proc-macro2 v1.0.107
+│           │   └── unicode-ident v1.0.27
+│           ├── quote v1.0.47
+│           │   └── proc-macro2 v1.0.107 (*)
+│           └── syn v3.0.10
+│               ├── proc-macro2 v1.0.107 (*)
+│               ├── quote v1.0.47 (*)
+│               └── unicode-ident v1.0.27
+├── serde v1.0.230 (*)
+└── serde_json v1.0.157
+    ├── itoa v1.0.19
+    ├── memchr v2.8.4
+    ├── serde_core v1.0.230
+    └── zmij v1.0.23
+
+$ cargo tree --locked -p syssim-core --edges normal
+syssim-core v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-core)
+├── hdrhistogram v7.6.0
+│   ├── byteorder v1.5.1
+│   └── num-traits v0.2.19
+├── rand_core v0.6.4
+├── rand_pcg v0.3.1
+│   └── rand_core v0.6.4
+├── serde v1.0.230
+│   ├── serde_core v1.0.230
+│   └── serde_derive v1.0.230 (proc-macro)
+│       ├── proc-macro2 v1.0.107
+│       │   └── unicode-ident v1.0.27
+│       ├── quote v1.0.47
+│       │   └── proc-macro2 v1.0.107 (*)
+│       └── syn v3.0.10
+│           ├── proc-macro2 v1.0.107 (*)
+│           ├── quote v1.0.47 (*)
+│           └── unicode-ident v1.0.27
+├── syssim-cost v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cost)
+│   ├── serde v1.0.230 (*)
+│   └── syssim-ir v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir)
+│       ├── bincode v1.3.3
+│       │   └── serde v1.0.230 (*)
+│       ├── serde v1.0.230 (*)
+│       └── serde_json v1.0.157
+│           ├── itoa v1.0.19
+│           ├── memchr v2.8.4
+│           ├── serde_core v1.0.230
+│           └── zmij v1.0.23
+└── syssim-ir v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir) (*)
+
+$ cargo tree --locked -p syssim-lang --edges normal
+syssim-lang v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-lang)
+└── syssim-ir v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir)
+    ├── bincode v1.3.3
+    │   └── serde v1.0.230
+    │       ├── serde_core v1.0.230
+    │       └── serde_derive v1.0.230 (proc-macro)
+    │           ├── proc-macro2 v1.0.107
+    │           │   └── unicode-ident v1.0.27
+    │           ├── quote v1.0.47
+    │           │   └── proc-macro2 v1.0.107 (*)
+    │           └── syn v3.0.10
+    │               ├── proc-macro2 v1.0.107 (*)
+    │               ├── quote v1.0.47 (*)
+    │               └── unicode-ident v1.0.27
+    ├── serde v1.0.230 (*)
+    └── serde_json v1.0.157
+        ├── itoa v1.0.19
+        ├── memchr v2.8.4
+        ├── serde_core v1.0.230
+        └── zmij v1.0.23
+
+$ cargo tree --locked -p syssim-hunt --edges normal
+syssim-hunt v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-hunt)
+├── rayon v1.12.0
+│   ├── either v1.19.0
+│   └── rayon-core v1.13.0
+│       ├── crossbeam-deque v0.8.8
+│       │   ├── crossbeam-epoch v0.9.21
+│       │   │   └── crossbeam-utils v0.8.23
+│       │   └── crossbeam-utils v0.8.23
+│       └── crossbeam-utils v0.8.23
+├── serde v1.0.230
+│   ├── serde_core v1.0.230
+│   └── serde_derive v1.0.230 (proc-macro)
+│       ├── proc-macro2 v1.0.107
+│       │   └── unicode-ident v1.0.27
+│       ├── quote v1.0.47
+│       │   └── proc-macro2 v1.0.107 (*)
+│       └── syn v3.0.10
+│           ├── proc-macro2 v1.0.107 (*)
+│           ├── quote v1.0.47 (*)
+│           └── unicode-ident v1.0.27
+├── serde_json v1.0.157
+│   ├── itoa v1.0.19
+│   ├── memchr v2.8.4
+│   ├── serde_core v1.0.230
+│   └── zmij v1.0.23
+├── syssim-core v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-core)
+│   ├── hdrhistogram v7.6.0
+│   │   ├── byteorder v1.5.1
+│   │   └── num-traits v0.2.19
+│   ├── rand_core v0.6.4
+│   ├── rand_pcg v0.3.1
+│   │   └── rand_core v0.6.4
+│   ├── serde v1.0.230 (*)
+│   ├── syssim-cost v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cost)
+│   │   ├── serde v1.0.230 (*)
+│   │   └── syssim-ir v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir)
+│   │       ├── bincode v1.3.3
+│   │       │   └── serde v1.0.230 (*)
+│   │       ├── serde v1.0.230 (*)
+│   │       └── serde_json v1.0.157 (*)
+│   └── syssim-ir v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir) (*)
+├── syssim-ir v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir) (*)
+└── syssim-lang v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-lang)
+    └── syssim-ir v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir) (*)
+
+$ cargo tree --locked -p syssim-emit --edges normal
+syssim-emit v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-emit)
+├── serde_json v1.0.157
+│   ├── itoa v1.0.19
+│   ├── memchr v2.8.4
+│   ├── serde_core v1.0.230
+│   └── zmij v1.0.23
+├── serde_yaml v0.9.34+deprecated
+│   ├── indexmap v2.15.0
+│   │   ├── equivalent v1.0.3
+│   │   └── hashbrown v0.17.2
+│   ├── itoa v1.0.19
+│   ├── ryu v1.0.23
+│   ├── serde v1.0.230
+│   │   ├── serde_core v1.0.230
+│   │   └── serde_derive v1.0.230 (proc-macro)
+│   │       ├── proc-macro2 v1.0.107
+│   │       │   └── unicode-ident v1.0.27
+│   │       ├── quote v1.0.47
+│   │       │   └── proc-macro2 v1.0.107 (*)
+│   │       └── syn v3.0.10
+│   │           ├── proc-macro2 v1.0.107 (*)
+│   │           ├── quote v1.0.47 (*)
+│   │           └── unicode-ident v1.0.27
+│   └── unsafe-libyaml v0.2.11
+├── syssim-cost v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cost)
+│   ├── serde v1.0.230 (*)
+│   └── syssim-ir v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir)
+│       ├── bincode v1.3.3
+│       │   └── serde v1.0.230 (*)
+│       ├── serde v1.0.230 (*)
+│       └── serde_json v1.0.157 (*)
+└── syssim-ir v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir) (*)
+
+$ cargo tree --locked -p syssim-wasm --edges normal
+syssim-wasm v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-wasm)
+├── js-sys v0.3.82
+│   ├── once_cell v1.21.4
+│   └── wasm-bindgen v0.2.105
+│       ├── cfg-if v1.0.5
+│       ├── once_cell v1.21.4
+│       ├── wasm-bindgen-macro v0.2.105 (proc-macro)
+│       │   ├── quote v1.0.47
+│       │   │   └── proc-macro2 v1.0.107
+│       │   │       └── unicode-ident v1.0.27
+│       │   └── wasm-bindgen-macro-support v0.2.105
+│       │       ├── bumpalo v3.20.4
+│       │       ├── proc-macro2 v1.0.107 (*)
+│       │       ├── quote v1.0.47 (*)
+│       │       ├── syn v2.0.119
+│       │       │   ├── proc-macro2 v1.0.107 (*)
+│       │       │   ├── quote v1.0.47 (*)
+│       │       │   └── unicode-ident v1.0.27
+│       │       └── wasm-bindgen-shared v0.2.105
+│       │           └── unicode-ident v1.0.27
+│       └── wasm-bindgen-shared v0.2.105 (*)
+├── serde v1.0.230
+│   ├── serde_core v1.0.230
+│   └── serde_derive v1.0.230 (proc-macro)
+│       ├── proc-macro2 v1.0.107 (*)
+│       ├── quote v1.0.47 (*)
+│       └── syn v3.0.10
+│           ├── proc-macro2 v1.0.107 (*)
+│           ├── quote v1.0.47 (*)
+│           └── unicode-ident v1.0.27
+├── serde_json v1.0.157
+│   ├── itoa v1.0.19
+│   ├── memchr v2.8.4
+│   ├── serde_core v1.0.230
+│   └── zmij v1.0.23
+├── syssim-core v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-core)
+│   ├── hdrhistogram v7.6.0
+│   │   ├── byteorder v1.5.1
+│   │   └── num-traits v0.2.19
+│   ├── rand_core v0.6.4
+│   ├── rand_pcg v0.3.1
+│   │   └── rand_core v0.6.4
+│   ├── serde v1.0.230 (*)
+│   ├── syssim-cost v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cost)
+│   │   ├── serde v1.0.230 (*)
+│   │   └── syssim-ir v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir)
+│   │       ├── bincode v1.3.3
+│   │       │   └── serde v1.0.230 (*)
+│   │       ├── serde v1.0.230 (*)
+│   │       └── serde_json v1.0.157 (*)
+│   └── syssim-ir v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir) (*)
+├── syssim-cost v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cost) (*)
+├── syssim-emit v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-emit)
+│   ├── serde_json v1.0.157 (*)
+│   ├── serde_yaml v0.9.34+deprecated
+│   │   ├── indexmap v2.15.0
+│   │   │   ├── equivalent v1.0.3
+│   │   │   └── hashbrown v0.17.2
+│   │   ├── itoa v1.0.19
+│   │   ├── ryu v1.0.23
+│   │   ├── serde v1.0.230 (*)
+│   │   └── unsafe-libyaml v0.2.11
+│   ├── syssim-cost v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cost) (*)
+│   └── syssim-ir v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir) (*)
+├── syssim-hunt v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-hunt)
+│   ├── rayon v1.12.0
+│   │   ├── either v1.19.0
+│   │   └── rayon-core v1.13.0
+│   │       ├── crossbeam-deque v0.8.8
+│   │       │   ├── crossbeam-epoch v0.9.21
+│   │       │   │   └── crossbeam-utils v0.8.23
+│   │       │   └── crossbeam-utils v0.8.23
+│   │       └── crossbeam-utils v0.8.23
+│   ├── serde v1.0.230 (*)
+│   ├── serde_json v1.0.157 (*)
+│   ├── syssim-core v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-core) (*)
+│   ├── syssim-ir v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir) (*)
+│   └── syssim-lang v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-lang)
+│       └── syssim-ir v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir) (*)
+├── syssim-import v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-import)
+│   ├── serde v1.0.230 (*)
+│   ├── serde_json v1.0.157 (*)
+│   ├── serde_yaml v0.9.34+deprecated (*)
+│   ├── syssim-ir v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir) (*)
+│   └── syssim-lang v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-lang) (*)
+├── syssim-ingest v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ingest)
+│   ├── serde v1.0.230 (*)
+│   ├── serde_json v1.0.157 (*)
+│   ├── syssim-cal v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cal)
+│   │   ├── csv v1.4.0
+│   │   │   ├── csv-core v0.1.13
+│   │   │   │   └── memchr v2.8.4
+│   │   │   ├── itoa v1.0.19
+│   │   │   ├── ryu v1.0.23
+│   │   │   └── serde_core v1.0.230
+│   │   ├── serde v1.0.230 (*)
+│   │   └── serde_json v1.0.157 (*)
+│   ├── syssim-ir v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir) (*)
+│   └── syssim-lang v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-lang) (*)
+├── syssim-ir v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir) (*)
+├── syssim-lang v0.7.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-lang) (*)
+└── wasm-bindgen v0.2.105 (*)
+
+$ syssim tui < /dev/null  (captured stdout and stderr)
+syssim tui needs a TTY on stdin and stdout. Use --snapshot 120x36 for headless output.
+
+$ target/release/syssim tui --snapshot 1x1 --ascii
+T
+
+$ target/release/syssim tui --snapshot 40x12
+                                        
+                                        
+                                        
+                                        
+           Terminal too small           
+              (min 60x18,               
+             current 40x12)             
+                                        
+                                        
+                                        
+                                        
+                                        
+
+$ target/release/syssim tui --snapshot 120x36 --tab overview --ascii --no-color
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ + VERDICT & POLICY ---------++ LATENCY & ERRORS ----------++ THROUGHPUT & HEALTH ------++ MONTHLY COST --------------+ 
+ |SLA: PASS                  ||p99: 0.71 ms                ||10,000 RPS                 ||$8,856.86                   | 
+ |Policy: FAIL P004          ||p50: 0.66 ms                ||OOM 0  SPOF 0              ||$0.3558 / 1M req            | 
+ |orders retries 4, maximum 3||Err 52,848 / 528 bps        ||Limit: orders              ||Seed 42                     | 
+ +---------------------------++----------------------------++---------------------------++----------------------------+ 
+ + CLUSTER TOPOLOGY ---------------------------------------++ LIVE TELEMETRY  /  now & peak --------------------------+ 
+ |edge                                          x1  20% OK ||Latency p99      0.71 ms     peak   41.12 ms             | 
+ |edge -sync-> orders                           x4   0% OK ||............................#............................| 
+ |orders -sync-> cache                          x1   0% OK ||.........................................................| 
+ |orders -miss-> db                             x3   2% OK ||Error Rate       0.00 %      peak  100.00 %              | 
+ |orders -async-> events_queue                  x1   0% OK ||............................####.........................| 
+ |                                                         ||.........................................................| 
+ |                                                         ||Host RAM       101.02 GiB    peak  101.05 GiB            | 
+ |                                                         ||#########################################################| 
+ +---------------------------------------------------------+|=====....................................................| 
+ + SLA ASSERTIONS & POLICY --------------------------------+|Swap             0.00 MiB    peak    0.00 MiB            | 
+ |P004 orders retries 4, maximum 3 [4]                     ||.........................................................| 
+ |[PASS] p99 Latency < 100.00 ms (actual 0.71 ms)          ||.........................................................| 
+ |[PASS] Monthly Cost < $10,000.00 (actual $8,856.86)      ||DB Pool          2.00 %      peak    5.00 %              | 
+ |[PASS] Error Rate < 6.00% (actual 5.28%)                 ||-----------####--------------..--------------------------| 
+ |[PASS] Host ubuntu RAM < 500.0 GiB (actual 101.1 GiB)    ||=........................................................| 
+ |[PASS] p99 Latency != 0.00 ms (actual 0.71 ms)           ||Replica Lag      0.03 ms     peak    0.19 ms             | 
+ |[PASS] Host ubuntu OOM Kills == 0 (actual 0)             ||########-#.=====##.#######.==...#..###-###.==..=.=##...##| 
+ |[PASS] DB Replication Lag < 1000.00 ms (actual 0.19 ms)  ||==========...............................................| 
+ |                                                         ||Active Replicas    4.00        peak    4.00              | 
+ |                                                         ||#########################################################| 
+ |                                                         ||=========================================================| 
+ +---------------------------------------------------------++---------------------------------------------------------+ 
+ + REPLAY ------------------------------------------------------------------------------------------------------------+ 
+ |[ Play ]   0 / 100s   No active fault                                                                               | 
+ ||---------------------#######----------------------------#######----------------------------------------------------| 
+ +--------------------------------------------------------------------------------------------------------------------+ 
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | Space play | Arrows scrub | ? Help | q Quit                                                        
+
+$ target/release/syssim tui --snapshot 120x36 --tab overview --ascii --no-color
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ + VERDICT & POLICY ---------++ LATENCY & ERRORS ----------++ THROUGHPUT & HEALTH ------++ MONTHLY COST --------------+ 
+ |SLA: PASS                  ||p99: 0.71 ms                ||10,000 RPS                 ||$8,856.86                   | 
+ |Policy: FAIL P004          ||p50: 0.66 ms                ||OOM 0  SPOF 0              ||$0.3558 / 1M req            | 
+ |orders retries 4, maximum 3||Err 52,848 / 528 bps        ||Limit: orders              ||Seed 42                     | 
+ +---------------------------++----------------------------++---------------------------++----------------------------+ 
+ + CLUSTER TOPOLOGY ---------------------------------------++ LIVE TELEMETRY  /  now & peak --------------------------+ 
+ |edge                                          x1  20% OK ||Latency p99      0.71 ms     peak   41.12 ms             | 
+ |edge -sync-> orders                           x4   0% OK ||............................#............................| 
+ |orders -sync-> cache                          x1   0% OK ||.........................................................| 
+ |orders -miss-> db                             x3   2% OK ||Error Rate       0.00 %      peak  100.00 %              | 
+ |orders -async-> events_queue                  x1   0% OK ||............................####.........................| 
+ |                                                         ||.........................................................| 
+ |                                                         ||Host RAM       101.02 GiB    peak  101.05 GiB            | 
+ |                                                         ||#########################################################| 
+ +---------------------------------------------------------+|=====....................................................| 
+ + SLA ASSERTIONS & POLICY --------------------------------+|Swap             0.00 MiB    peak    0.00 MiB            | 
+ |P004 orders retries 4, maximum 3 [4]                     ||.........................................................| 
+ |[PASS] p99 Latency < 100.00 ms (actual 0.71 ms)          ||.........................................................| 
+ |[PASS] Monthly Cost < $10,000.00 (actual $8,856.86)      ||DB Pool          2.00 %      peak    5.00 %              | 
+ |[PASS] Error Rate < 6.00% (actual 5.28%)                 ||-----------####--------------..--------------------------| 
+ |[PASS] Host ubuntu RAM < 500.0 GiB (actual 101.1 GiB)    ||=........................................................| 
+ |[PASS] p99 Latency != 0.00 ms (actual 0.71 ms)           ||Replica Lag      0.03 ms     peak    0.19 ms             | 
+ |[PASS] Host ubuntu OOM Kills == 0 (actual 0)             ||########-#.=====##.#######.==...#..###-###.==..=.=##...##| 
+ |[PASS] DB Replication Lag < 1000.00 ms (actual 0.19 ms)  ||==========...............................................| 
+ |                                                         ||Active Replicas    4.00        peak    4.00              | 
+ |                                                         ||#########################################################| 
+ |                                                         ||=========================================================| 
+ +---------------------------------------------------------++---------------------------------------------------------+ 
+ + REPLAY ------------------------------------------------------------------------------------------------------------+ 
+ |[ Play ]   0 / 100s   No active fault                                                                               | 
+ ||---------------------#######----------------------------#######----------------------------------------------------| 
+ +--------------------------------------------------------------------------------------------------------------------+ 
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | Space play | Arrows scrub | ? Help | q Quit                                                        
+
+overview 120x36 byte-identical
+$ target/release/syssim tui --snapshot 120x36 --tab blast --ascii --no-color
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ [ Capacity Curve ] [ Scan Blast ] [ Compound Search ] [ Replay Fault ]                                                 
+ BLAST RADIUS   /   p99 ms  +  error %  ------------------------------------------------------------------------------- 
+ Arrows or hjkl move    Enter replay    c compound search    s select pair    r scan singles                            
+                                                                                                                        
+              Kill                 Delay                Loss                 CPU throttle         Leak                  
+ edge         > FAIL  0.70             --                   --                   --                   --                
+                40.00% err                                                                                              
+ orders         LOW  0.71            WARN 50.69           WARN  0.71           LOW  0.92            LOW  0.71           
+                 0.00% err            0.00% err            2.01% err            0.00% err            0.00% err          
+ cache          LOW  0.72            FAIL  0.70           WARN  2.01             --                   --                
+                 0.00% err           40.05% err            0.00% err                                                    
+ db             LOW  0.71            FAIL  0.70           WARN  2.21             --                   --                
+                 0.00% err           40.05% err            0.00% err                                                    
+ events_queue   LOW  0.71            LOW  0.71            LOW  0.71              --                   --                
+                 0.00% err            0.00% err            0.00% err                                                    
+                                                                                                                        
+ edge / Kill   1 instance    0.70 ms   40.00% errors   OOM hosts []   Window 20-60%                                     
+ scenario counterexample {                                                                                              
+   seed: 42 duration: 100000000us                                                                                       
+   workload /order window 0us..100000000us constant 10000rps                                                            
+   chaos at 20000000us kill edge for 40000000us                                                                         
+   assert p99 < 100000us                                                                                                
+   assert monthly_cost < 10000.00                                                                                       
+   assert error_rate < 6.00%                                                                                            
+   assert ubuntu.max_ram < 536870912000B                                                                                
+   assert p99 != 0us                                                                                                    
+   assert ubuntu.oom_kills == 0                                                                                         
+   assert db.max_repl_lag < 1000000us                                                                                   
+ }                                                                                                                      
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | Double click to replay | ? Help | q Quit                                                           
+
+$ target/release/syssim tui --snapshot 120x36 --tab blast --ascii --no-color
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ [ Capacity Curve ] [ Scan Blast ] [ Compound Search ] [ Replay Fault ]                                                 
+ BLAST RADIUS   /   p99 ms  +  error %  ------------------------------------------------------------------------------- 
+ Arrows or hjkl move    Enter replay    c compound search    s select pair    r scan singles                            
+                                                                                                                        
+              Kill                 Delay                Loss                 CPU throttle         Leak                  
+ edge         > FAIL  0.70             --                   --                   --                   --                
+                40.00% err                                                                                              
+ orders         LOW  0.71            WARN 50.69           WARN  0.71           LOW  0.92            LOW  0.71           
+                 0.00% err            0.00% err            2.01% err            0.00% err            0.00% err          
+ cache          LOW  0.72            FAIL  0.70           WARN  2.01             --                   --                
+                 0.00% err           40.05% err            0.00% err                                                    
+ db             LOW  0.71            FAIL  0.70           WARN  2.21             --                   --                
+                 0.00% err           40.05% err            0.00% err                                                    
+ events_queue   LOW  0.71            LOW  0.71            LOW  0.71              --                   --                
+                 0.00% err            0.00% err            0.00% err                                                    
+                                                                                                                        
+ edge / Kill   1 instance    0.70 ms   40.00% errors   OOM hosts []   Window 20-60%                                     
+ scenario counterexample {                                                                                              
+   seed: 42 duration: 100000000us                                                                                       
+   workload /order window 0us..100000000us constant 10000rps                                                            
+   chaos at 20000000us kill edge for 40000000us                                                                         
+   assert p99 < 100000us                                                                                                
+   assert monthly_cost < 10000.00                                                                                       
+   assert error_rate < 6.00%                                                                                            
+   assert ubuntu.max_ram < 536870912000B                                                                                
+   assert p99 != 0us                                                                                                    
+   assert ubuntu.oom_kills == 0                                                                                         
+   assert db.max_repl_lag < 1000000us                                                                                   
+ }                                                                                                                      
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | Double click to replay | ? Help | q Quit                                                           
+
+blast 120x36 byte-identical
+$ target/release/syssim tui --snapshot 120x36 --tab optimize --ascii --no-color
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ [ HA: ON ] [ Floor ] [ Run ] [ Apply ] [ Save ]                                                                        
+ COST OPTIMIZER  ------------------------------------------------------------------------------------------------------ 
+ HA Safe Mode: ON    m floor 1 (effective 2)    r run    j/k pick    a apply    w write                                 
+                                                                                                                        
+ 8 trials   1 Pareto points   N-1 verified: true                                                                        
+                                                                                                                        
+     Recommendation          USD / month       Savings       p99 us     Error bps                                       
+  >  Cheapest passing           8805.57         +51.29          712          528                                        
+     Balanced                   8805.57         +51.29          712          528                                        
+     Highest safety             8805.57         +51.29          712          528                                        
+                                                                                                                        
+ UNIFIED DIFF  -------------------------------------------------------------------------------------------------------- 
+ --- original.infra                                                                                                     
+ +++ optimized.infra                                                                                                    
+ @@ -22,1 +22,1 @@                                                                                                      
+ -    replicas: 4                                                                                                       
+ +    replicas: 2                                                                                                       
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | h HA | r run | a apply | ? Help | q Quit                                                           
+
+$ target/release/syssim tui --snapshot 120x36 --tab optimize --ascii --no-color
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ [ HA: ON ] [ Floor ] [ Run ] [ Apply ] [ Save ]                                                                        
+ COST OPTIMIZER  ------------------------------------------------------------------------------------------------------ 
+ HA Safe Mode: ON    m floor 1 (effective 2)    r run    j/k pick    a apply    w write                                 
+                                                                                                                        
+ 8 trials   1 Pareto points   N-1 verified: true                                                                        
+                                                                                                                        
+     Recommendation          USD / month       Savings       p99 us     Error bps                                       
+  >  Cheapest passing           8805.57         +51.29          712          528                                        
+     Balanced                   8805.57         +51.29          712          528                                        
+     Highest safety             8805.57         +51.29          712          528                                        
+                                                                                                                        
+ UNIFIED DIFF  -------------------------------------------------------------------------------------------------------- 
+ --- original.infra                                                                                                     
+ +++ optimized.infra                                                                                                    
+ @@ -22,1 +22,1 @@                                                                                                      
+ -    replicas: 4                                                                                                       
+ +    replicas: 2                                                                                                       
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | h HA | r run | a apply | ? Help | q Quit                                                           
+
+optimize 120x36 byte-identical
+$ target/release/syssim tui --snapshot 120x36 --tab policy --ascii --no-color
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ [ Re-run ]                                                                                                             
+ POLICY FAIL  /  see failed rules  ------------------------------------------------------------------------------------ 
+ P001   PASS    Monthly USD 8856.86 <= 12000                                                                            
+ P002   PASS    Replica floor 2  | orders 4                                                                             
+ P003   PASS    Breaker required true  | edge true                                                                      
+ P004   FAIL    orders retries 4, maximum 3                                                                             
+ P005   PASS    Backoff required true  | orders true                                                                    
+ P006   PASS    Forbid OOM true  | 0 kills                                                                              
+ P007   PASS    p99 regression +0.00%  | limit 10%                                                                      
+ P008   PASS    Cost regression +0.00%  | limit 5%                                                                      
+ ARCHITECTURE               Base      Working        Delta                                                              
+ p50 us                   659.00       659.00        +0.00                                                              
+ p95 us                   669.00       669.00        +0.00                                                              
+ p99 us                   712.00       712.00        +0.00                                                              
+ p99.9 us                 809.00       809.00        +0.00                                                              
+ Error rate bps           528.00       528.00        +0.00                                                              
+ Peak host RAM MiB     103475.87    103475.87        +0.00                                                              
+ OOM kills                  0.00         0.00        +0.00                                                              
+ SPOF count                 0.00         0.00        +0.00                                                              
+ Monthly cost USD        8856.86      8856.86        +0.00                                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | Scroll to see deltas | ? Help | q Quit                                                             
+
+$ target/release/syssim tui --snapshot 120x36 --tab policy --ascii --no-color
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ [ Re-run ]                                                                                                             
+ POLICY FAIL  /  see failed rules  ------------------------------------------------------------------------------------ 
+ P001   PASS    Monthly USD 8856.86 <= 12000                                                                            
+ P002   PASS    Replica floor 2  | orders 4                                                                             
+ P003   PASS    Breaker required true  | edge true                                                                      
+ P004   FAIL    orders retries 4, maximum 3                                                                             
+ P005   PASS    Backoff required true  | orders true                                                                    
+ P006   PASS    Forbid OOM true  | 0 kills                                                                              
+ P007   PASS    p99 regression +0.00%  | limit 10%                                                                      
+ P008   PASS    Cost regression +0.00%  | limit 5%                                                                      
+ ARCHITECTURE               Base      Working        Delta                                                              
+ p50 us                   659.00       659.00        +0.00                                                              
+ p95 us                   669.00       669.00        +0.00                                                              
+ p99 us                   712.00       712.00        +0.00                                                              
+ p99.9 us                 809.00       809.00        +0.00                                                              
+ Error rate bps           528.00       528.00        +0.00                                                              
+ Peak host RAM MiB     103475.87    103475.87        +0.00                                                              
+ OOM kills                  0.00         0.00        +0.00                                                              
+ SPOF count                 0.00         0.00        +0.00                                                              
+ Monthly cost USD        8856.86      8856.86        +0.00                                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | Scroll to see deltas | ? Help | q Quit                                                             
+
+policy 120x36 byte-identical
+$ target/release/syssim tui --snapshot 120x36 --tab source --ascii --no-color
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ [ [ ] [ ] ] [ Prev ] [ Next ] [ - ] [ + ] [ Undo ] [ Reset ]                                                           
+ SOURCE   [ ]  .infra   j/k scroll  ------------------------------------QUICK-TUNE   h/l node-------------------------- 
+   1  cluster flash-sale {                                                                                              
+   2    cloud: "aws" region: "us-east-1"                                < edge >  1/5                                   
+   3                                                                                                                    
+   4    host ubuntu {                                                   > circuit_breaker  true                         
+   5      ram: 1000GB swap: 16GB                                          max_rps  50000rps                             
+   6      cpu_cores: 16 disk_iops: 50000                                  timeout  250000us                             
+   7      swappiness: 60 page_cache: 10%                                                                                
+   8      oom_killer: true                                                                                              
+   9    }                                                                                                               
+  10                                                                    Tab knob   +/- edit                             
+  11    node edge gateway on ubuntu {                                   u undo     R reset                              
+  12      max_rps: 50_000rps                                                                                            
+  13      max_requests: 2048                                                                                            
+  14      timeout: 250ms                                                                                                
+  15      circuit_breaker: true                                                                                         
+  16      cb_err_threshold: 40%                                                                                         
+  17      cb_open_duration: 400ms                                                                                       
+  18    }                                                                                                               
+  19                                                                                                                    
+  20    node orders service on ubuntu {                                                                                 
+  21      image: "ghcr.io/syssim-app/orders:latest"                                                                     
+  22      replicas: 4                                                                                                   
+  23      workers_per_replica: 512                                                                                      
+  24      base_mem: 256MB                                                                                               
+  25      timeout: 40ms max_retries: 4                                                                                  
+  26      exponential_backoff: true                                                                                     
+  27    }                                                                                                               
+  28                                                                                                                    
+                                                                                                                        
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | Tab knob | +/- tune | u undo | ? Help | q Quit                                                     
+
+$ target/release/syssim tui --snapshot 120x36 --tab source --ascii --no-color
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ [ [ ] [ ] ] [ Prev ] [ Next ] [ - ] [ + ] [ Undo ] [ Reset ]                                                           
+ SOURCE   [ ]  .infra   j/k scroll  ------------------------------------QUICK-TUNE   h/l node-------------------------- 
+   1  cluster flash-sale {                                                                                              
+   2    cloud: "aws" region: "us-east-1"                                < edge >  1/5                                   
+   3                                                                                                                    
+   4    host ubuntu {                                                   > circuit_breaker  true                         
+   5      ram: 1000GB swap: 16GB                                          max_rps  50000rps                             
+   6      cpu_cores: 16 disk_iops: 50000                                  timeout  250000us                             
+   7      swappiness: 60 page_cache: 10%                                                                                
+   8      oom_killer: true                                                                                              
+   9    }                                                                                                               
+  10                                                                    Tab knob   +/- edit                             
+  11    node edge gateway on ubuntu {                                   u undo     R reset                              
+  12      max_rps: 50_000rps                                                                                            
+  13      max_requests: 2048                                                                                            
+  14      timeout: 250ms                                                                                                
+  15      circuit_breaker: true                                                                                         
+  16      cb_err_threshold: 40%                                                                                         
+  17      cb_open_duration: 400ms                                                                                       
+  18    }                                                                                                               
+  19                                                                                                                    
+  20    node orders service on ubuntu {                                                                                 
+  21      image: "ghcr.io/syssim-app/orders:latest"                                                                     
+  22      replicas: 4                                                                                                   
+  23      workers_per_replica: 512                                                                                      
+  24      base_mem: 256MB                                                                                               
+  25      timeout: 40ms max_retries: 4                                                                                  
+  26      exponential_backoff: true                                                                                     
+  27    }                                                                                                               
+  28                                                                                                                    
+                                                                                                                        
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | Tab knob | +/- tune | u undo | ? Help | q Quit                                                     
+
+source 120x36 byte-identical
+$ target/release/syssim tui --snapshot 120x36 --tab export --ascii --no-color
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ [ Prev ] [ Next ] [ Export ] [ Ingest ]                                                                                
+ EXPORT   [ ] Docker Compose    e write    i ingest    j/k scroll  ---------------------------------------------------- 
+                                                                                                                        
+ --- docker-compose.yml                                                                                                 
+ services:                                                                                                              
+   cache:                                                                                                               
+     command:                                                                                                           
+     - redis-server                                                                                                     
+     - --maxmemory                                                                                                      
+     - '2147483648'                                                                                                     
+     - --maxmemory-policy                                                                                               
+     - allkeys-lru                                                                                                      
+     deploy:                                                                                                            
+       replicas: 1                                                                                                      
+       resources:                                                                                                       
+         limits:                                                                                                        
+           memory: 2147483648B                                                                                          
+     environment: {}                                                                                                    
+     image: redis:7-alpine                                                                                              
+   edge:                                                                                                                
+     deploy:                                                                                                            
+       replicas: 1                                                                                                      
+       resources:                                                                                                       
+         limits:                                                                                                        
+           memory: 134217728B                                                                                           
+     environment: {}                                                                                                    
+     image: envoyproxy/envoy:v1.31-latest                                                                               
+     ports:                                                                                                             
+     - 127.0.0.1::8080                                                                                                  
+     volumes:                                                                                                           
+     - ./envoy.yaml:/etc/envoy/envoy.yaml:ro                                                                            
+   events-queue:                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | [ ] target | e save | i ingest | ? Help | q Quit                                                   
+
+$ target/release/syssim tui --snapshot 120x36 --tab export --ascii --no-color
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ [ Prev ] [ Next ] [ Export ] [ Ingest ]                                                                                
+ EXPORT   [ ] Docker Compose    e write    i ingest    j/k scroll  ---------------------------------------------------- 
+                                                                                                                        
+ --- docker-compose.yml                                                                                                 
+ services:                                                                                                              
+   cache:                                                                                                               
+     command:                                                                                                           
+     - redis-server                                                                                                     
+     - --maxmemory                                                                                                      
+     - '2147483648'                                                                                                     
+     - --maxmemory-policy                                                                                               
+     - allkeys-lru                                                                                                      
+     deploy:                                                                                                            
+       replicas: 1                                                                                                      
+       resources:                                                                                                       
+         limits:                                                                                                        
+           memory: 2147483648B                                                                                          
+     environment: {}                                                                                                    
+     image: redis:7-alpine                                                                                              
+   edge:                                                                                                                
+     deploy:                                                                                                            
+       replicas: 1                                                                                                      
+       resources:                                                                                                       
+         limits:                                                                                                        
+           memory: 134217728B                                                                                           
+     environment: {}                                                                                                    
+     image: envoyproxy/envoy:v1.31-latest                                                                               
+     ports:                                                                                                             
+     - 127.0.0.1::8080                                                                                                  
+     volumes:                                                                                                           
+     - ./envoy.yaml:/etc/envoy/envoy.yaml:ro                                                                            
+   events-queue:                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | [ ] target | e save | i ingest | ? Help | q Quit                                                   
+
+export 120x36 byte-identical
+$ target/release/syssim tui examples/policy/production.infra --profile examples/flash_sale/order_api.prof examples/policy/compound.op --policy examples/policy/production_policy.json --snapshot 90x24 --seed 99
+ SYSSIM  v0.7    /    flash-sale    /    examples/policy/production.infra                 
+ [1] Overview [2] Blast [3] Optimize [4] Policy [5] Tune [6] Export                       
+ + VERDICT & POLICY --++ LATENCY & ERRORS --++ THROUGHPUT & HEALTH++ MONTHLY COST ------+ 
+ |SLA: PASS           ||p99: 0.71 ms        ||10,000 RPS          ||$9,095.27           | 
+ |Policy: PASS        ||p50: 0.66 ms        ||OOM 0  SPOF 0       ||$0.3461 / 1M req    | 
+ |All checks passed   ||Err 0 / 0 bps       ||Limit: orders       ||Seed 99             | 
+ +--------------------++--------------------++--------------------++--------------------+ 
+ + CLUSTER TOPOLOGY ------------------------++ LIVE TELEMETRY  /  now & peak -----------+ 
+ |edge                           x1  20% OK ||Latency p99      0.71 ms     peak    0.71 | 
+ |> orders                       x4   0% OK ||Error Rate       0.00 %      peak    0.00 | 
+ +------------------------------------------+|Host RAM       101.02 GiB    peak  101.02 | 
+ + SLA ASSERTIONS & POLICY -----------------+|Swap             0.00 MiB    peak    0.00 | 
+ |[PASS] p99 Latency < 100.00 ms (actual 0.7||..........................................| 
+ |[PASS] Error Rate < 6.00% (actual 0.00%)  ||DB Pool          2.00 %      peak    2.00 | 
+ |[PASS] SPOF Count == 0 (actual 0)         ||Replica Lag      0.04 ms     peak    0.04 | 
+ |                                          ||Active Replicas    4.00        peak    4.0| 
+ |                                          ||##########################################| 
+ +------------------------------------------++------------------------------------------+ 
+ + REPLAY ------------------------------------------------------------------------------+ 
+ |[ Play ]   0 / 2s   No active fault                                                   | 
+ ||-------------------------------------------------------------------------------------| 
+ +--------------------------------------------------------------------------------------+ 
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                            
+ Click tabs or 1-6 | Space play | Arrows scrub | ? Help | q Quit                          
+
+$ target/release/syssim tui examples/policy/production.infra --profile examples/flash_sale/order_api.prof examples/policy/compound.op --policy examples/policy/production_policy.json --snapshot 90x24 --seed 99 --no-color
+ SYSSIM  v0.7    /    flash-sale    /    examples/policy/production.infra                 
+ [1] Overview [2] Blast [3] Optimize [4] Policy [5] Tune [6] Export                       
+ + VERDICT & POLICY --++ LATENCY & ERRORS --++ THROUGHPUT & HEALTH++ MONTHLY COST ------+ 
+ |SLA: PASS           ||p99: 0.71 ms        ||10,000 RPS          ||$9,095.27           | 
+ |Policy: PASS        ||p50: 0.66 ms        ||OOM 0  SPOF 0       ||$0.3461 / 1M req    | 
+ |All checks passed   ||Err 0 / 0 bps       ||Limit: orders       ||Seed 99             | 
+ +--------------------++--------------------++--------------------++--------------------+ 
+ + CLUSTER TOPOLOGY ------------------------++ LIVE TELEMETRY  /  now & peak -----------+ 
+ |edge                           x1  20% OK ||Latency p99      0.71 ms     peak    0.71 | 
+ |> orders                       x4   0% OK ||Error Rate       0.00 %      peak    0.00 | 
+ +------------------------------------------+|Host RAM       101.02 GiB    peak  101.02 | 
+ + SLA ASSERTIONS & POLICY -----------------+|Swap             0.00 MiB    peak    0.00 | 
+ |[PASS] p99 Latency < 100.00 ms (actual 0.7||..........................................| 
+ |[PASS] Error Rate < 6.00% (actual 0.00%)  ||DB Pool          2.00 %      peak    2.00 | 
+ |[PASS] SPOF Count == 0 (actual 0)         ||Replica Lag      0.04 ms     peak    0.04 | 
+ |                                          ||Active Replicas    4.00        peak    4.0| 
+ |                                          ||##########################################| 
+ +------------------------------------------++------------------------------------------+ 
+ + REPLAY ------------------------------------------------------------------------------+ 
+ |[ Play ]   0 / 2s   No active fault                                                   | 
+ ||-------------------------------------------------------------------------------------| 
+ +--------------------------------------------------------------------------------------+ 
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                            
+ Click tabs or 1-6 | Space play | Arrows scrub | ? Help | q Quit                          
+
+$ target/release/syssim tui /tmp/tmpevq2oxjy/floor.infra --profile examples/flash_sale/order_api.prof examples/policy/compound.op --snapshot 90x24 --tab source
+ SYSSIM  v0.7    /    workspace    /    /tmp/tmpevq2oxjy/floor.infra                      
+ [1] Overview [2] Blast [3] Optimize [4] Policy [5] Tune [6] Export                       
+ [ [ ] [ ] ] [ Prev ] [ Next ] [ - ] [ + ] [ Undo ] [ Reset ]                             
+ SOURCE   [ ]  .infra   j/k scroll  ------------------QUICK-TUNE   h/l node-------------- 
+  20    node orders service on ubuntu {                                                   
+  21      image: "ghcr.io/syssim-app/orders:latest"                                       
+  22      replicas: 1 min_replicas: 2                                                     
+  23      workers_per_replica: 512                                                        
+  24      base_mem: 256MB                                                                 
+  25      timeout: 40ms max_retries: 3                                                    
+  26      exponential_backoff: true                                                       
+  27    }                                                                                 
+  28                                                                                      
+  29    node cache redis on ubuntu {                                                      
+  30      maxmemory: 2GB hit_rate: 99.8%                                                  
+  31      base_latency: 100us                                                             
+  32      eviction_lru: true                                                              
+  33    }                                                                                 
+  34                                                                                      
+  35    node db postgres on ubuntu {                                                      
+                                                                                          
+ infra:22:15 E011 service orders has 1 replicas below min_replicas 2                      
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] infra:22:15 E011 service orders has 1 replicas b 
+ Click tabs or 1-6 | Tab knob | +/- tune | u undo | ? Help | q Quit                       
+
+Gate 14 · Final native release and clean archive
+$ cargo build --release --locked -p syssim-cli
+    Finished `release` profile [optimized] target(s) in 0.16s
+
+$ target/release/syssim --help
+Compile infrastructure and simulate workloads with a deterministic microsecond clock
+
+Usage: syssim <COMMAND>
+
+Commands:
+  capacity   Sweep base RPS and refine the highest passing point
+  drift      Compare exported manifests with the declared infrastructure
+  tui        Open the interactive terminal workspace or print a deterministic snapshot
+  ingest     Derive workload and profile from offline JSON exports
+  import     Import Docker Compose or multi-document Kubernetes YAML
+  hunt       Search single-fault thresholds and write a replay
+  optimize   Compute an SLA-constrained Pareto frontier
+  diff       Compare two architectures under identical scenario seeds
+  build      Emit Docker Compose, Kubernetes YAML, or Terraform HCL from infrastructure
+  calibrate  Fit USL parameters from CSV or JSON throughput samples
+  check      Check references, units, bounds and routing
+  run        Run all scenarios and evaluate SLA assertions
+  fuzz       Search fault subsets across seeds in parallel
+  help       Print this message or the help of the given subcommand(s)
+
+Options:
+  -h, --help     Print help
+  -V, --version  Print version
+
+$ target/release/syssim tui --help
+Open the interactive terminal workspace or print a deterministic snapshot
+
+Usage: syssim tui [OPTIONS] [INFRA] [OP]
+
+Arguments:
+  [INFRA]  
+  [OP]     
+
+Options:
+      --profile <PROFILE>  
+      --policy <POLICY>    
+      --seed <SEED>        
+      --no-color           
+      --ascii              
+      --unicode            
+      --tick-ms <TICK_MS>  [default: 200]
+      --snapshot <WxH>     
+      --tab <TAB>          [default: overview] [possible values: overview, blast, optimize, policy, source, export]
+  -h, --help               Print help
+
+$ target/release/syssim --version
+syssim-cli 0.7.0
+
+SysSim v0.5 gates 1-14 passed
+Gate 15 · Console layouts, mouse, HA and default ASCII
+$ cargo test --locked -p syssim-tui
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.07s
+     Running unittests src/lib.rs (target/debug/deps/syssim_tui-0a450272d3c5c867)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/tui.rs (target/debug/deps/tui-18df292946fd0744)
+
+running 11 tests
+test small_sizes_and_pipes ... ok
+test controls_while_busy_and_stale_results ... ok
+test exact_frames_and_monochrome ... ok
+test export_targets_and_ingest ... ok
+test tuning_diagnostics_and_rollback ... ok
+test regional_playback_and_capacity_button ... ok
+test replay_and_scrubber ... ok
+test mouse_actions_and_drag ... ok
+test ha_optimization_confirmation_apply_and_policy ... ok
+test default_frames_safe_at_console_sizes ... ok
+test synergistic_replay ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.29s
+
+   Doc-tests syssim_tui
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+$ target/release/syssim build --help
+Emit Docker Compose, Kubernetes YAML, or Terraform HCL from infrastructure
+
+Usage: syssim build [OPTIONS] --target <TARGET> <INFRA>
+
+Arguments:
+  <INFRA>  
+
+Options:
+      --target <TARGET>  
+      --out <OUT>        [default: .]
+  -h, --help             Print help
+
+$ target/release/syssim tui --tab overview --snapshot 120x36
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ + VERDICT & POLICY ---------++ LATENCY & ERRORS ----------++ THROUGHPUT & HEALTH ------++ MONTHLY COST --------------+ 
+ |SLA: PASS                  ||p99: 0.71 ms                ||10,000 RPS                 ||$8,856.86                   | 
+ |Policy: FAIL P004          ||p50: 0.66 ms                ||OOM 0  SPOF 0              ||$0.3558 / 1M req            | 
+ |orders retries 4, maximum 3||Err 52,848 / 528 bps        ||Limit: orders              ||Seed 42                     | 
+ +---------------------------++----------------------------++---------------------------++----------------------------+ 
+ + CLUSTER TOPOLOGY ---------------------------------------++ LIVE TELEMETRY  /  now & peak --------------------------+ 
+ |edge                                          x1  20% OK ||Latency p99      0.71 ms     peak   41.12 ms             | 
+ |edge -sync-> orders                           x4   0% OK ||............................#............................| 
+ |orders -sync-> cache                          x1   0% OK ||.........................................................| 
+ |orders -miss-> db                             x3   2% OK ||Error Rate       0.00 %      peak  100.00 %              | 
+ |orders -async-> events_queue                  x1   0% OK ||............................####.........................| 
+ |                                                         ||.........................................................| 
+ |                                                         ||Host RAM       101.02 GiB    peak  101.05 GiB            | 
+ |                                                         ||#########################################################| 
+ +---------------------------------------------------------+|=====....................................................| 
+ + SLA ASSERTIONS & POLICY --------------------------------+|Swap             0.00 MiB    peak    0.00 MiB            | 
+ |P004 orders retries 4, maximum 3 [4]                     ||.........................................................| 
+ |[PASS] p99 Latency < 100.00 ms (actual 0.71 ms)          ||.........................................................| 
+ |[PASS] Monthly Cost < $10,000.00 (actual $8,856.86)      ||DB Pool          2.00 %      peak    5.00 %              | 
+ |[PASS] Error Rate < 6.00% (actual 5.28%)                 ||-----------####--------------..--------------------------| 
+ |[PASS] Host ubuntu RAM < 500.0 GiB (actual 101.1 GiB)    ||=........................................................| 
+ |[PASS] p99 Latency != 0.00 ms (actual 0.71 ms)           ||Replica Lag      0.03 ms     peak    0.19 ms             | 
+ |[PASS] Host ubuntu OOM Kills == 0 (actual 0)             ||########-#.=====##.#######.==...#..###-###.==..=.=##...##| 
+ |[PASS] DB Replication Lag < 1000.00 ms (actual 0.19 ms)  ||==========...............................................| 
+ |                                                         ||Active Replicas    4.00        peak    4.00              | 
+ |                                                         ||#########################################################| 
+ |                                                         ||=========================================================| 
+ +---------------------------------------------------------++---------------------------------------------------------+ 
+ + REPLAY ------------------------------------------------------------------------------------------------------------+ 
+ |[ Play ]   0 / 100s   No active fault                                                                               | 
+ ||---------------------#######----------------------------#######----------------------------------------------------| 
+ +--------------------------------------------------------------------------------------------------------------------+ 
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | Space play | Arrows scrub | ? Help | q Quit                                                        
+
+$ target/release/syssim tui --tab blast --snapshot 120x36
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ [ Capacity Curve ] [ Scan Blast ] [ Compound Search ] [ Replay Fault ]                                                 
+ BLAST RADIUS   /   p99 ms  +  error %  ------------------------------------------------------------------------------- 
+ Arrows or hjkl move    Enter replay    c compound search    s select pair    r scan singles                            
+                                                                                                                        
+              Kill                 Delay                Loss                 CPU throttle         Leak                  
+ edge         > FAIL  0.70             --                   --                   --                   --                
+                40.00% err                                                                                              
+ orders         LOW  0.71            WARN 50.69           WARN  0.71           LOW  0.92            LOW  0.71           
+                 0.00% err            0.00% err            2.01% err            0.00% err            0.00% err          
+ cache          LOW  0.72            FAIL  0.70           WARN  2.01             --                   --                
+                 0.00% err           40.05% err            0.00% err                                                    
+ db             LOW  0.71            FAIL  0.70           WARN  2.21             --                   --                
+                 0.00% err           40.05% err            0.00% err                                                    
+ events_queue   LOW  0.71            LOW  0.71            LOW  0.71              --                   --                
+                 0.00% err            0.00% err            0.00% err                                                    
+                                                                                                                        
+ edge / Kill   1 instance    0.70 ms   40.00% errors   OOM hosts []   Window 20-60%                                     
+ scenario counterexample {                                                                                              
+   seed: 42 duration: 100000000us                                                                                       
+   workload /order window 0us..100000000us constant 10000rps                                                            
+   chaos at 20000000us kill edge for 40000000us                                                                         
+   assert p99 < 100000us                                                                                                
+   assert monthly_cost < 10000.00                                                                                       
+   assert error_rate < 6.00%                                                                                            
+   assert ubuntu.max_ram < 536870912000B                                                                                
+   assert p99 != 0us                                                                                                    
+   assert ubuntu.oom_kills == 0                                                                                         
+   assert db.max_repl_lag < 1000000us                                                                                   
+ }                                                                                                                      
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | Double click to replay | ? Help | q Quit                                                           
+
+$ target/release/syssim tui --tab optimize --snapshot 120x36
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ [ HA: ON ] [ Floor ] [ Run ] [ Apply ] [ Save ]                                                                        
+ COST OPTIMIZER  ------------------------------------------------------------------------------------------------------ 
+ HA Safe Mode: ON    m floor 1 (effective 2)    r run    j/k pick    a apply    w write                                 
+                                                                                                                        
+ 8 trials   1 Pareto points   N-1 verified: true                                                                        
+                                                                                                                        
+     Recommendation          USD / month       Savings       p99 us     Error bps                                       
+  >  Cheapest passing           8805.57         +51.29          712          528                                        
+     Balanced                   8805.57         +51.29          712          528                                        
+     Highest safety             8805.57         +51.29          712          528                                        
+                                                                                                                        
+ UNIFIED DIFF  -------------------------------------------------------------------------------------------------------- 
+ --- original.infra                                                                                                     
+ +++ optimized.infra                                                                                                    
+ @@ -22,1 +22,1 @@                                                                                                      
+ -    replicas: 4                                                                                                       
+ +    replicas: 2                                                                                                       
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | h HA | r run | a apply | ? Help | q Quit                                                           
+
+$ target/release/syssim tui --tab policy --snapshot 120x36
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ [ Re-run ]                                                                                                             
+ POLICY FAIL  /  see failed rules  ------------------------------------------------------------------------------------ 
+ P001   PASS    Monthly USD 8856.86 <= 12000                                                                            
+ P002   PASS    Replica floor 2  | orders 4                                                                             
+ P003   PASS    Breaker required true  | edge true                                                                      
+ P004   FAIL    orders retries 4, maximum 3                                                                             
+ P005   PASS    Backoff required true  | orders true                                                                    
+ P006   PASS    Forbid OOM true  | 0 kills                                                                              
+ P007   PASS    p99 regression +0.00%  | limit 10%                                                                      
+ P008   PASS    Cost regression +0.00%  | limit 5%                                                                      
+ ARCHITECTURE               Base      Working        Delta                                                              
+ p50 us                   659.00       659.00        +0.00                                                              
+ p95 us                   669.00       669.00        +0.00                                                              
+ p99 us                   712.00       712.00        +0.00                                                              
+ p99.9 us                 809.00       809.00        +0.00                                                              
+ Error rate bps           528.00       528.00        +0.00                                                              
+ Peak host RAM MiB     103475.87    103475.87        +0.00                                                              
+ OOM kills                  0.00         0.00        +0.00                                                              
+ SPOF count                 0.00         0.00        +0.00                                                              
+ Monthly cost USD        8856.86      8856.86        +0.00                                                              
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | Scroll to see deltas | ? Help | q Quit                                                             
+
+$ target/release/syssim tui --tab source --snapshot 120x36
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ [ [ ] [ ] ] [ Prev ] [ Next ] [ - ] [ + ] [ Undo ] [ Reset ]                                                           
+ SOURCE   [ ]  .infra   j/k scroll  ------------------------------------QUICK-TUNE   h/l node-------------------------- 
+   1  cluster flash-sale {                                                                                              
+   2    cloud: "aws" region: "us-east-1"                                < edge >  1/5                                   
+   3                                                                                                                    
+   4    host ubuntu {                                                   > circuit_breaker  true                         
+   5      ram: 1000GB swap: 16GB                                          max_rps  50000rps                             
+   6      cpu_cores: 16 disk_iops: 50000                                  timeout  250000us                             
+   7      swappiness: 60 page_cache: 10%                                                                                
+   8      oom_killer: true                                                                                              
+   9    }                                                                                                               
+  10                                                                    Tab knob   +/- edit                             
+  11    node edge gateway on ubuntu {                                   u undo     R reset                              
+  12      max_rps: 50_000rps                                                                                            
+  13      max_requests: 2048                                                                                            
+  14      timeout: 250ms                                                                                                
+  15      circuit_breaker: true                                                                                         
+  16      cb_err_threshold: 40%                                                                                         
+  17      cb_open_duration: 400ms                                                                                       
+  18    }                                                                                                               
+  19                                                                                                                    
+  20    node orders service on ubuntu {                                                                                 
+  21      image: "ghcr.io/syssim-app/orders:latest"                                                                     
+  22      replicas: 4                                                                                                   
+  23      workers_per_replica: 512                                                                                      
+  24      base_mem: 256MB                                                                                               
+  25      timeout: 40ms max_retries: 4                                                                                  
+  26      exponential_backoff: true                                                                                     
+  27    }                                                                                                               
+  28                                                                                                                    
+                                                                                                                        
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | Tab knob | +/- tune | u undo | ? Help | q Quit                                                     
+
+$ target/release/syssim tui --tab export --snapshot 120x36
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ [ Prev ] [ Next ] [ Export ] [ Ingest ]                                                                                
+ EXPORT   [ ] Docker Compose    e write    i ingest    j/k scroll  ---------------------------------------------------- 
+                                                                                                                        
+ --- docker-compose.yml                                                                                                 
+ services:                                                                                                              
+   cache:                                                                                                               
+     command:                                                                                                           
+     - redis-server                                                                                                     
+     - --maxmemory                                                                                                      
+     - '2147483648'                                                                                                     
+     - --maxmemory-policy                                                                                               
+     - allkeys-lru                                                                                                      
+     deploy:                                                                                                            
+       replicas: 1                                                                                                      
+       resources:                                                                                                       
+         limits:                                                                                                        
+           memory: 2147483648B                                                                                          
+     environment: {}                                                                                                    
+     image: redis:7-alpine                                                                                              
+   edge:                                                                                                                
+     deploy:                                                                                                            
+       replicas: 1                                                                                                      
+       resources:                                                                                                       
+         limits:                                                                                                        
+           memory: 134217728B                                                                                           
+     environment: {}                                                                                                    
+     image: envoyproxy/envoy:v1.31-latest                                                                               
+     ports:                                                                                                             
+     - 127.0.0.1::8080                                                                                                  
+     volumes:                                                                                                           
+     - ./envoy.yaml:/etc/envoy/envoy.yaml:ro                                                                            
+   events-queue:                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | [ ] target | e save | i ingest | ? Help | q Quit                                                   
+
+$ target/release/syssim tui --snapshot 40x12
+                                        
+                                        
+                                        
+                                        
+           Terminal too small           
+              (min 60x18,               
+             current 40x12)             
+                                        
+                                        
+                                        
+                                        
+                                        
+
+$ target/release/syssim tui --snapshot 60x18
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale         
+ [1] Run [2] Blast [3] HA [4] Policy [5] Tune [6] IaC       
+ + VERDICT & P++ LATENCY & ER++ THROUGHPUT ++ MONTHLY COST+ 
+ |FAIL P004   ||p99: 0.71 ms ||10,000 RPS  ||$8,856.86    | 
+ +------------++-------------++------------++-------------+ 
+ + CLUSTER TOPOLOGY ---------++ LIVE TELEMETRY  /  now & p+ 
+ |edge            x1  20% OK ||Latency p99 0.7/41.1ms     | 
+ +---------------------------+|Error Rate 0.0/100.0%      | 
+ + SLA ASSERTIONS & POLICY --+|Host RAM 101.0/101.1GiB    | 
+ |P004 orders retries 4, maxi||Swap 0.0/0.0MiB            | 
+ |[PASS] p99 Latency < 100.00||DB Pool 2.0/5.0%           | 
+ +---------------------------++---------------------------+ 
+ + REPLAY ------------------------------------------------+ 
+ |[ Play ]   0 / 100s   No active fault                   | 
+ ||----------###-------------####-------------------------| 
+ +--------------------------------------------------------+ 
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready              
+ 1-6 | Space play | Arrows scrub | ? Help | q Quit          
+
+$ target/release/syssim tui --snapshot 80x24
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                             
+ [1] Run [2] Blast [3] HA [4] Policy [5] Tune [6] IaC                           
+ + VERDICT & POLICY++ LATENCY & ERRORS ++ THROUGHPUT & HEA++ MONTHLY COST ----+ 
+ |SLA: PASS        ||p99: 0.71 ms      ||10,000 RPS       ||$8,856.86         | 
+ |Policy: FAIL P004||p50: 0.66 ms      ||OOM 0  SPOF 0    ||$0.3558 / 1M req  | 
+ |orders retries 4,||Err 52,848 / 528 b||Limit: orders    ||Seed 42           | 
+ +-----------------++------------------++-----------------++------------------+ 
+ + CLUSTER TOPOLOGY -------------------++ LIVE TELEMETRY  /  now & peak ------+ 
+ |edge                      x1  20% OK ||Latency p99 0.7/41.1ms               | 
+ |> orders                  x4   0% OK ||Error Rate 0.0/100.0%                | 
+ +-------------------------------------+|Host RAM 101.0/101.1GiB              | 
+ + SLA ASSERTIONS & POLICY ------------+|Swap 0.0/0.0MiB                      | 
+ |P004 orders retries 4, maximum 3 [4] ||.....................................| 
+ |[PASS] p99 Latency < 100.00 ms (actua||DB Pool 2.0/5.0%                     | 
+ |[PASS] Monthly Cost < $10,000.00 (act||Replica Lag 0.0/0.2ms                | 
+ |[PASS] Error Rate < 6.00% (actual 5.2||Active Replicas 4.0/4.0              | 
+ |[PASS] Host ubuntu RAM < 500.0 GiB (a||#####################################| 
+ +-------------------------------------++-------------------------------------+ 
+ + REPLAY --------------------------------------------------------------------+ 
+ |[ Play ]   0 / 100s   No active fault                                       | 
+ ||--------------####------------------#####----------------------------------| 
+ +----------------------------------------------------------------------------+ 
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                  
+ 1-6 | Space play | Arrows scrub | ? Help | q Quit                              
+
+$ target/release/syssim tui --snapshot 160x48
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                                                             
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC                                                       
+ + VERDICT & POLICY -------------------++ LATENCY & ERRORS --------------------++ THROUGHPUT & HEALTH ----------------++ MONTHLY COST ------------------------+ 
+ |SLA: PASS                            ||p99: 0.71 ms                          ||10,000 RPS                           ||$8,856.86                             | 
+ |Policy: FAIL P004                    ||p50: 0.66 ms                          ||OOM 0  SPOF 0                        ||$0.3558 / 1M req                      | 
+ |orders retries 4, maximum 3  [4]     ||Err 52,848 / 528 bps                  ||Limit: orders                        ||Seed 42                               | 
+ +-------------------------------------++--------------------------------------++-------------------------------------++--------------------------------------+ 
+ + CLUSTER TOPOLOGY -----------------------------------------------------------++ LIVE TELEMETRY  /  now & peak ----------------------------------------------+ 
+ |edge                                                              x1  20% OK ||Latency p99      0.71 ms     peak   41.12 ms                                 | 
+ |edge -sync-> orders                                               x4   0% OK ||......................................#......................................| 
+ |orders -sync-> cache                                              x1   0% OK ||=............................................................................| 
+ |orders -miss-> db                                                 x3   2% OK ||                                                                             | 
+ |orders -async-> events_queue                                      x1   0% OK ||Error Rate       0.00 %      peak  100.00 %                                  | 
+ |                                                                             ||......................................####...................................| 
+ |                                                                             ||.............................................................................| 
+ |                                                                             ||                                                                             | 
+ |                                                                             ||                                                                             | 
+ |                                                                             ||Host RAM       101.02 GiB    peak  101.05 GiB                                | 
+ |                                                                             ||#############################################################################| 
+ |                                                                             ||=======......................................................................| 
+ |                                                                             ||                                                                             | 
+ +-----------------------------------------------------------------------------+|                                                                             | 
+ + SLA ASSERTIONS & POLICY ----------------------------------------------------+|Swap             0.00 MiB    peak    0.00 MiB                                | 
+ |P004 orders retries 4, maximum 3 [4]                                         ||.............................................................................| 
+ |[PASS] p99 Latency < 100.00 ms (actual 0.71 ms)                              ||.............................................................................| 
+ |[PASS] Monthly Cost < $10,000.00 (actual $8,856.86)                          ||                                                                             | 
+ |[PASS] Error Rate < 6.00% (actual 5.28%)                                     ||DB Pool          2.00 %      peak    5.00 %                                  | 
+ |[PASS] Host ubuntu RAM < 500.0 GiB (actual 101.1 GiB)                        ||---------------#####-------------------..------------------------------------| 
+ |[PASS] p99 Latency != 0.00 ms (actual 0.71 ms)                               ||=............................................................................| 
+ |[PASS] Host ubuntu OOM Kills == 0 (actual 0)                                 ||                                                                             | 
+ |[PASS] DB Replication Lag < 1000.00 ms (actual 0.19 ms)                      ||                                                                             | 
+ |                                                                             ||Replica Lag      0.03 ms     peak    0.19 ms                                 | 
+ |                                                                             ||#######..#--#..=====.=##.##########..==....##...#.##-###..==....=..=###...###| 
+ |                                                                             ||==============...............................................................| 
+ |                                                                             ||                                                                             | 
+ |                                                                             ||                                                                             | 
+ |                                                                             ||Active Replicas    4.00        peak    4.00                                  | 
+ |                                                                             ||#############################################################################| 
+ |                                                                             ||=============================================================================| 
+ |                                                                             ||                                                                             | 
+ |                                                                             ||                                                                             | 
+ +-----------------------------------------------------------------------------++-----------------------------------------------------------------------------+ 
+ + REPLAY ----------------------------------------------------------------------------------------------------------------------------------------------------+ 
+ |[ Play ]   0 / 100s   No active fault                                                                                                                       | 
+ ||-----------------------------#########--------------------------------------########-----------------------------------------------------------------------| 
+ +------------------------------------------------------------------------------------------------------------------------------------------------------------+ 
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                                                                  
+ Click tabs or 1-6 | Space play | Arrows scrub | ? Help | q Quit                                                                                                
+
+Headless TestBackend checks on Linux. Native Windows conhost not exercised.
+SysSim v0.6 gates 1-15 passed
+Gate 16 · Host and region outages, scaling, native/WASM replay and streaming
+$ target/release/syssim run examples/multi_region/global_shop.infra --profile examples/multi_region/global_shop.prof examples/multi_region/region_failover.op --json verification/regional.json
+recovery  seed 42  80000 requests  4 errors (0 bps)
+p50 4003 us  p95 28015 us  p99 28015 us  p99.9 28015 us
+bottleneck checkout_west  OOM 0  max repl lag 0 us  retries 0  shed 0  pool timeouts 0
+PASS  P99 Lt 60000                     actual 28015
+PASS  ErrorRate Lt 100                 actual 0
+PASS  MaxReplicas(2) Le 12             actual 3
+PASS  MaxReplicas(2) Gt 2              actual 3
+Monthly USD $1446.74 · per 1M successes $0.412903
+Host ingress_host $451.12
+Host host_east $473.86
+Host host_west $521.76
+Node edge $24.82
+Node checkout $50.46
+Node checkout_west $64.49
+
+$ node verification/regional.cjs
+Multi-region native and WASM JSON match byte for byte excluding trailing whitespace.
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python verification/stream.py
+stream  seed 42  10000000 requests  0 errors (0 bps)
+p50 153 us  p95 153 us  p99 153 us  p99.9 153 us
+bottleneck api  OOM 0  max repl lag 0 us  retries 0  shed 0  pool timeouts 0
+PASS  ErrorRate Eq 0                   actual 0
+PASS  P99 Lt 5000                      actual 153
+Monthly USD $45689.68 · per 1M successes $0.173857
+Host linux $45689.68
+Node edge $24.82
+Node api $102.57
+Trial 1 · 10M requests · 3.0281 s · peak child RSS 8832 KiB
+stream  seed 42  10000000 requests  0 errors (0 bps)
+p50 153 us  p95 153 us  p99 153 us  p99.9 153 us
+bottleneck api  OOM 0  max repl lag 0 us  retries 0  shed 0  pool timeouts 0
+PASS  ErrorRate Eq 0                   actual 0
+PASS  P99 Lt 5000                      actual 153
+Monthly USD $45689.68 · per 1M successes $0.173857
+Host linux $45689.68
+Node edge $24.82
+Node api $102.57
+Trial 2 · 10M requests · 2.8753 s · peak child RSS 9088 KiB
+10M replay byte-identical
+
+$ target/release/syssim build examples/multi_region/global_shop.infra --target k8s --out verification/regional
+verification/regional/kubernetes.yaml
+
+$ target/release/syssim build examples/multi_region/global_shop.infra --target terraform --out verification/regional/aws
+
+$ cargo test --locked -p syssim-emit --test hcl hcl_from_cli
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.10s
+     Running tests/hcl.rs (target/debug/deps/hcl-dad299853fa5ad61)
+
+running 1 test
+test hcl_from_cli ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.01s
+
+
+$ terraform fmt -check verification/regional/aws
+
+$ target/release/syssim build /tmp/tmpsqq74mbm/gcp.infra --target terraform --out verification/regional/gcp
+
+$ cargo test --locked -p syssim-emit --test hcl hcl_from_cli
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.06s
+     Running tests/hcl.rs (target/debug/deps/hcl-dad299853fa5ad61)
+
+running 1 test
+test hcl_from_cli ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+$ terraform fmt -check verification/regional/gcp
+
+Gate 17 · Fixed malformed input cases and drift
+$ cargo test --locked -p syssim-lang --test fuzz_safety
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+     Running tests/fuzz_safety.rs (target/debug/deps/fuzz_safety-0c178f089bd07124)
+
+running 2 tests
+test scale_bounds ... ok
+test invalid_quantities_and_references ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+
+
+$ cargo test --locked -p syssim-import --test malformed
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running tests/malformed.rs (target/debug/deps/malformed-b1bbe82270354cdb)
+
+running 1 test
+test invalid_manifests ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+$ cargo test --locked -p syssim-ingest --test malformed
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests/malformed.rs (target/debug/deps/malformed-3f656b2d9b317d80)
+
+running 1 test
+test invalid_telemetry ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+303 language, 105 YAML, 102 telemetry rejection cases plus boundary tests passed
+$ target/release/syssim drift examples/policy/production.infra --against-compose verification/ha/docker-compose.yml --against-k8s verification/ha/kubernetes.yaml --json /tmp/tmpsqq74mbm/clean.json
+# Infrastructure drift
+
+0 differences
+
+Source | Node | Change | Declared | Observed
+---|---|---|---|---
+
+
+$ target/release/syssim drift examples/policy/production.infra --against-compose /tmp/tmpsqq74mbm/changed.yml --envoy /tmp/tmpsqq74mbm/changed-envoy.yaml --json /tmp/tmpsqq74mbm/drift.json --md /tmp/tmpsqq74mbm/drift.md
+# Infrastructure drift
+
+2 differences
+
+Source | Node | Change | Declared | Observed
+---|---|---|---|---
+compose | edge | CIRCUIT_BREAKER_DRIFT | `{"duration_us":400000,"enabled":true,"limit":2048,"threshold_bps":4000}` | `{"duration_us":400000,"enabled":true,"limit":2048,"threshold_bps":2500}`
+compose | orders | REPLICA_DRIFT | `4` | `5`
+
+
+Expected exit 1
+$ target/release/syssim drift examples/policy/production.infra --against-compose /tmp/tmpsqq74mbm/changed.yml --envoy /tmp/tmpsqq74mbm/changed-envoy.yaml --json verification/drift.json --md verification/drift.md
+# Infrastructure drift
+
+2 differences
+
+Source | Node | Change | Declared | Observed
+---|---|---|---|---
+compose | edge | CIRCUIT_BREAKER_DRIFT | `{"duration_us":400000,"enabled":true,"limit":2048,"threshold_bps":4000}` | `{"duration_us":400000,"enabled":true,"limit":2048,"threshold_bps":2500}`
+compose | orders | REPLICA_DRIFT | `4` | `5`
+
+
+Expected exit 1
+Gate 18 · Capacity knee, terminal and installers
+$ target/release/syssim capacity examples/multi_region/global_shop.infra --profile examples/multi_region/global_shop.prof examples/multi_region/capacity.op --min-rps 1000 --max-rps 4000 --steps 8 --json verification/capacity.json --md verification/capacity.md
+# Capacity curve
+
+Maximum sustainable RPS within range **2400**. First bottleneck **edge**. First failing metric **error_rate**.
+
+RPS | p50 | p99 | Error bps | Peak Replicas | Monthly Cost | Status
+---:|---:|---:|---:|---:|---:|---
+1000 | 4003 us | 4003 us | 0 | 2 | $1361.57 | PASS
+1428 | 4003 us | 4003 us | 0 | 2 | $1458.11 | PASS
+1857 | 4003 us | 4003 us | 0 | 2 | $1554.88 | PASS
+2285 | 4003 us | 4003 us | 0 | 2 | $1651.42 | PASS
+2392 | 4003 us | 4003 us | 0 | 2 | $1675.56 | PASS
+2398 | 4003 us | 4003 us | 0 | 2 | $1676.91 | PASS
+2399 | 4003 us | 4003 us | 0 | 2 | $1677.14 | PASS
+2400 | 4003 us | 4003 us | 0 | 2 | $1677.36 | PASS
+2401 | 4003 us | 4003 us | 4 | 2 | $1677.36 | FAIL
+2405 | 4003 us | 4003 us | 20 | 2 | $1677.36 | FAIL
+2418 | 4003 us | 4003 us | 74 | 2 | $1677.36 | FAIL
+2445 | 4003 us | 4003 us | 184 | 2 | $1677.36 | FAIL
+2499 | 4003 us | 4003 us | 396 | 2 | $1677.36 | FAIL
+2714 | 4003 us | 4003 us | 2137 | 2 | $1617.36 | FAIL
+3142 | 4003 us | 4003 us | 3889 | 2 | $1569.09 | FAIL
+3571 | 1002 us | 4003 us | 5110 | 2 | $1529.84 | FAIL
+4000 | 1002 us | 4003 us | 6000 | 2 | $1496.91 | FAIL
+
+
+$ target/release/syssim capacity examples/multi_region/global_shop.infra --profile examples/multi_region/global_shop.prof examples/multi_region/capacity.op --min-rps 1000 --max-rps 4000 --steps 8 --json /tmp/tmpsqq74mbm/capacity.json --md /tmp/tmpsqq74mbm/capacity.md
+# Capacity curve
+
+Maximum sustainable RPS within range **2400**. First bottleneck **edge**. First failing metric **error_rate**.
+
+RPS | p50 | p99 | Error bps | Peak Replicas | Monthly Cost | Status
+---:|---:|---:|---:|---:|---:|---
+1000 | 4003 us | 4003 us | 0 | 2 | $1361.57 | PASS
+1428 | 4003 us | 4003 us | 0 | 2 | $1458.11 | PASS
+1857 | 4003 us | 4003 us | 0 | 2 | $1554.88 | PASS
+2285 | 4003 us | 4003 us | 0 | 2 | $1651.42 | PASS
+2392 | 4003 us | 4003 us | 0 | 2 | $1675.56 | PASS
+2398 | 4003 us | 4003 us | 0 | 2 | $1676.91 | PASS
+2399 | 4003 us | 4003 us | 0 | 2 | $1677.14 | PASS
+2400 | 4003 us | 4003 us | 0 | 2 | $1677.36 | PASS
+2401 | 4003 us | 4003 us | 4 | 2 | $1677.36 | FAIL
+2405 | 4003 us | 4003 us | 20 | 2 | $1677.36 | FAIL
+2418 | 4003 us | 4003 us | 74 | 2 | $1677.36 | FAIL
+2445 | 4003 us | 4003 us | 184 | 2 | $1677.36 | FAIL
+2499 | 4003 us | 4003 us | 396 | 2 | $1677.36 | FAIL
+2714 | 4003 us | 4003 us | 2137 | 2 | $1617.36 | FAIL
+3142 | 4003 us | 4003 us | 3889 | 2 | $1569.09 | FAIL
+3571 | 1002 us | 4003 us | 5110 | 2 | $1529.84 | FAIL
+4000 | 1002 us | 4003 us | 6000 | 2 | $1496.91 | FAIL
+
+
+$ target/release/syssim tui examples/multi_region/global_shop.infra --profile examples/multi_region/global_shop.prof examples/multi_region/region_failover.op --snapshot 120x36 --tab overview
+ SYSSIM  v0.7    /    shop    /    examples/multi_region/global_shop.infra                                              
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ + VERDICT & POLICY ---------++ LATENCY & ERRORS ----------++ THROUGHPUT & HEALTH ------++ MONTHLY COST --------------+ 
+ |SLA: PASS                  ||p99: 28.02 ms               ||1,000 RPS                  ||$1,446.74                   | 
+ |Policy: PASS               ||p50: 4.00 ms                ||OOM 0  SPOF 0              ||$0.4129 / 1M req            | 
+ |All checks passed          ||Err 4 / 0 bps               ||Limit: checkout_west       ||Seed 42                     | 
+ +---------------------------++----------------------------++---------------------------++----------------------------+ 
+ + CLUSTER TOPOLOGY ---------------------------------------++ LIVE TELEMETRY  /  now & peak --------------------------+ 
+ |eu-west-1 / host_west / checkout_west         x2   0% OK ||Latency p99      4.00 ms     peak   28.02 ms             | 
+ |us-east-1 / host_east / checkout              x2  37% OK ||..................#####################..................| 
+ |us-west-2 / ingress_host / edge               x1  41% OK ||========.................................................| 
+ |                                                         ||Error Rate       0.00 %      peak    0.20 %              | 
+ |                                                         ||..................##.....................................| 
+ |                                                         ||.........................................................| 
+ |                                                         ||Host RAM         2.90 GiB    peak    3.03 GiB            | 
+ |                                                         ||#########################################################| 
+ +---------------------------------------------------------+|======...................................................| 
+ + SLA ASSERTIONS & POLICY --------------------------------+|Swap             0.00 MiB    peak    0.00 MiB            | 
+ |[PASS] p99 Latency < 60.00 ms (actual 28.02 ms)          ||.........................................................| 
+ |[PASS] Error Rate < 1.00% (actual 0.00%)                 ||.........................................................| 
+ |[PASS] Peak replicas checkout_west <= 12 (actual 3)      ||DB Pool          0.00 %      peak    0.00 %              | 
+ |[PASS] Peak replicas checkout_west > 2 (actual 3)        ||.........................................................| 
+ |                                                         ||.........................................................| 
+ |                                                         ||Replica Lag      0.00 ms     peak    0.00 ms             | 
+ |                                                         ||.........................................................| 
+ |                                                         ||.........................................................| 
+ |                                                         ||Active Replicas    4.00        peak    5.00              | 
+ |                                                         ||===================--================######==============| 
+ |                                                         ||=============================================............| 
+ +---------------------------------------------------------++---------------------------------------------------------+ 
+ + REPLAY ------------------------------------------------------------------------------------------------------------+ 
+ |[ Play ]   0 / 60s   [Failover standby]   No active fault                                                           | 
+ ||-------------------------------------#######################################---------------------------------------| 
+ +--------------------------------------------------------------------------------------------------------------------+ 
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | Space play | Arrows scrub | ? Help | q Quit                                                        
+
+$ target/release/syssim tui --snapshot 120x36 --tab blast
+ SYSSIM  v0.7    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Quick Tune   [6] Export IaC               
+ [ Capacity Curve ] [ Scan Blast ] [ Compound Search ] [ Replay Fault ]                                                 
+ BLAST RADIUS   /   p99 ms  +  error %  ------------------------------------------------------------------------------- 
+ Arrows or hjkl move    Enter replay    c compound search    s select pair    r scan singles                            
+                                                                                                                        
+              Kill                 Delay                Loss                 CPU throttle         Leak                  
+ edge         > FAIL  0.70             --                   --                   --                   --                
+                40.00% err                                                                                              
+ orders         LOW  0.71            WARN 50.69           WARN  0.71           LOW  0.92            LOW  0.71           
+                 0.00% err            0.00% err            2.01% err            0.00% err            0.00% err          
+ cache          LOW  0.72            FAIL  0.70           WARN  2.01             --                   --                
+                 0.00% err           40.05% err            0.00% err                                                    
+ db             LOW  0.71            FAIL  0.70           WARN  2.21             --                   --                
+                 0.00% err           40.05% err            0.00% err                                                    
+ events_queue   LOW  0.71            LOW  0.71            LOW  0.71              --                   --                
+                 0.00% err            0.00% err            0.00% err                                                    
+                                                                                                                        
+ edge / Kill   1 instance    0.70 ms   40.00% errors   OOM hosts []   Window 20-60%                                     
+ scenario counterexample {                                                                                              
+   seed: 42 duration: 100000000us                                                                                       
+   workload /order window 0us..100000000us constant 10000rps                                                            
+   chaos at 20000000us kill edge for 40000000us                                                                         
+   assert p99 < 100000us                                                                                                
+   assert monthly_cost < 10000.00                                                                                       
+   assert error_rate < 6.00%                                                                                            
+   assert ubuntu.max_ram < 536870912000B                                                                                
+   assert p99 != 0us                                                                                                    
+   assert ubuntu.oom_kills == 0                                                                                         
+   assert db.max_repl_lag < 1000000us                                                                                   
+ }                                                                                                                      
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] Ready                                                                          
+ Click tabs or 1-6 | Double click to replay | ? Help | q Quit                                                           
+
+$ bash -n install.sh
+
+PowerShell grammar passed. Windows runtime and macOS not exercised.
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/release_bundle.py
+    Finished `release` profile [optimized] target(s) in 0.09s
+Staged 26 files in dist/syssim-v0.7
+
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python scripts/release_bundle.py
+    Finished `release` profile [optimized] target(s) in 0.07s
+Staged 26 files in dist/syssim-v0.7
+
+$ objdump -f dist/syssim-v0.7/syssim.exe
+
+dist/syssim-v0.7/syssim.exe:     file format pei-x86-64
+architecture: i386:x86-64, flags 0x0000012f:
+HAS_RELOC, EXEC_P, HAS_LINENO, HAS_DEBUG, HAS_LOCALS, D_PAGED
+start address 0x000000000045de20
+
+
+$ bash install.sh
+Installed /tmp/tmpsqq74mbm/.local/bin/syssim. Include /tmp/tmpsqq74mbm/.local/bin in PATH.
+
+$ /tmp/tmpsqq74mbm/.local/bin/syssim --version
+syssim-cli 0.7.0
+
+Verified all 26 bundle checksums twice and installed into a temporary home.
+SysSim v0.7 gates 1-18 passed

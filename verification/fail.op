@@ -1,0 +1,12 @@
+scenario counterexample {
+  seed: 43 duration: 100000000us
+  workload /order window 0us..100000000us constant 10000rps
+  chaos at 0us kill orders count 4
+  assert p99 < 100000us
+  assert monthly_cost < 10000.00
+  assert error_rate < 6.00%
+  assert ubuntu.max_ram < 536870912000B
+  assert p99 != 0us
+  assert ubuntu.oom_kills == 0
+  assert db.max_repl_lag < 1000000us
+}

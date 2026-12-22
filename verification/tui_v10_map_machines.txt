@@ -1,0 +1,36 @@
+ SYSSIM  v1.3    /    fullstack_vite_go_kafka    /    examples/fullstack_vite_go_kafka/cluster.infra                    
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map    
+                                                                                                                        
+ [ Logical Flow ]  [ Physical Machines ]  [ Protocols ]                                                                 
+                                                                                                                        
+ + HOST ingress (us-east-1 | 16c/64GB | CPU 0% | RAM 10%) +                      + HOP INSPECTOR ---------------------+ 
+   [workers] [web] [entry]                                                       | L0  workers                        | 
+ +----------------------------------------------------------------------------+  | Engine  cloudflare_workers         | 
+ + HOST compute (us-east-1 | 16c/64GB | CPU 0% | RAM 10%) +                      | ingress / us-east-1                | 
+   [orders] [consumer]                                                           | Mesh  none                         | 
+ +----------------------------------------------------------------------------+  | Load 0%   Replicas 1               | 
+ + HOST data (us-east-1 | 16c/64GB | CPU 0% | RAM 10%) +                         | Pool 1%  Lag 0  VRAM 0GB           | 
+   [hot] [sales] [events]                                                        | Monthly USD 53.63                  | 
+ +----------------------------------------------------------------------------+  | In                                 | 
+                                                                                 | Out web                            | 
+ WIRED HOPS   t=0s   [ ] replay   v view   arrows inspect                        | SYNC WATERFALL / model ms          | 
+       ingress --[>>>]--> ingress        http2         sync     +0.15ms          | web            +0.40  0.40         | 
+       ingress --[>>>]--> ingress        http2         sync     +0.15ms          | entry          +0.24  0.64         | 
+       ingress --[>>>]--> compute        http2         sync     +0.15ms          | orders         +0.33  0.97         | 
+       compute --[>>>]--> data           redis_resp    sync     +0.15ms          | hot            +0.31  1.28         | 
+       compute --[>>>]--> data           postgres_wire sync     +0.15ms          | sales          +1.10  2.38         | 
+       compute --[>>>]--> data           kafka         sync     +0.15ms          | events         +1.00  3.38         | 
+          data --[>>>]--> compute        http2         sync     +0.15ms          | consumer       +0.33  3.71         | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 +------------------------------------+ 
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] [ Open ] [ Save Report ] [ Actions ] Ready                                     
+ Ctrl+P actions | 1-7 tabs | v view | arrows select | [ ] replay | ? Help | q Quit                                      

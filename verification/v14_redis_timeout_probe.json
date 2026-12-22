@@ -1,0 +1,12 @@
+{
+  "rps": 1,
+  "stopped_http_us": [
+    28746,
+    42850,
+    29597,
+    45624,
+    28980
+  ],
+  "median_us": 29597,
+  "configured_penalty_us": 10000
+}

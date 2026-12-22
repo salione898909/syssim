@@ -1,0 +1,5 @@
+// Platform team
+host compute {
+  cpu_cores: 8
+  ram: 8GB
+}

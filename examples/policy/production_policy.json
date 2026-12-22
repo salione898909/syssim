@@ -1,0 +1,10 @@
+{
+  "max_monthly_cost_usd": 12000.0,
+  "min_service_replicas": 2,
+  "require_gateway_circuit_breaker": true,
+  "max_service_retries": 3,
+  "require_exponential_backoff_on_retry": true,
+  "forbid_oom": true,
+  "max_p99_regression_pct": 10.0,
+  "max_cost_regression_pct": 5.0
+}

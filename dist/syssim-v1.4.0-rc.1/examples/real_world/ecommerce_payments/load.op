@@ -1,0 +1,1 @@
+scenario ecommerce_payments { seed: 42 duration: 10s workload /api constant 100rps chaos at 3s delay hop5 50ms for 2s assert error_rate < 2% }

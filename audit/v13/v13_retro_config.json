@@ -1,0 +1,1 @@
+{"acquire_timeout_ms":34,"db_work_us":3000,"enforce_request_deadline":false,"hard":true,"pool_max":1,"request_timeout_ms":50,"storm":false}

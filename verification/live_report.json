@@ -1,0 +1,36 @@
+{
+  "errors": 4,
+  "metrics": [
+    {
+      "delta_pct": 0.0,
+      "live": 40.0,
+      "metric": "RPS",
+      "predicted": 40.0
+    },
+    {
+      "delta_pct": -51.12717074749218,
+      "live": 4531.0,
+      "metric": "p50 us",
+      "predicted": 9271.0
+    },
+    {
+      "delta_pct": -64.30608695652174,
+      "live": 5131.0,
+      "metric": "p95 us",
+      "predicted": 14375.0
+    },
+    {
+      "delta_pct": -64.10327136315993,
+      "live": 6507.0,
+      "metric": "p99 us",
+      "predicted": 18127.0
+    },
+    {
+      "delta_pct": null,
+      "live": 10.0,
+      "metric": "Error Rate %",
+      "predicted": 0.0
+    }
+  ],
+  "requests": 40
+}

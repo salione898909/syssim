@@ -1,0 +1,87 @@
+{
+  "active_faults": [],
+  "blast_radius": [
+    {
+      "error_rate_bps": 5000,
+      "fault": "Kill",
+      "node": "edge",
+      "oom_hosts": [],
+      "p99_us": 4005,
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 60000000us\n  workload /buy window 0us..60000000us constant 1000rps\n  workload /buy window 20000000us..40000000us constant 1000rps\n  chaos at 12000000us kill edge for 24000000us\n  assert p99 < 60000us\n  assert error_rate < 1.00%\n  assert checkout_west.max_replicas <= 12\n  assert checkout_west.max_replicas > 2\n}\n",
+      "risk_level": "red",
+      "severity": "1 instance",
+      "sla_pass": false
+    },
+    {
+      "error_rate_bps": 1333,
+      "fault": "CPU throttle",
+      "node": "checkout",
+      "oom_hosts": [],
+      "p99_us": 7007,
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 60000000us\n  workload /buy window 0us..60000000us constant 1000rps\n  workload /buy window 20000000us..40000000us constant 1000rps\n  chaos at 12000000us cpu_throttle checkout 50% for 24000000us\n  assert p99 < 60000us\n  assert error_rate < 1.00%\n  assert checkout_west.max_replicas <= 12\n  assert checkout_west.max_replicas > 2\n}\n",
+      "risk_level": "red",
+      "severity": "50%",
+      "sla_pass": false
+    },
+    {
+      "error_rate_bps": 1333,
+      "fault": "Kill",
+      "node": "checkout",
+      "oom_hosts": [],
+      "p99_us": 4005,
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 60000000us\n  workload /buy window 0us..60000000us constant 1000rps\n  workload /buy window 20000000us..40000000us constant 1000rps\n  chaos at 12000000us kill checkout count 1 for 24000000us\n  assert p99 < 60000us\n  assert error_rate < 1.00%\n  assert checkout_west.max_replicas <= 12\n  assert checkout_west.max_replicas > 2\n}\n",
+      "risk_level": "red",
+      "severity": "1 instance",
+      "sla_pass": false
+    },
+    {
+      "error_rate_bps": 248,
+      "fault": "Loss",
+      "node": "checkout",
+      "oom_hosts": [],
+      "p99_us": 4005,
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 60000000us\n  workload /buy window 0us..60000000us constant 1000rps\n  workload /buy window 20000000us..40000000us constant 1000rps\n  chaos at 12000000us loss near 5% for 24000000us\n  assert p99 < 60000us\n  assert error_rate < 1.00%\n  assert checkout_west.max_replicas <= 12\n  assert checkout_west.max_replicas > 2\n}\n",
+      "risk_level": "red",
+      "severity": "5%",
+      "sla_pass": false
+    },
+    {
+      "error_rate_bps": 8,
+      "fault": "Delay",
+      "node": "checkout",
+      "oom_hosts": [],
+      "p99_us": 54015,
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 60000000us\n  workload /buy window 0us..60000000us constant 1000rps\n  workload /buy window 20000000us..40000000us constant 1000rps\n  chaos at 12000000us delay near 50ms for 24000000us\n  assert p99 < 60000us\n  assert error_rate < 1.00%\n  assert checkout_west.max_replicas <= 12\n  assert checkout_west.max_replicas > 2\n}\n",
+      "risk_level": "red",
+      "severity": "50 ms",
+      "sla_pass": false
+    }
+  ],
+  "cluster": "shop",
+  "errors": 4,
+  "monthly_usd": 1446.74,
+  "p99_us": 28015,
+  "policy_pass": true,
+  "requests": 80000,
+  "second": 0,
+  "sla_pass": true,
+  "topology": [
+    {
+      "host": "ingress_host",
+      "node": "edge",
+      "region": "us-west-2"
+    },
+    {
+      "host": "host_east",
+      "node": "checkout",
+      "region": "us-east-1"
+    },
+    {
+      "host": "host_west",
+      "node": "checkout_west",
+      "region": "eu-west-1"
+    }
+  ],
+  "verdict": "PASS",
+  "violations": []
+}

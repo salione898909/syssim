@@ -1,0 +1,381 @@
++ export RUSTFLAGS=-D warnings
++ rustc --version
+rustc 1.88.0 (6b00bc388 2025-06-23)
++ cargo fmt --all --check
++ cargo check --workspace --locked
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
+   Compiling serde v1.0.230
+   Compiling zmij v1.0.23
+    Checking itoa v1.0.19
+    Checking memchr v2.8.4
+   Compiling serde_json v1.0.157
+   Compiling crossbeam-utils v0.8.23
+   Compiling autocfg v1.5.2
+   Compiling crossbeam-epoch v0.9.21
+   Compiling crossbeam-deque v0.8.8
+    Checking utf8parse v0.2.2
+    Checking ryu v1.0.23
+    Checking anstyle-parse v1.0.1
+    Checking anstyle v1.0.15
+    Checking colorchoice v1.0.6
+    Checking equivalent v1.0.3
+   Compiling rayon-core v1.13.0
+    Checking anstyle-query v1.1.6
+    Checking hashbrown v0.17.2
+    Checking is_terminal_polyfill v1.70.2
+   Compiling num-traits v0.2.19
+    Checking csv-core v0.1.13
+    Checking byteorder v1.5.1
+    Checking anstream v1.0.1
+    Checking clap_lex v1.1.2
+    Checking strsim v0.11.1
+    Checking rand_core v0.6.4
+    Checking unsafe-libyaml v0.2.11
+   Compiling heck v0.5.0
+    Checking clap_builder v4.6.10
+    Checking rand_pcg v0.3.1
+    Checking indexmap v2.15.0
+   Compiling syn v3.0.10
+    Checking either v1.19.0
+    Checking rayon v1.12.0
+    Checking hdrhistogram v7.6.0
+    Checking csv v1.4.0
+   Compiling serde_derive v1.0.230
+   Compiling clap_derive v4.6.9
+    Checking clap v4.6.10
+    Checking bincode v1.3.3
+    Checking serde_yaml v0.9.34+deprecated
+    Checking syssim-cal v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cal)
+    Checking syssim-ir v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir)
+    Checking syssim-emit v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-emit)
+    Checking syssim-lang v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-lang)
+    Checking syssim-core v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-core)
+    Checking syssim-cli v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.48s
++ cargo check -p syssim-core --target wasm32-unknown-unknown --locked
+   Compiling serde_core v1.0.230
+    Checking itoa v1.0.19
+    Checking memchr v2.8.4
+    Checking byteorder v1.5.1
+   Compiling serde v1.0.230
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling num-traits v0.2.19
+    Checking rand_core v0.6.4
+    Checking rand_pcg v0.3.1
+    Checking hdrhistogram v7.6.0
+    Checking bincode v1.3.3
+    Checking syssim-ir v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir)
+    Checking syssim-core v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.11s
++ cargo clippy --workspace --all-targets --locked -- -D warnings
+    Checking syssim-ir v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir)
+    Checking syssim-cal v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cal)
+    Checking syssim-lang v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-lang)
+    Checking syssim-core v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-core)
+    Checking syssim-emit v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-emit)
+    Checking syssim-cli v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.49s
++ cargo test --workspace --locked
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling ryu v1.0.23
+   Compiling serde_core v1.0.230
+   Compiling zmij v1.0.23
+   Compiling rand_core v0.6.4
+   Compiling byteorder v1.5.1
+   Compiling num-traits v0.2.19
+   Compiling hashbrown v0.17.2
+   Compiling rand_pcg v0.3.1
+   Compiling equivalent v1.0.3
+   Compiling crossbeam-utils v0.8.23
+   Compiling unsafe-libyaml v0.2.11
+   Compiling utf8parse v0.2.2
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling anstyle-parse v1.0.1
+   Compiling anstyle v1.0.15
+   Compiling anstyle-query v1.1.6
+   Compiling colorchoice v1.0.6
+   Compiling anstream v1.0.1
+   Compiling clap_lex v1.1.2
+   Compiling strsim v0.11.1
+   Compiling indexmap v2.15.0
+   Compiling csv-core v0.1.13
+   Compiling hdrhistogram v7.6.0
+   Compiling crossbeam-epoch v0.9.21
+   Compiling clap_builder v4.6.10
+   Compiling either v1.19.0
+   Compiling crossbeam-deque v0.8.8
+   Compiling rayon-core v1.13.0
+   Compiling rayon v1.12.0
+   Compiling serde v1.0.230
+   Compiling serde_json v1.0.157
+   Compiling csv v1.4.0
+   Compiling clap v4.6.10
+   Compiling bincode v1.3.3
+   Compiling serde_yaml v0.9.34+deprecated
+   Compiling syssim-ir v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir)
+   Compiling syssim-cal v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cal)
+   Compiling syssim-lang v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-lang)
+   Compiling syssim-core v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-core)
+   Compiling syssim-emit v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-emit)
+   Compiling syssim-cli v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cli)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.14s
+     Running unittests src/lib.rs (target/debug/deps/syssim_cal-bbd53a88bb6443f5)
+
+running 1 test
+test recover ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/deps/syssim-7681614bb3b69126)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_core-b4b9993d1c2c74b2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/hardening.rs (target/debug/deps/hardening-0a5b3c0b90f3c40f)
+
+running 10 tests
+test amplified_page_faults ... ok
+test partial_service_kill_and_restoration ... ok
+test overlapping_windows_comments_ram ... ok
+test expired_pool_ids_cannot_cancel_reused_requests ... ok
+test parallel_replicas_and_partial_db_kill ... ok
+test postgres_and_redis_victims ... ok
+test strict_fifo_release_order ... ok
+test dag_hit_miss_write_and_async ... ok
+test arena_grows_and_limits ... ok
+test concurrent_capacity_above_v01_limit ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+
+     Running tests/kernel.rs (target/debug/deps/kernel-d66bc7fd36001172)
+
+running 9 tests
+test roundtrip ... ok
+test oom ... ok
+test swap_latency ... ok
+test wal_backlog ... ok
+test stampede ... ok
+test seeded_replay_and_loss ... ok
+test breaker ... ok
+test queued_pool_timeout ... ok
+test million ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.40s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_emit-0771b152a9301550)
+
+running 1 test
+test tests::manifests ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_ir-40384959591f6c91)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/syssim_lang-2d1953e651822ced)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/check.rs (target/debug/deps/check-931cda6c01a9b70d)
+
+running 16 tests
+test E001 ... ok
+test E002 ... ok
+test E003 ... ok
+test E005 ... ok
+test E006 ... ok
+test E004 ... ok
+test E008 ... ok
+test E007 ... ok
+test E009 ... ok
+test E010 ... ok
+test bad_bounds ... ok
+test comments_and_redis_budget ... ok
+test exact_location ... ok
+test cyclic_call_plan ... ok
+test units ... ok
+test window_bounds ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_cal
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_emit
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_ir
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests syssim_lang
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
++ cargo build --release --locked
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling serde_core v1.0.230
+   Compiling serde v1.0.230
+   Compiling memchr v2.8.4
+   Compiling itoa v1.0.19
+   Compiling zmij v1.0.23
+   Compiling serde_json v1.0.157
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling autocfg v1.5.2
+   Compiling ryu v1.0.23
+   Compiling utf8parse v0.2.2
+   Compiling crossbeam-deque v0.8.8
+   Compiling anstyle-parse v1.0.1
+   Compiling rayon-core v1.13.0
+   Compiling colorchoice v1.0.6
+   Compiling anstyle-query v1.1.6
+   Compiling anstyle v1.0.15
+   Compiling equivalent v1.0.3
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling hashbrown v0.17.2
+   Compiling num-traits v0.2.19
+   Compiling csv-core v0.1.13
+   Compiling heck v0.5.0
+   Compiling anstream v1.0.1
+   Compiling syn v3.0.10
+   Compiling clap_lex v1.1.2
+   Compiling byteorder v1.5.1
+   Compiling rand_core v0.6.4
+   Compiling indexmap v2.15.0
+   Compiling unsafe-libyaml v0.2.11
+   Compiling strsim v0.11.1
+   Compiling rand_pcg v0.3.1
+   Compiling either v1.19.0
+   Compiling clap_builder v4.6.10
+   Compiling hdrhistogram v7.6.0
+   Compiling rayon v1.12.0
+   Compiling csv v1.4.0
+   Compiling serde_derive v1.0.230
+   Compiling clap_derive v4.6.9
+   Compiling clap v4.6.10
+   Compiling bincode v1.3.3
+   Compiling serde_yaml v0.9.34+deprecated
+   Compiling syssim-cal v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cal)
+   Compiling syssim-ir v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir)
+   Compiling syssim-lang v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-lang)
+   Compiling syssim-core v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-core)
+   Compiling syssim-emit v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-emit)
+   Compiling syssim-cli v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-cli)
+    Finished `release` profile [optimized] target(s) in 9.82s
++ python3 verify.py
+OK flash-sale · 5 nodes · 1 endpoints
+black_friday  seed 42  1000000 requests  52848 errors (528 bps)
+p50 659 us  p95 669 us  p99 712 us  p99.9 809 us
+bottleneck orders  OOM 0  max repl lag 187 us  retries 454  shed 52848  pool timeouts 0
+PASS  P99 Lt 100000                    actual 712
+PASS  ErrorRate Lt 600                 actual 528
+PASS  MaxRam(0) Lt 536870912000        actual 108502308864
+PASS  P99 Ne 0                         actual 712
+PASS  Oom(0) Eq 0                      actual 0
+PASS  Lag(3) Lt 1000000                actual 187
+a.json 0.7413 s, peak child RSS 9856 KiB
+black_friday  seed 42  1000000 requests  52848 errors (528 bps)
+p50 659 us  p95 669 us  p99 712 us  p99.9 809 us
+bottleneck orders  OOM 0  max repl lag 187 us  retries 454  shed 52848  pool timeouts 0
+PASS  P99 Lt 100000                    actual 712
+PASS  ErrorRate Lt 600                 actual 528
+PASS  MaxRam(0) Lt 536870912000        actual 108502308864
+PASS  P99 Ne 0                         actual 712
+PASS  Oom(0) Eq 0                      actual 0
+PASS  Lag(3) Lt 1000000                actual 187
+b.json 0.6925 s, peak child RSS 9856 KiB
+PASS seed 42, diff a.json b.json = 0 bytes
+PASS p99 us for seconds 19 through 25 [711, 807, 810, 810, 810, 809, 712]
+Negative control, expected SLA failure with breaker disabled
+black_friday  seed 42  1000000 requests  498663 errors (4986 bps)
+p50 81151 us  p95 215551 us  p99 215551 us  p99.9 215551 us
+bottleneck orders  OOM 0  max repl lag 187 us  retries 1999087  shed 6  pool timeouts 0
+FAIL  P99 Lt 100000                    actual 215551
+FAIL  ErrorRate Lt 600                 actual 4986
+PASS  MaxRam(0) Lt 536870912000        actual 113713416192
+PASS  P99 Ne 0                         actual 215551
+PASS  Oom(0) Eq 0                      actual 0
+PASS  Lag(3) Lt 1000000                actual 187
+off.json 1.5391 s, peak child RSS 9856 KiB
+PASS negative control
++ sim=target/release/syssim
++ ex=examples/flash_sale
++ target/release/syssim fuzz examples/flash_sale/flash_sale.infra --profile examples/flash_sale/order_api.prof examples/flash_sale/black_friday.op --trials 4
+black_friday passed 4 trials
++ target/release/syssim build examples/flash_sale/flash_sale.infra --out verification --target docker
+verification/docker-compose.yml
++ target/release/syssim build examples/flash_sale/flash_sale.infra --out verification --target k8s
+verification/kubernetes.yaml
++ docker compose -f verification/docker-compose.yml config -q
++ envoy --mode validate -c /workspace/scratch/13f08c795a84/syssim/verification/envoy.yaml
+[2026-12-21 16:44:50.275][3230][info][main] [source/server/server.cc:869] runtime: {}
+[2026-12-21 16:44:50.275][3230][info][config] [source/server/configuration_impl.cc:168] loading tracing configuration
+[2026-12-21 16:44:50.275][3230][info][config] [source/server/configuration_impl.cc:124] loading 0 static secret(s)
+[2026-12-21 16:44:50.275][3230][info][config] [source/server/configuration_impl.cc:130] loading 1 cluster(s)
+[2026-12-21 16:44:50.277][3230][info][config] [source/server/configuration_impl.cc:138] loading 1 listener(s)
+[2026-12-21 16:44:50.280][3230][info][config] [source/server/configuration_impl.cc:154] loading stats configuration
+configuration '/workspace/scratch/13f08c795a84/syssim/verification/envoy.yaml' OK
++ kubeconform -strict -summary verification/kubernetes.yaml
+Summary: 18 resources found in 1 file - Valid: 18, Invalid: 0, Errors: 0, Skipped: 0
++ sh -n crates/syssim-emit/src/primary.sh
++ sh -n crates/syssim-emit/src/replica.sh
++ target/release/syssim check benchmarks/real_vs_sim/bench.infra
+OK bench · 4 nodes · 1 endpoints
++ docker compose -f benchmarks/real_vs_sim/compose.yaml --profile bench config -q
++ k6 inspect -e CLIENTS=4 benchmarks/real_vs_sim/load.js
++ k6 inspect -e RATE=500 benchmarks/real_vs_sim/load.js
++ python3 benchmarks/real_vs_sim/smoke.py
+R² 1.00000000 baseline 500.0000
+five  seed 42  10000 requests  0 errors (0 bps)
+p50 2000 us  p95 2897 us  p99 2983 us  p99.9 3001 us
+bottleneck orders  OOM 0  max repl lag 0 us  retries 0  shed 0  pool timeouts 0
+Synthetic pipeline and score boundaries passed. No live measurements.
++ docker info
+permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Get "http://%2Fvar%2Frun%2Fdocker.sock/v1.51/info": dial unix /var/run/docker.sock: socket: operation not permitted
++ echo Gate 8 harness checks passed. Live Docker run unavailable. Empirical R² and holdout accuracy remain unverified.
+Gate 8 harness checks passed. Live Docker run unavailable. Empirical R² and holdout accuracy remain unverified.
++ target/release/syssim run examples/flash_sale/flash_sale.infra --profile examples/flash_sale/order_api.prof examples/flash_sale/windows.op --max-inflight 1048576
+windows  seed 42  928336 requests  321437 errors (3462 bps)
+p50 665 us  p95 34207 us  p99 41087 us  p99.9 41119 us
+bottleneck db  OOM 0  max repl lag 218 us  retries 11669  shed 320941  pool timeouts 0
+PASS  MaxRam(0) Lt 536870912000        actual 108566755328
+PASS  P99 Ne 0                         actual 41087
++ cargo check --locked -p syssim-ir --target wasm32-unknown-unknown
+    Checking syssim-ir v0.2.0 (/workspace/scratch/13f08c795a84/syssim/crates/syssim-ir)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.71s

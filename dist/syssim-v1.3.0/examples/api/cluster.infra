@@ -1,0 +1,17 @@
+cluster api {
+  host app {
+    ram: 4GB
+  }
+  node edge gateway on app {
+    circuit_breaker: true max_rps: 3000rps
+  }
+  node backend service on app {
+    replicas: 2 base_mem: 128MB
+  }
+  link api_call edge -> backend {
+    latency: 1ms
+  }
+  route /api {
+    edge -> backend
+  }
+}

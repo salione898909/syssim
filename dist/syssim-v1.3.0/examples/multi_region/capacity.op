@@ -1,0 +1,1 @@
+scenario boundary { seed: 42 duration: 2s workload /buy window 0s..2s constant 1000rps assert p99 < 60ms assert error_rate == 0% }

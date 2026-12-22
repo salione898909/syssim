@@ -1,0 +1,36 @@
+ SYSSIM  v1.3    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map    
+ [ HA: ON ] [ Floor ] [ Run ] [ Apply ] [ Save ]                                                                        
+ COST OPTIMIZER  ------------------------------------------------------------------------------------------------------ 
+ HA Safe Mode: ON    m floor 1 (effective 2)    r run    j/k pick    a apply    w write                                 
+                                                                                                                        
+ 8 trials   1 Pareto points   N-1 verified: true                                                                        
+                                                                                                                        
+     Recommendation          USD / month       Savings       p99 us     Error bps                                       
+  >  Cheapest passing           8805.57         +51.29          712          528                                        
+     Balanced                   8805.57         +51.29          712          528                                        
+     Highest safety             8805.57         +51.29          712          528                                        
+                                                                                                                        
+ UNIFIED DIFF  -------------------------------------------------------------------------------------------------------- 
+ --- original.infra                                                                                                     
+ +++ optimized.infra                                                                                                    
+ @@ -22,1 +22,1 @@                                                                                                      
+ -    replicas: 4                                                                                                       
+ +    replicas: 2                                                                                                       
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] [ Open ] [ Save Report ] [ Actions ] Ready                                     
+ Ctrl+P actions | 1-7 tabs | h HA | r run | a apply | ? Help | q Quit                                                   

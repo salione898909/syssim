@@ -1,0 +1,7 @@
+scenario stress {
+  duration: 30s seed: 42
+  workload /items constant 250rps
+  chaos at 5s leak api 1MB for 14s
+  assert ubuntu.oom_kills == 0
+  assert error_rate < 1%
+}

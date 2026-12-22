@@ -1,0 +1,17 @@
+Seeded nonzero sigma and baseline errors produce byte-identical native and WASM JSON.
+Docker Compose config passed
+Go API compiled for Linux without CGO. No container runtime tested.
+examples/real_world/ai_inference_pipeline simulation JSON byte identical to v1.1.0
+examples/real_world/fintech_ledger simulation JSON byte identical to v1.1.0
+examples/real_world/ecommerce_payments simulation JSON byte identical to v1.1.0
+examples/fullstack_vite_go_kafka simulation JSON byte identical to v1.1.0
+examples/polyglot_microservices simulation JSON byte identical to v1.1.0
+examples/edge_ai_realtime simulation JSON byte identical to v1.1.0
+drift exit 1 cache restored
+modified exit 2 cache restored
+Supplemental unavailable-server control stopped before scoring because its low probe failed the SLA. See the separate control rerun.
+Synthetic uniform confirmed ['BASELINE_OFFSET_DRIFT']
+Synthetic tail confirmed ['TAIL_DISPERSION_DRIFT', 'DB_POOL_WAIT_DRIFT']
+Synthetic overload confirmed ['RETRY_AMPLIFICATION_DRIFT']
+Synthetic grid confirmed ['WITHIN_GRID_RESOLUTION']
+unavailable exit 2 cache restored

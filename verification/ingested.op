@@ -1,0 +1,6 @@
+scenario observed {
+  duration: 32000000us seed: 42
+  workload /order spike 600rps 3600rps hold 8000000us
+  assert p99 <= 21000us
+  assert error_rate <= 0.90%
+}

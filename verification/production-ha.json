@@ -1,0 +1,40 @@
+{
+  "ha_n_minus_1_verified": true,
+  "recommendations": [
+    {
+      "label": "Cheapest passing",
+      "infra": "cluster flash-sale {\n  cloud: \"aws\" region: \"us-east-1\"\n\n  host ubuntu {\n    ram: 1000GB swap: 16GB\n    cpu_cores: 16 disk_iops: 50000\n    swappiness: 60 page_cache: 10%\n    oom_killer: true\n  }\n\n  node edge gateway on ubuntu {\n    max_rps: 50_000rps\n    max_requests: 2048\n    timeout: 250ms\n    circuit_breaker: true\n    cb_err_threshold: 40%\n    cb_open_duration: 400ms\n  }\n\n  node orders service on ubuntu {\n    image: \"ghcr.io/syssim-app/orders:latest\"\n    replicas: 2\n    workers_per_replica: 512\n    base_mem: 256MB\n    timeout: 40ms max_retries: 4\n    exponential_backoff: true\n  }\n\n  node cache redis on ubuntu {\n    maxmemory: 2GB hit_rate: 99.8%\n    base_latency: 100us\n    eviction_lru: true\n  }\n\n  node db postgres on ubuntu {\n    primary_count: 1 replica_count: 2\n    pool_max: 80 max_iops: 20000\n    wal: 1Gbps lock_contention: 2%\n    read_from_replicas: true\n  }\n\n  node events_queue queue on ubuntu {\n    partitions: 4 max_depth: 1024\n    ack_latency: 250us\n  }\n\n  link publish orders -> events_queue {\n    bandwidth: 10Gbps latency: 1ms\n  }\n  link ingress edge -> orders {\n    protocol: http bandwidth: 10Gbps\n    latency: 80us jitter: 20us\n  }\n  link lookup orders -> cache {\n    protocol: redis bandwidth: 10Gbps\n    latency: 60us\n  }\n  link query orders -> db {\n    protocol: postgres bandwidth: 10Gbps\n    latency: 100us\n  }\n\n  route /order {\n    edge -> orders\n    orders -> cache\n    async orders -> events_queue\n    on_miss orders -> db\n  }\n}\n",
+      "diff": "--- original.infra\n+++ optimized.infra\n@@ -22,1 +22,1 @@\n-    replicas: 4\n+    replicas: 2\n",
+      "monthly_usd": 8805.57,
+      "p99_us": 712,
+      "error_rate_bps": 528
+    },
+    {
+      "label": "Balanced",
+      "infra": "cluster flash-sale {\n  cloud: \"aws\" region: \"us-east-1\"\n\n  host ubuntu {\n    ram: 1000GB swap: 16GB\n    cpu_cores: 16 disk_iops: 50000\n    swappiness: 60 page_cache: 10%\n    oom_killer: true\n  }\n\n  node edge gateway on ubuntu {\n    max_rps: 50_000rps\n    max_requests: 2048\n    timeout: 250ms\n    circuit_breaker: true\n    cb_err_threshold: 40%\n    cb_open_duration: 400ms\n  }\n\n  node orders service on ubuntu {\n    image: \"ghcr.io/syssim-app/orders:latest\"\n    replicas: 2\n    workers_per_replica: 512\n    base_mem: 256MB\n    timeout: 40ms max_retries: 4\n    exponential_backoff: true\n  }\n\n  node cache redis on ubuntu {\n    maxmemory: 2GB hit_rate: 99.8%\n    base_latency: 100us\n    eviction_lru: true\n  }\n\n  node db postgres on ubuntu {\n    primary_count: 1 replica_count: 2\n    pool_max: 80 max_iops: 20000\n    wal: 1Gbps lock_contention: 2%\n    read_from_replicas: true\n  }\n\n  node events_queue queue on ubuntu {\n    partitions: 4 max_depth: 1024\n    ack_latency: 250us\n  }\n\n  link publish orders -> events_queue {\n    bandwidth: 10Gbps latency: 1ms\n  }\n  link ingress edge -> orders {\n    protocol: http bandwidth: 10Gbps\n    latency: 80us jitter: 20us\n  }\n  link lookup orders -> cache {\n    protocol: redis bandwidth: 10Gbps\n    latency: 60us\n  }\n  link query orders -> db {\n    protocol: postgres bandwidth: 10Gbps\n    latency: 100us\n  }\n\n  route /order {\n    edge -> orders\n    orders -> cache\n    async orders -> events_queue\n    on_miss orders -> db\n  }\n}\n",
+      "diff": "--- original.infra\n+++ optimized.infra\n@@ -22,1 +22,1 @@\n-    replicas: 4\n+    replicas: 2\n",
+      "monthly_usd": 8805.57,
+      "p99_us": 712,
+      "error_rate_bps": 528
+    },
+    {
+      "label": "Highest safety",
+      "infra": "cluster flash-sale {\n  cloud: \"aws\" region: \"us-east-1\"\n\n  host ubuntu {\n    ram: 1000GB swap: 16GB\n    cpu_cores: 16 disk_iops: 50000\n    swappiness: 60 page_cache: 10%\n    oom_killer: true\n  }\n\n  node edge gateway on ubuntu {\n    max_rps: 50_000rps\n    max_requests: 2048\n    timeout: 250ms\n    circuit_breaker: true\n    cb_err_threshold: 40%\n    cb_open_duration: 400ms\n  }\n\n  node orders service on ubuntu {\n    image: \"ghcr.io/syssim-app/orders:latest\"\n    replicas: 2\n    workers_per_replica: 512\n    base_mem: 256MB\n    timeout: 40ms max_retries: 4\n    exponential_backoff: true\n  }\n\n  node cache redis on ubuntu {\n    maxmemory: 2GB hit_rate: 99.8%\n    base_latency: 100us\n    eviction_lru: true\n  }\n\n  node db postgres on ubuntu {\n    primary_count: 1 replica_count: 2\n    pool_max: 80 max_iops: 20000\n    wal: 1Gbps lock_contention: 2%\n    read_from_replicas: true\n  }\n\n  node events_queue queue on ubuntu {\n    partitions: 4 max_depth: 1024\n    ack_latency: 250us\n  }\n\n  link publish orders -> events_queue {\n    bandwidth: 10Gbps latency: 1ms\n  }\n  link ingress edge -> orders {\n    protocol: http bandwidth: 10Gbps\n    latency: 80us jitter: 20us\n  }\n  link lookup orders -> cache {\n    protocol: redis bandwidth: 10Gbps\n    latency: 60us\n  }\n  link query orders -> db {\n    protocol: postgres bandwidth: 10Gbps\n    latency: 100us\n  }\n\n  route /order {\n    edge -> orders\n    orders -> cache\n    async orders -> events_queue\n    on_miss orders -> db\n  }\n}\n",
+      "diff": "--- original.infra\n+++ optimized.infra\n@@ -22,1 +22,1 @@\n-    replicas: 4\n+    replicas: 2\n",
+      "monthly_usd": 8805.57,
+      "p99_us": 712,
+      "error_rate_bps": 528
+    }
+  ],
+  "frontier": [
+    {
+      "label": "",
+      "infra": "cluster flash-sale {\n  cloud: \"aws\" region: \"us-east-1\"\n\n  host ubuntu {\n    ram: 1000GB swap: 16GB\n    cpu_cores: 16 disk_iops: 50000\n    swappiness: 60 page_cache: 10%\n    oom_killer: true\n  }\n\n  node edge gateway on ubuntu {\n    max_rps: 50_000rps\n    max_requests: 2048\n    timeout: 250ms\n    circuit_breaker: true\n    cb_err_threshold: 40%\n    cb_open_duration: 400ms\n  }\n\n  node orders service on ubuntu {\n    image: \"ghcr.io/syssim-app/orders:latest\"\n    replicas: 2\n    workers_per_replica: 512\n    base_mem: 256MB\n    timeout: 40ms max_retries: 4\n    exponential_backoff: true\n  }\n\n  node cache redis on ubuntu {\n    maxmemory: 2GB hit_rate: 99.8%\n    base_latency: 100us\n    eviction_lru: true\n  }\n\n  node db postgres on ubuntu {\n    primary_count: 1 replica_count: 2\n    pool_max: 80 max_iops: 20000\n    wal: 1Gbps lock_contention: 2%\n    read_from_replicas: true\n  }\n\n  node events_queue queue on ubuntu {\n    partitions: 4 max_depth: 1024\n    ack_latency: 250us\n  }\n\n  link publish orders -> events_queue {\n    bandwidth: 10Gbps latency: 1ms\n  }\n  link ingress edge -> orders {\n    protocol: http bandwidth: 10Gbps\n    latency: 80us jitter: 20us\n  }\n  link lookup orders -> cache {\n    protocol: redis bandwidth: 10Gbps\n    latency: 60us\n  }\n  link query orders -> db {\n    protocol: postgres bandwidth: 10Gbps\n    latency: 100us\n  }\n\n  route /order {\n    edge -> orders\n    orders -> cache\n    async orders -> events_queue\n    on_miss orders -> db\n  }\n}\n",
+      "diff": "--- original.infra\n+++ optimized.infra\n@@ -22,1 +22,1 @@\n-    replicas: 4\n+    replicas: 2\n",
+      "monthly_usd": 8805.57,
+      "p99_us": 712,
+      "error_rate_bps": 528
+    }
+  ],
+  "evaluated": 3
+}

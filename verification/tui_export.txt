@@ -1,0 +1,36 @@
+ SYSSIM  v1.3    /    flash-sale    /    flash_sale                                                                     
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map    
+ [ Prev ] [ Next ] [ Export ] [ Ingest ]                                                                                
+ EXPORT   [ ] Docker Compose    e write    i ingest    j/k scroll  ---------------------------------------------------- 
+                                                                                                                        
+ --- docker-compose.yml                                                                                                 
+ services:                                                                                                              
+   cache:                                                                                                               
+     command:                                                                                                           
+     - redis-server                                                                                                     
+     - --maxmemory                                                                                                      
+     - '2147483648'                                                                                                     
+     - --maxmemory-policy                                                                                               
+     - allkeys-lru                                                                                                      
+     deploy:                                                                                                            
+       replicas: 1                                                                                                      
+       resources:                                                                                                       
+         limits:                                                                                                        
+           memory: 2147483648B                                                                                          
+     environment: {}                                                                                                    
+     image: redis:7-alpine                                                                                              
+   edge:                                                                                                                
+     deploy:                                                                                                            
+       replicas: 1                                                                                                      
+       resources:                                                                                                       
+         limits:                                                                                                        
+           memory: 134217728B                                                                                           
+     environment: {}                                                                                                    
+     image: envoyproxy/envoy:v1.31-latest                                                                               
+     ports:                                                                                                             
+     - 127.0.0.1::8080                                                                                                  
+     volumes:                                                                                                           
+     - ./envoy.yaml:/etc/envoy/envoy.yaml:ro                                                                            
+   events-queue:                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] [ Open ] [ Save Report ] [ Actions ] Ready                                     
+ Ctrl+P actions | 1-7 tabs | [ ] target | e save | i ingest | ? Help | q Quit                                           

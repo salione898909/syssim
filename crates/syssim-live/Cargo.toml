@@ -1,0 +1,16 @@
+[package]
+name="syssim-live"
+version="1.4.0-rc.1"
+edition="2021"
+[dependencies]
+serde={version="1",features=["derive"]}
+sha2="0.10"
+syssim-lang={path="../syssim-lang"}
+syssim-ir={path="../syssim-ir"}
+syssim-core={path="../syssim-core"}
+syssim-cal={path="../syssim-cal"}
+clap={version="4",features=["derive"]}
+hdrhistogram={version="7",default-features=false}
+serde_json={version="1",features=["float_roundtrip"]}
+[target.'cfg(unix)'.dependencies]
+signal-hook="0.3"

@@ -1,0 +1,1 @@
+profile fintech_ledger { endpoint /api { cpu_cost: 2ms db_writes: 1 } }

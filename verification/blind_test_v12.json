@@ -1,0 +1,1424 @@
+{
+  "known_misses": [
+    "Trial 1 Cache offline error_bps predicted 7972, observed 3777 (111.07% absolute deviation).",
+    "Trial 2 Cache offline error_bps predicted 7972, observed 3847 (107.23% absolute deviation).",
+    "Trial 3 Cache offline error_bps predicted 7972, observed 3791 (110.29% absolute deviation).",
+    "Trial 4 Cache offline error_bps predicted 7972, observed 3777 (111.07% absolute deviation).",
+    "Trial 5 Cache offline error_bps predicted 7972, observed 3708 (114.99% absolute deviation).",
+    "Trial 6 Cache offline error_bps predicted 7972, observed 3729 (113.78% absolute deviation).",
+    "Trial 7 Cache offline error_bps predicted 7972, observed 3736 (113.38% absolute deviation).",
+    "Trial 8 Cache offline error_bps predicted 7972, observed 3770 (111.46% absolute deviation).",
+    "Trial 9 Cache offline error_bps predicted 7972, observed 3805 (109.51% absolute deviation).",
+    "Trial 10 Cache offline error_bps predicted 7972, observed 3729 (113.78% absolute deviation)."
+  ],
+  "live": {
+    "fault": {
+      "completed_rps": 472.8596861803448,
+      "error_bps": 3777,
+      "p50_us": 47711,
+      "p95_us": 50015,
+      "p99_us": 51007,
+      "rps": 480
+    },
+    "high": {
+      "completed_rps": 478.304020039663,
+      "error_bps": 0,
+      "p50_us": 12335,
+      "p95_us": 14871,
+      "p99_us": 16231,
+      "rps": 480
+    },
+    "max_sustainable_rps": 675,
+    "sweep": [
+      {
+        "completed_rps": 470.00351669494444,
+        "error_bps": 0,
+        "p50_us": 12359,
+        "p95_us": 14527,
+        "p99_us": 15967,
+        "rps": 475
+      },
+      {
+        "completed_rps": 494.8947993662286,
+        "error_bps": 0,
+        "p50_us": 12263,
+        "p95_us": 13495,
+        "p99_us": 15847,
+        "rps": 500
+      },
+      {
+        "completed_rps": 518.1399493516127,
+        "error_bps": 0,
+        "p50_us": 12239,
+        "p95_us": 14615,
+        "p99_us": 16031,
+        "rps": 525
+      },
+      {
+        "completed_rps": 544.1238040815444,
+        "error_bps": 0,
+        "p50_us": 12239,
+        "p95_us": 14991,
+        "p99_us": 16111,
+        "rps": 550
+      },
+      {
+        "completed_rps": 568.7363552359163,
+        "error_bps": 0,
+        "p50_us": 12359,
+        "p95_us": 14487,
+        "p99_us": 16159,
+        "rps": 575
+      },
+      {
+        "completed_rps": 592.570696446947,
+        "error_bps": 0,
+        "p50_us": 12255,
+        "p95_us": 14543,
+        "p99_us": 16023,
+        "rps": 600
+      },
+      {
+        "completed_rps": 614.5279309261953,
+        "error_bps": 0,
+        "p50_us": 12439,
+        "p95_us": 16639,
+        "p99_us": 19823,
+        "rps": 625
+      },
+      {
+        "completed_rps": 642.570228400787,
+        "error_bps": 0,
+        "p50_us": 12575,
+        "p95_us": 14319,
+        "p99_us": 16263,
+        "rps": 650
+      },
+      {
+        "completed_rps": 655.7765842274766,
+        "error_bps": 88,
+        "p50_us": 24399,
+        "p95_us": 29519,
+        "p99_us": 32175,
+        "rps": 675
+      },
+      {
+        "completed_rps": 677.459347012246,
+        "error_bps": 357,
+        "p50_us": 28943,
+        "p95_us": 36799,
+        "p99_us": 38399,
+        "rps": 700
+      }
+    ]
+  },
+  "lock_sha256": "606f4db295e0086df1985e1c2a2ac8edc1a444aa4d1ca5278d050d9825c7d9a2",
+  "pass": true,
+  "prediction": {
+    "created_utc": "2026-12-22T07:51:18Z",
+    "fault": {
+      "completed_rps": 480.0,
+      "error_bps": 7972,
+      "p50_us": 50111,
+      "p95_us": 50111,
+      "p99_us": 50111,
+      "rps": 480
+    },
+    "high": {
+      "completed_rps": 480.0,
+      "error_bps": 0,
+      "p50_us": 12431,
+      "p95_us": 15623,
+      "p99_us": 17391,
+      "rps": 480
+    },
+    "limits_pct": [
+      25.0,
+      20.0
+    ],
+    "low": [
+      {
+        "concurrency": 1,
+        "err_bps": 0,
+        "p50_us": 12287,
+        "p95_us": 14775,
+        "p99_us": 16527,
+        "rps": 80
+      },
+      {
+        "concurrency": 2,
+        "err_bps": 0,
+        "p50_us": 12199,
+        "p95_us": 14727,
+        "p99_us": 16295,
+        "rps": 120
+      },
+      {
+        "concurrency": 3,
+        "err_bps": 0,
+        "p50_us": 12383,
+        "p95_us": 15231,
+        "p99_us": 16367,
+        "rps": 160
+      }
+    ],
+    "max_sustainable_rps": 675,
+    "model_sha256": "ed79b8be82277ff9e8b118cb75c58acb55d0f46cc17ef9d232cb0c808be5ea6e",
+    "prediction_sha256": "ee07a65e7afae228d8b903fe52b4c799ec4e86ef88f5b4d80d5ae58ec0b0ff4b",
+    "profile_sha256": "9d453dea305e6cc9366b1ecd14778b8c773d688fc1937391076a17b3fc34ca44",
+    "protocol": "syssim-blind-v2",
+    "request_sha256": "33f445ad6bfaab5faf60fa55fccf6edd6b60f41c45b4cf40f46314dafcfe51ed",
+    "seconds": {
+      "fault": 3,
+      "high": 3,
+      "sweep": 1
+    },
+    "seed": 577,
+    "sla": {
+      "max_error_bps": 100,
+      "max_p99_us": 50000,
+      "min_delivery_pct": 95
+    },
+    "step_rps": 25,
+    "sweep": [
+      {
+        "completed_rps": 475.0,
+        "error_bps": 0,
+        "p50_us": 12351,
+        "p95_us": 15615,
+        "p99_us": 16623,
+        "rps": 475
+      },
+      {
+        "completed_rps": 500.0,
+        "error_bps": 0,
+        "p50_us": 12351,
+        "p95_us": 15551,
+        "p99_us": 17103,
+        "rps": 500
+      },
+      {
+        "completed_rps": 525.0,
+        "error_bps": 0,
+        "p50_us": 12399,
+        "p95_us": 15431,
+        "p99_us": 16431,
+        "rps": 525
+      },
+      {
+        "completed_rps": 550.0,
+        "error_bps": 0,
+        "p50_us": 12415,
+        "p95_us": 15711,
+        "p99_us": 17999,
+        "rps": 550
+      },
+      {
+        "completed_rps": 575.0,
+        "error_bps": 0,
+        "p50_us": 12479,
+        "p95_us": 15599,
+        "p99_us": 17583,
+        "rps": 575
+      },
+      {
+        "completed_rps": 600.0,
+        "error_bps": 0,
+        "p50_us": 12551,
+        "p95_us": 15519,
+        "p99_us": 17839,
+        "rps": 600
+      },
+      {
+        "completed_rps": 625.0,
+        "error_bps": 0,
+        "p50_us": 12631,
+        "p95_us": 15687,
+        "p99_us": 16687,
+        "rps": 625
+      },
+      {
+        "completed_rps": 650.0,
+        "error_bps": 0,
+        "p50_us": 13199,
+        "p95_us": 16399,
+        "p99_us": 18111,
+        "rps": 650
+      },
+      {
+        "completed_rps": 675.0,
+        "error_bps": 0,
+        "p50_us": 26655,
+        "p95_us": 39359,
+        "p99_us": 41567,
+        "rps": 675
+      },
+      {
+        "completed_rps": 700.0,
+        "error_bps": 1842,
+        "p50_us": 41119,
+        "p95_us": 50111,
+        "p99_us": 50111,
+        "rps": 700
+      },
+      {
+        "completed_rps": 725.0,
+        "error_bps": 4455,
+        "p50_us": 49759,
+        "p95_us": 50111,
+        "p99_us": 50111,
+        "rps": 725
+      },
+      {
+        "completed_rps": 750.0,
+        "error_bps": 5960,
+        "p50_us": 50111,
+        "p95_us": 50111,
+        "p99_us": 50111,
+        "rps": 750
+      },
+      {
+        "completed_rps": 775.0,
+        "error_bps": 7264,
+        "p50_us": 50111,
+        "p95_us": 50111,
+        "p99_us": 50111,
+        "rps": 775
+      },
+      {
+        "completed_rps": 800.0,
+        "error_bps": 7512,
+        "p50_us": 50111,
+        "p95_us": 50111,
+        "p99_us": 50111,
+        "rps": 800
+      },
+      {
+        "completed_rps": 825.0,
+        "error_bps": 7490,
+        "p50_us": 50111,
+        "p95_us": 50111,
+        "p99_us": 50111,
+        "rps": 825
+      },
+      {
+        "completed_rps": 850.0,
+        "error_bps": 7764,
+        "p50_us": 50111,
+        "p95_us": 50111,
+        "p99_us": 50111,
+        "rps": 850
+      },
+      {
+        "completed_rps": 875.0,
+        "error_bps": 7897,
+        "p50_us": 50111,
+        "p95_us": 50111,
+        "p99_us": 50111,
+        "rps": 875
+      },
+      {
+        "completed_rps": 900.0,
+        "error_bps": 7966,
+        "p50_us": 50111,
+        "p95_us": 50111,
+        "p99_us": 50111,
+        "rps": 900
+      }
+    ],
+    "target": "http://127.0.0.1:41303/api/order"
+  },
+  "scores": [
+    {
+      "max": 12335.0,
+      "median": 12295.0,
+      "median_delta_pct": 1.1061407076047174,
+      "metric": "p50_us",
+      "min": 12263.0,
+      "phase": "high",
+      "prediction": 12431.0,
+      "spread_pct": 0.5856039040260268,
+      "status": "INFO",
+      "worst_case_delta_pct": 1.3699747207045585
+    },
+    {
+      "max": 14935.0,
+      "median": 14667.0,
+      "median_delta_pct": 6.518033681052703,
+      "metric": "p95_us",
+      "min": 14479.0,
+      "phase": "high",
+      "prediction": 15623.0,
+      "spread_pct": 3.109020249539783,
+      "status": "INFO",
+      "worst_case_delta_pct": 7.901098142136888
+    },
+    {
+      "max": 16343.0,
+      "median": 16211.0,
+      "median_delta_pct": 7.2790080809327,
+      "metric": "p99_us",
+      "min": 15983.0,
+      "phase": "high",
+      "prediction": 17391.0,
+      "spread_pct": 2.220714329776078,
+      "status": "PASS",
+      "worst_case_delta_pct": 8.8093599449415
+    },
+    {
+      "max": 0.0,
+      "median": 0.0,
+      "median_delta_pct": 0.0,
+      "metric": "error_bps",
+      "min": 0.0,
+      "phase": "high",
+      "prediction": 0.0,
+      "spread_pct": 0.0,
+      "status": "INFO",
+      "worst_case_delta_pct": 0.0
+    },
+    {
+      "max": 675.0,
+      "median": 675.0,
+      "median_delta_pct": 0.0,
+      "metric": "max_sustainable_rps",
+      "min": 650.0,
+      "phase": "capacity",
+      "prediction": 675.0,
+      "spread_pct": 3.7037037037037037,
+      "status": "PASS",
+      "worst_case_delta_pct": 3.8461538461538463
+    },
+    {
+      "max": 47775.0,
+      "median": 47711.0,
+      "median_delta_pct": 5.030286516736182,
+      "metric": "p50_us",
+      "min": 47615.0,
+      "phase": "fault",
+      "prediction": 50111.0,
+      "spread_pct": 0.3353524344490788,
+      "status": "INFO",
+      "worst_case_delta_pct": 5.24204557387378
+    },
+    {
+      "max": 50047.0,
+      "median": 49903.0,
+      "median_delta_pct": 0.4168086087008797,
+      "metric": "p95_us",
+      "min": 49727.0,
+      "phase": "fault",
+      "prediction": 50111.0,
+      "spread_pct": 0.6412440133859688,
+      "status": "INFO",
+      "worst_case_delta_pct": 0.772216301003479
+    },
+    {
+      "max": 52351.0,
+      "median": 50623.0,
+      "median_delta_pct": -1.011397981154811,
+      "metric": "p99_us",
+      "min": 50207.0,
+      "phase": "fault",
+      "prediction": 50111.0,
+      "spread_pct": 4.235229046085771,
+      "status": "PASS",
+      "worst_case_delta_pct": 4.2788103379114055
+    },
+    {
+      "max": 3847.0,
+      "median": 3773.5,
+      "median_delta_pct": 111.26275341195176,
+      "metric": "error_bps",
+      "min": 3708.0,
+      "phase": "fault",
+      "prediction": 7972.0,
+      "spread_pct": 3.683582880614814,
+      "status": "INFO",
+      "worst_case_delta_pct": 114.99460625674217
+    }
+  ],
+  "step_rps": 25,
+  "trials": [
+    {
+      "fault": {
+        "completed_rps": 472.8596861803448,
+        "error_bps": 3777,
+        "p50_us": 47711,
+        "p95_us": 50015,
+        "p99_us": 51007,
+        "rps": 480
+      },
+      "high": {
+        "completed_rps": 478.304020039663,
+        "error_bps": 0,
+        "p50_us": 12335,
+        "p95_us": 14871,
+        "p99_us": 16231,
+        "rps": 480
+      },
+      "max_sustainable_rps": 675,
+      "sweep": [
+        {
+          "completed_rps": 470.00351669494444,
+          "error_bps": 0,
+          "p50_us": 12359,
+          "p95_us": 14527,
+          "p99_us": 15967,
+          "rps": 475
+        },
+        {
+          "completed_rps": 494.8947993662286,
+          "error_bps": 0,
+          "p50_us": 12263,
+          "p95_us": 13495,
+          "p99_us": 15847,
+          "rps": 500
+        },
+        {
+          "completed_rps": 518.1399493516127,
+          "error_bps": 0,
+          "p50_us": 12239,
+          "p95_us": 14615,
+          "p99_us": 16031,
+          "rps": 525
+        },
+        {
+          "completed_rps": 544.1238040815444,
+          "error_bps": 0,
+          "p50_us": 12239,
+          "p95_us": 14991,
+          "p99_us": 16111,
+          "rps": 550
+        },
+        {
+          "completed_rps": 568.7363552359163,
+          "error_bps": 0,
+          "p50_us": 12359,
+          "p95_us": 14487,
+          "p99_us": 16159,
+          "rps": 575
+        },
+        {
+          "completed_rps": 592.570696446947,
+          "error_bps": 0,
+          "p50_us": 12255,
+          "p95_us": 14543,
+          "p99_us": 16023,
+          "rps": 600
+        },
+        {
+          "completed_rps": 614.5279309261953,
+          "error_bps": 0,
+          "p50_us": 12439,
+          "p95_us": 16639,
+          "p99_us": 19823,
+          "rps": 625
+        },
+        {
+          "completed_rps": 642.570228400787,
+          "error_bps": 0,
+          "p50_us": 12575,
+          "p95_us": 14319,
+          "p99_us": 16263,
+          "rps": 650
+        },
+        {
+          "completed_rps": 655.7765842274766,
+          "error_bps": 88,
+          "p50_us": 24399,
+          "p95_us": 29519,
+          "p99_us": 32175,
+          "rps": 675
+        },
+        {
+          "completed_rps": 677.459347012246,
+          "error_bps": 357,
+          "p50_us": 28943,
+          "p95_us": 36799,
+          "p99_us": 38399,
+          "rps": 700
+        }
+      ]
+    },
+    {
+      "fault": {
+        "completed_rps": 472.7267365763657,
+        "error_bps": 3847,
+        "p50_us": 47647,
+        "p95_us": 50015,
+        "p99_us": 51263,
+        "rps": 480
+      },
+      "high": {
+        "completed_rps": 478.45760340078095,
+        "error_bps": 0,
+        "p50_us": 12287,
+        "p95_us": 14807,
+        "p99_us": 16287,
+        "rps": 480
+      },
+      "max_sustainable_rps": 650,
+      "sweep": [
+        {
+          "completed_rps": 469.93101857845073,
+          "error_bps": 0,
+          "p50_us": 12287,
+          "p95_us": 14855,
+          "p99_us": 16223,
+          "rps": 475
+        },
+        {
+          "completed_rps": 494.74552350391315,
+          "error_bps": 0,
+          "p50_us": 12359,
+          "p95_us": 13463,
+          "p99_us": 16263,
+          "rps": 500
+        },
+        {
+          "completed_rps": 513.4935623126257,
+          "error_bps": 0,
+          "p50_us": 12359,
+          "p95_us": 16247,
+          "p99_us": 26303,
+          "rps": 525
+        },
+        {
+          "completed_rps": 543.954286445722,
+          "error_bps": 0,
+          "p50_us": 12303,
+          "p95_us": 14495,
+          "p99_us": 16327,
+          "rps": 550
+        },
+        {
+          "completed_rps": 567.946867205525,
+          "error_bps": 0,
+          "p50_us": 12279,
+          "p95_us": 14623,
+          "p99_us": 16375,
+          "rps": 575
+        },
+        {
+          "completed_rps": 594.0528325401422,
+          "error_bps": 0,
+          "p50_us": 12223,
+          "p95_us": 14791,
+          "p99_us": 15935,
+          "rps": 600
+        },
+        {
+          "completed_rps": 617.826324635061,
+          "error_bps": 0,
+          "p50_us": 12335,
+          "p95_us": 14647,
+          "p99_us": 16207,
+          "rps": 625
+        },
+        {
+          "completed_rps": 640.6902213712655,
+          "error_bps": 0,
+          "p50_us": 12927,
+          "p95_us": 15847,
+          "p99_us": 17567,
+          "rps": 650
+        },
+        {
+          "completed_rps": 658.9516104478633,
+          "error_bps": 148,
+          "p50_us": 22991,
+          "p95_us": 28175,
+          "p99_us": 34399,
+          "rps": 675
+        }
+      ]
+    },
+    {
+      "fault": {
+        "completed_rps": 472.34082303937936,
+        "error_bps": 3791,
+        "p50_us": 47775,
+        "p95_us": 50047,
+        "p99_us": 50879,
+        "rps": 480
+      },
+      "high": {
+        "completed_rps": 478.201861693446,
+        "error_bps": 0,
+        "p50_us": 12303,
+        "p95_us": 14775,
+        "p99_us": 16295,
+        "rps": 480
+      },
+      "max_sustainable_rps": 650,
+      "sweep": [
+        {
+          "completed_rps": 470.12557444050094,
+          "error_bps": 0,
+          "p50_us": 12311,
+          "p95_us": 14727,
+          "p99_us": 16287,
+          "rps": 475
+        },
+        {
+          "completed_rps": 494.5998236055232,
+          "error_bps": 0,
+          "p50_us": 12367,
+          "p95_us": 14791,
+          "p99_us": 16431,
+          "rps": 500
+        },
+        {
+          "completed_rps": 519.5252044313125,
+          "error_bps": 0,
+          "p50_us": 12295,
+          "p95_us": 14727,
+          "p99_us": 16063,
+          "rps": 525
+        },
+        {
+          "completed_rps": 544.1739162422746,
+          "error_bps": 0,
+          "p50_us": 12295,
+          "p95_us": 14695,
+          "p99_us": 16447,
+          "rps": 550
+        },
+        {
+          "completed_rps": 568.856120103022,
+          "error_bps": 0,
+          "p50_us": 12327,
+          "p95_us": 14567,
+          "p99_us": 16415,
+          "rps": 575
+        },
+        {
+          "completed_rps": 593.3680422848862,
+          "error_bps": 0,
+          "p50_us": 12319,
+          "p95_us": 14815,
+          "p99_us": 16119,
+          "rps": 600
+        },
+        {
+          "completed_rps": 612.6846681094603,
+          "error_bps": 0,
+          "p50_us": 12583,
+          "p95_us": 17935,
+          "p99_us": 21887,
+          "rps": 625
+        },
+        {
+          "completed_rps": 643.0089335951566,
+          "error_bps": 0,
+          "p50_us": 12783,
+          "p95_us": 15167,
+          "p99_us": 16623,
+          "rps": 650
+        },
+        {
+          "completed_rps": 658.0302096132032,
+          "error_bps": 118,
+          "p50_us": 24015,
+          "p95_us": 28079,
+          "p99_us": 34623,
+          "rps": 675
+        }
+      ]
+    },
+    {
+      "fault": {
+        "completed_rps": 473.02710181580795,
+        "error_bps": 3777,
+        "p50_us": 47711,
+        "p95_us": 49983,
+        "p99_us": 50687,
+        "rps": 480
+      },
+      "high": {
+        "completed_rps": 478.20611702953596,
+        "error_bps": 0,
+        "p50_us": 12303,
+        "p95_us": 14935,
+        "p99_us": 16199,
+        "rps": 480
+      },
+      "max_sustainable_rps": 650,
+      "sweep": [
+        {
+          "completed_rps": 470.01488628179317,
+          "error_bps": 0,
+          "p50_us": 12303,
+          "p95_us": 14615,
+          "p99_us": 16111,
+          "rps": 475
+        },
+        {
+          "completed_rps": 494.6611861241166,
+          "error_bps": 0,
+          "p50_us": 12287,
+          "p95_us": 14567,
+          "p99_us": 16223,
+          "rps": 500
+        },
+        {
+          "completed_rps": 518.5862922409365,
+          "error_bps": 0,
+          "p50_us": 12247,
+          "p95_us": 14391,
+          "p99_us": 15839,
+          "rps": 525
+        },
+        {
+          "completed_rps": 544.3585914515579,
+          "error_bps": 0,
+          "p50_us": 12271,
+          "p95_us": 14743,
+          "p99_us": 16199,
+          "rps": 550
+        },
+        {
+          "completed_rps": 566.4998621779727,
+          "error_bps": 0,
+          "p50_us": 12199,
+          "p95_us": 14591,
+          "p99_us": 16311,
+          "rps": 575
+        },
+        {
+          "completed_rps": 592.1980740374343,
+          "error_bps": 0,
+          "p50_us": 12295,
+          "p95_us": 14831,
+          "p99_us": 16343,
+          "rps": 600
+        },
+        {
+          "completed_rps": 618.041224168433,
+          "error_bps": 0,
+          "p50_us": 12367,
+          "p95_us": 15047,
+          "p99_us": 16151,
+          "rps": 625
+        },
+        {
+          "completed_rps": 636.8679946639398,
+          "error_bps": 0,
+          "p50_us": 12863,
+          "p95_us": 15719,
+          "p99_us": 17631,
+          "rps": 650
+        },
+        {
+          "completed_rps": 657.2791231934668,
+          "error_bps": 148,
+          "p50_us": 24911,
+          "p95_us": 29343,
+          "p99_us": 32895,
+          "rps": 675
+        }
+      ]
+    },
+    {
+      "fault": {
+        "completed_rps": 472.74628562783766,
+        "error_bps": 3708,
+        "p50_us": 47775,
+        "p95_us": 49791,
+        "p99_us": 50335,
+        "rps": 480
+      },
+      "high": {
+        "completed_rps": 477.8461778005419,
+        "error_bps": 0,
+        "p50_us": 12295,
+        "p95_us": 14599,
+        "p99_us": 16103,
+        "rps": 480
+      },
+      "max_sustainable_rps": 650,
+      "sweep": [
+        {
+          "completed_rps": 470.57692652928114,
+          "error_bps": 0,
+          "p50_us": 12335,
+          "p95_us": 14583,
+          "p99_us": 16159,
+          "rps": 475
+        },
+        {
+          "completed_rps": 495.0196552652825,
+          "error_bps": 0,
+          "p50_us": 12143,
+          "p95_us": 14511,
+          "p99_us": 16239,
+          "rps": 500
+        },
+        {
+          "completed_rps": 518.1963206797819,
+          "error_bps": 0,
+          "p50_us": 12271,
+          "p95_us": 14743,
+          "p99_us": 16231,
+          "rps": 525
+        },
+        {
+          "completed_rps": 544.0800139025699,
+          "error_bps": 0,
+          "p50_us": 12303,
+          "p95_us": 14615,
+          "p99_us": 16351,
+          "rps": 550
+        },
+        {
+          "completed_rps": 568.1770414523037,
+          "error_bps": 0,
+          "p50_us": 12231,
+          "p95_us": 14639,
+          "p99_us": 16319,
+          "rps": 575
+        },
+        {
+          "completed_rps": 594.0451441518264,
+          "error_bps": 0,
+          "p50_us": 12287,
+          "p95_us": 14535,
+          "p99_us": 16279,
+          "rps": 600
+        },
+        {
+          "completed_rps": 617.3856201568025,
+          "error_bps": 0,
+          "p50_us": 12439,
+          "p95_us": 16215,
+          "p99_us": 18223,
+          "rps": 625
+        },
+        {
+          "completed_rps": 640.095369719573,
+          "error_bps": 0,
+          "p50_us": 12671,
+          "p95_us": 15063,
+          "p99_us": 16959,
+          "rps": 650
+        },
+        {
+          "completed_rps": 657.88257755622,
+          "error_bps": 103,
+          "p50_us": 26111,
+          "p95_us": 31295,
+          "p99_us": 33055,
+          "rps": 675
+        }
+      ]
+    },
+    {
+      "fault": {
+        "completed_rps": 472.93273503392487,
+        "error_bps": 3729,
+        "p50_us": 47615,
+        "p95_us": 49727,
+        "p99_us": 50207,
+        "rps": 480
+      },
+      "high": {
+        "completed_rps": 478.2022588612956,
+        "error_bps": 0,
+        "p50_us": 12311,
+        "p95_us": 14655,
+        "p99_us": 16143,
+        "rps": 480
+      },
+      "max_sustainable_rps": 675,
+      "sweep": [
+        {
+          "completed_rps": 469.76127719874904,
+          "error_bps": 0,
+          "p50_us": 12279,
+          "p95_us": 14575,
+          "p99_us": 15935,
+          "rps": 475
+        },
+        {
+          "completed_rps": 495.0906381591286,
+          "error_bps": 0,
+          "p50_us": 12327,
+          "p95_us": 14975,
+          "p99_us": 16431,
+          "rps": 500
+        },
+        {
+          "completed_rps": 519.1623167094475,
+          "error_bps": 0,
+          "p50_us": 12351,
+          "p95_us": 14535,
+          "p99_us": 16247,
+          "rps": 525
+        },
+        {
+          "completed_rps": 543.7157615017819,
+          "error_bps": 0,
+          "p50_us": 12239,
+          "p95_us": 14687,
+          "p99_us": 16479,
+          "rps": 550
+        },
+        {
+          "completed_rps": 568.1900676053986,
+          "error_bps": 0,
+          "p50_us": 12247,
+          "p95_us": 14583,
+          "p99_us": 16295,
+          "rps": 575
+        },
+        {
+          "completed_rps": 593.5797917057876,
+          "error_bps": 0,
+          "p50_us": 12279,
+          "p95_us": 14103,
+          "p99_us": 16055,
+          "rps": 600
+        },
+        {
+          "completed_rps": 617.7595870609466,
+          "error_bps": 0,
+          "p50_us": 12271,
+          "p95_us": 14735,
+          "p99_us": 15839,
+          "rps": 625
+        },
+        {
+          "completed_rps": 641.6494780864112,
+          "error_bps": 0,
+          "p50_us": 12719,
+          "p95_us": 15463,
+          "p99_us": 16927,
+          "rps": 650
+        },
+        {
+          "completed_rps": 657.9924416651927,
+          "error_bps": 88,
+          "p50_us": 22703,
+          "p95_us": 28159,
+          "p99_us": 30687,
+          "rps": 675
+        },
+        {
+          "completed_rps": 669.4462790247807,
+          "error_bps": 400,
+          "p50_us": 30703,
+          "p95_us": 36607,
+          "p99_us": 38143,
+          "rps": 700
+        }
+      ]
+    },
+    {
+      "fault": {
+        "completed_rps": 472.5914824795761,
+        "error_bps": 3736,
+        "p50_us": 47711,
+        "p95_us": 49823,
+        "p99_us": 50367,
+        "rps": 480
+      },
+      "high": {
+        "completed_rps": 478.39499007065785,
+        "error_bps": 0,
+        "p50_us": 12263,
+        "p95_us": 14583,
+        "p99_us": 15983,
+        "rps": 480
+      },
+      "max_sustainable_rps": 675,
+      "sweep": [
+        {
+          "completed_rps": 469.96032964929026,
+          "error_bps": 0,
+          "p50_us": 12311,
+          "p95_us": 14775,
+          "p99_us": 16223,
+          "rps": 475
+        },
+        {
+          "completed_rps": 494.7423943439719,
+          "error_bps": 0,
+          "p50_us": 12263,
+          "p95_us": 14591,
+          "p99_us": 16031,
+          "rps": 500
+        },
+        {
+          "completed_rps": 518.8480636490942,
+          "error_bps": 0,
+          "p50_us": 12239,
+          "p95_us": 14479,
+          "p99_us": 16023,
+          "rps": 525
+        },
+        {
+          "completed_rps": 544.3084851357081,
+          "error_bps": 0,
+          "p50_us": 12223,
+          "p95_us": 14847,
+          "p99_us": 16263,
+          "rps": 550
+        },
+        {
+          "completed_rps": 568.1590323097971,
+          "error_bps": 0,
+          "p50_us": 12327,
+          "p95_us": 15231,
+          "p99_us": 16575,
+          "rps": 575
+        },
+        {
+          "completed_rps": 593.4493658457443,
+          "error_bps": 0,
+          "p50_us": 12207,
+          "p95_us": 14631,
+          "p99_us": 15991,
+          "rps": 600
+        },
+        {
+          "completed_rps": 614.7311376487866,
+          "error_bps": 0,
+          "p50_us": 12775,
+          "p95_us": 17775,
+          "p99_us": 22367,
+          "rps": 625
+        },
+        {
+          "completed_rps": 642.6137017203707,
+          "error_bps": 0,
+          "p50_us": 13047,
+          "p95_us": 16047,
+          "p99_us": 17791,
+          "rps": 650
+        },
+        {
+          "completed_rps": 654.5992602242841,
+          "error_bps": 74,
+          "p50_us": 24751,
+          "p95_us": 30943,
+          "p99_us": 33247,
+          "rps": 675
+        },
+        {
+          "completed_rps": 677.6320268086408,
+          "error_bps": 371,
+          "p50_us": 32751,
+          "p95_us": 37151,
+          "p99_us": 38271,
+          "rps": 700
+        }
+      ]
+    },
+    {
+      "fault": {
+        "completed_rps": 473.0719598621675,
+        "error_bps": 3770,
+        "p50_us": 47711,
+        "p95_us": 49919,
+        "p99_us": 52351,
+        "rps": 480
+      },
+      "high": {
+        "completed_rps": 478.4920318830286,
+        "error_bps": 0,
+        "p50_us": 12279,
+        "p95_us": 14679,
+        "p99_us": 16223,
+        "rps": 480
+      },
+      "max_sustainable_rps": 675,
+      "sweep": [
+        {
+          "completed_rps": 470.1750895607328,
+          "error_bps": 0,
+          "p50_us": 12279,
+          "p95_us": 14831,
+          "p99_us": 16335,
+          "rps": 475
+        },
+        {
+          "completed_rps": 494.522169032231,
+          "error_bps": 0,
+          "p50_us": 12327,
+          "p95_us": 14607,
+          "p99_us": 15951,
+          "rps": 500
+        },
+        {
+          "completed_rps": 519.5986828404982,
+          "error_bps": 0,
+          "p50_us": 12303,
+          "p95_us": 14439,
+          "p99_us": 15967,
+          "rps": 525
+        },
+        {
+          "completed_rps": 544.1436743819241,
+          "error_bps": 0,
+          "p50_us": 12391,
+          "p95_us": 14823,
+          "p99_us": 16287,
+          "rps": 550
+        },
+        {
+          "completed_rps": 568.8058892962835,
+          "error_bps": 0,
+          "p50_us": 12239,
+          "p95_us": 14663,
+          "p99_us": 15695,
+          "rps": 575
+        },
+        {
+          "completed_rps": 594.0481460814767,
+          "error_bps": 0,
+          "p50_us": 12375,
+          "p95_us": 15271,
+          "p99_us": 16431,
+          "rps": 600
+        },
+        {
+          "completed_rps": 617.6706875032112,
+          "error_bps": 0,
+          "p50_us": 12367,
+          "p95_us": 14719,
+          "p99_us": 16207,
+          "rps": 625
+        },
+        {
+          "completed_rps": 642.2099826352744,
+          "error_bps": 0,
+          "p50_us": 12639,
+          "p95_us": 15359,
+          "p99_us": 16927,
+          "rps": 650
+        },
+        {
+          "completed_rps": 657.442828199441,
+          "error_bps": 88,
+          "p50_us": 22927,
+          "p95_us": 28335,
+          "p99_us": 30591,
+          "rps": 675
+        },
+        {
+          "completed_rps": 677.6128465312823,
+          "error_bps": 357,
+          "p50_us": 32335,
+          "p95_us": 37023,
+          "p99_us": 38783,
+          "rps": 700
+        }
+      ]
+    },
+    {
+      "fault": {
+        "completed_rps": 472.6479497973514,
+        "error_bps": 3805,
+        "p50_us": 47711,
+        "p95_us": 49887,
+        "p99_us": 50559,
+        "rps": 480
+      },
+      "high": {
+        "completed_rps": 478.3587755966783,
+        "error_bps": 0,
+        "p50_us": 12295,
+        "p95_us": 14647,
+        "p99_us": 16167,
+        "rps": 480
+      },
+      "max_sustainable_rps": 675,
+      "sweep": [
+        {
+          "completed_rps": 469.86215831914427,
+          "error_bps": 0,
+          "p50_us": 12327,
+          "p95_us": 14607,
+          "p99_us": 16047,
+          "rps": 475
+        },
+        {
+          "completed_rps": 494.71895040174184,
+          "error_bps": 0,
+          "p50_us": 12175,
+          "p95_us": 14583,
+          "p99_us": 16239,
+          "rps": 500
+        },
+        {
+          "completed_rps": 519.3488884010219,
+          "error_bps": 0,
+          "p50_us": 12271,
+          "p95_us": 14967,
+          "p99_us": 17023,
+          "rps": 525
+        },
+        {
+          "completed_rps": 544.244032659558,
+          "error_bps": 0,
+          "p50_us": 12295,
+          "p95_us": 14975,
+          "p99_us": 16215,
+          "rps": 550
+        },
+        {
+          "completed_rps": 568.1828040800435,
+          "error_bps": 0,
+          "p50_us": 12375,
+          "p95_us": 14783,
+          "p99_us": 16607,
+          "rps": 575
+        },
+        {
+          "completed_rps": 592.0683247162492,
+          "error_bps": 0,
+          "p50_us": 12295,
+          "p95_us": 14831,
+          "p99_us": 16239,
+          "rps": 600
+        },
+        {
+          "completed_rps": 618.4152168099187,
+          "error_bps": 0,
+          "p50_us": 12255,
+          "p95_us": 14639,
+          "p99_us": 16255,
+          "rps": 625
+        },
+        {
+          "completed_rps": 640.4454176885105,
+          "error_bps": 0,
+          "p50_us": 12727,
+          "p95_us": 15239,
+          "p99_us": 17119,
+          "rps": 650
+        },
+        {
+          "completed_rps": 657.4807943674775,
+          "error_bps": 88,
+          "p50_us": 22943,
+          "p95_us": 27135,
+          "p99_us": 31167,
+          "rps": 675
+        },
+        {
+          "completed_rps": 678.2832656360607,
+          "error_bps": 400,
+          "p50_us": 32399,
+          "p95_us": 36831,
+          "p99_us": 38911,
+          "rps": 700
+        }
+      ]
+    },
+    {
+      "fault": {
+        "completed_rps": 472.77297809074577,
+        "error_bps": 3729,
+        "p50_us": 47679,
+        "p95_us": 49759,
+        "p99_us": 50367,
+        "rps": 480
+      },
+      "high": {
+        "completed_rps": 478.4199454104503,
+        "error_bps": 0,
+        "p50_us": 12295,
+        "p95_us": 14479,
+        "p99_us": 16343,
+        "rps": 480
+      },
+      "max_sustainable_rps": 675,
+      "sweep": [
+        {
+          "completed_rps": 470.4197743319095,
+          "error_bps": 0,
+          "p50_us": 12207,
+          "p95_us": 14863,
+          "p99_us": 16183,
+          "rps": 475
+        },
+        {
+          "completed_rps": 495.0987408045794,
+          "error_bps": 0,
+          "p50_us": 12271,
+          "p95_us": 14551,
+          "p99_us": 15903,
+          "rps": 500
+        },
+        {
+          "completed_rps": 514.1370033682232,
+          "error_bps": 0,
+          "p50_us": 12263,
+          "p95_us": 14919,
+          "p99_us": 16175,
+          "rps": 525
+        },
+        {
+          "completed_rps": 544.431435502762,
+          "error_bps": 0,
+          "p50_us": 12279,
+          "p95_us": 14815,
+          "p99_us": 16143,
+          "rps": 550
+        },
+        {
+          "completed_rps": 569.0543967470373,
+          "error_bps": 0,
+          "p50_us": 12295,
+          "p95_us": 14815,
+          "p99_us": 16303,
+          "rps": 575
+        },
+        {
+          "completed_rps": 594.1410815150305,
+          "error_bps": 0,
+          "p50_us": 12343,
+          "p95_us": 14487,
+          "p99_us": 16199,
+          "rps": 600
+        },
+        {
+          "completed_rps": 617.8964926172333,
+          "error_bps": 0,
+          "p50_us": 12375,
+          "p95_us": 14607,
+          "p99_us": 16215,
+          "rps": 625
+        },
+        {
+          "completed_rps": 642.0129137954228,
+          "error_bps": 0,
+          "p50_us": 12807,
+          "p95_us": 15151,
+          "p99_us": 16927,
+          "rps": 650
+        },
+        {
+          "completed_rps": 655.9030705470637,
+          "error_bps": 74,
+          "p50_us": 23407,
+          "p95_us": 31327,
+          "p99_us": 34175,
+          "rps": 675
+        },
+        {
+          "completed_rps": 676.5463666872319,
+          "error_bps": 342,
+          "p50_us": 32959,
+          "p95_us": 37023,
+          "p99_us": 38207,
+          "rps": 700
+        }
+      ]
+    }
+  ],
+  "valid": true,
+  "verified": true
+}

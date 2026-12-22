@@ -1,0 +1,20 @@
+[
+  {
+    "code": "CACHE_OFFLINE_TIMEOUT_DRIFT",
+    "phase": "Cache offline",
+    "reason": "Median p50/p95/p99 and error offsets (observed minus predicted over observed) 22.5%, 16.8%, 13.6%, 16.4%.",
+    "recommendation": "A stopped Redis client still pays DNS/TCP/DialTimeout before DB fallback. Measure healthy misses and stopped-cache calls at 1 RPS and set offline_latency on the redis node."
+  },
+  {
+    "code": "BASELINE_OFFSET_DRIFT",
+    "phase": "Cache offline",
+    "reason": "Median p50/p95/p99 and error offsets (observed minus predicted over observed) 22.5%, 16.8%, 13.6%, 16.4%.",
+    "recommendation": "Scale profile cpu_cost by measured/predicted p50 after subtracting link latency."
+  },
+  {
+    "code": "WITHIN_GRID_RESOLUTION",
+    "phase": "Capacity",
+    "reason": "Absolute difference 0 RPS at ±25 RPS.",
+    "recommendation": "Use a finer grid before changing the model."
+  }
+]

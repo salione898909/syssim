@@ -1,0 +1,12 @@
+Supplemental checks outside the numbered release gates
+Seeded nonzero sigma and baseline errors produce byte-identical native and WASM JSON.
+drift exit 1 cache restored
+modified exit 2 cache restored
+unavailable exit 2 cache restored
+Go API compiled for Linux with CGO_ENABLED=0 and -buildvcs=false. No Docker daemon was available.
+ai_inference_pipeline byte-identical v1.0 and v1.1 simulation JSON
+fintech_ledger byte-identical v1.0 and v1.1 simulation JSON
+ecommerce_payments byte-identical v1.0 and v1.1 simulation JSON
+fullstack_vite_go_kafka byte-identical v1.0 and v1.1 simulation JSON
+polyglot_microservices byte-identical v1.0 and v1.1 simulation JSON
+edge_ai_realtime byte-identical v1.0 and v1.1 simulation JSON

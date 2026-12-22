@@ -1,0 +1,36 @@
+ SYSSIM  v1.3    /    fullstack_vite_go_kafka    /    examples/fullstack_vite_go_kafka/cluster.infra                    
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map    
+                                                                                                                        
+ [ Logical Flow ]  [ Physical Machines ]  [ Protocols ]                                                                 
+                                                                                                                        
+ L0 EDGE / CLIENT  [workers] [web]                                               + HOP INSPECTOR ---------------------+ 
+ L1 INGRESS / MESH [entry]                                                       | L0  workers                        | 
+ L2 SERVICES / AI  [orders] [consumer]                                           | Engine  cloudflare_workers         | 
+ L3 STREAMING      [events]                                                      | ingress / us-east-1                | 
+ L4 DATA / CACHE   [hot] [sales]                                                 | Mesh  none                         | 
+                                                                                 | Load 0%   Replicas 1               | 
+ WIRED HOPS   t=0s   [ ] replay   v view   arrows inspect                        | Pool 1%  Lag 0  VRAM 0GB           | 
+       workers --[>>>]--> web            http2         sync     +0.15ms          | Monthly USD 53.63                  | 
+           web --[>>>]--> entry          http2         sync     +0.15ms          | In                                 | 
+         entry --[>>>]--> orders         http2         sync     +0.15ms          | Out web                            | 
+        orders --[>>>]--> hot            redis_resp    sync     +0.15ms          | SYNC WATERFALL / model ms          | 
+        orders --[>>>]--> sales          postgres_wire sync     +0.15ms          | web            +0.40  0.40         | 
+        orders --[>>>]--> events         kafka         sync     +0.15ms          | entry          +0.24  0.64         | 
+        events --[>>>]--> consumer       http2         sync     +0.15ms          | orders         +0.33  0.97         | 
+                                                                                 | hot            +0.31  1.28         | 
+                                                                                 | sales          +1.10  2.38         | 
+                                                                                 | events         +1.00  3.38         | 
+                                                                                 | consumer       +0.33  3.71         | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 +------------------------------------+ 
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] [ Open ] [ Save Report ] [ Actions ] Ready                                     
+ Ctrl+P actions | 1-7 tabs | v view | arrows select | [ ] replay | ? Help | q Quit                                      

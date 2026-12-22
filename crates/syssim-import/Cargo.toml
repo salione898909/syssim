@@ -1,0 +1,10 @@
+[package]
+name="syssim-import"
+version="1.4.0-rc.1"
+edition="2021"
+[dependencies]
+serde={version="1",features=["derive"]}
+syssim-ir={path="../syssim-ir"}
+syssim-lang={path="../syssim-lang"}
+serde_json="1"
+serde_yaml="0.9"

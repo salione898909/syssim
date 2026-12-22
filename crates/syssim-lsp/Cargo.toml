@@ -1,0 +1,10 @@
+[package]
+name="syssim-lsp"
+version="1.4.0-rc.1"
+edition="2021"
+[dependencies]
+syssim-catalog={path="../syssim-catalog"}
+syssim-lang={path="../syssim-lang"}
+syssim-ir={path="../syssim-ir"}
+syssim-cost={path="../syssim-cost"}
+serde_json="1"

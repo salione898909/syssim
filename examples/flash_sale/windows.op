@@ -1,0 +1,13 @@
+scenario windows {
+  seed: 42
+  duration: 60s
+  // All four traffic sources overlap in the middle of the run.
+  workload /order window 0s..60s constant 2000rps
+  workload /order window 10s..50s ramp 2000rps 15000rps
+  workload /order window 20s..40s spike 2000rps 18000rps hold 8s
+  workload /order window 0s..60s poisson 5000rps
+  chaos at 20s kill orders count 2 for 15s
+  chaos at 23s kill db count 1 for 8s
+  assert ubuntu.max_ram < 500GB
+  assert p99 != 0us
+}

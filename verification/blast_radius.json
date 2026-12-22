@@ -1,0 +1,195 @@
+{
+  "nodes": [
+    "edge",
+    "orders",
+    "cache",
+    "db",
+    "events_queue"
+  ],
+  "faults": [
+    "Kill",
+    "Delay",
+    "Loss",
+    "CPU throttle",
+    "Leak"
+  ],
+  "cells": [
+    {
+      "node": "edge",
+      "fault": "Kill",
+      "severity": "1 instance",
+      "p99_us": 703,
+      "error_rate_bps": 4000,
+      "oom_hosts": [],
+      "sla_pass": false,
+      "risk_level": "red",
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 2000000us\n  workload /order window 0us..2000000us constant 10000rps\n  chaos at 400000us kill edge for 800000us\n  assert p99 < 100000us\n  assert error_rate < 6.00%\n  assert spof_count == 0\n}\n"
+    },
+    {
+      "node": "orders",
+      "fault": "Kill",
+      "severity": "1 instance",
+      "p99_us": 711,
+      "error_rate_bps": 0,
+      "oom_hosts": [],
+      "sla_pass": true,
+      "risk_level": "green",
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 2000000us\n  workload /order window 0us..2000000us constant 10000rps\n  chaos at 400000us kill orders count 1 for 800000us\n  assert p99 < 100000us\n  assert error_rate < 6.00%\n  assert spof_count == 0\n}\n"
+    },
+    {
+      "node": "orders",
+      "fault": "Delay",
+      "severity": "50 ms",
+      "p99_us": 51487,
+      "error_rate_bps": 0,
+      "oom_hosts": [],
+      "sla_pass": true,
+      "risk_level": "amber",
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 2000000us\n  workload /order window 0us..2000000us constant 10000rps\n  chaos at 400000us delay ingress 50ms for 800000us\n  assert p99 < 100000us\n  assert error_rate < 6.00%\n  assert spof_count == 0\n}\n"
+    },
+    {
+      "node": "orders",
+      "fault": "Loss",
+      "severity": "5%",
+      "p99_us": 712,
+      "error_rate_bps": 192,
+      "oom_hosts": [],
+      "sla_pass": true,
+      "risk_level": "amber",
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 2000000us\n  workload /order window 0us..2000000us constant 10000rps\n  chaos at 400000us loss ingress 5% for 800000us\n  assert p99 < 100000us\n  assert error_rate < 6.00%\n  assert spof_count == 0\n}\n"
+    },
+    {
+      "node": "orders",
+      "fault": "CPU throttle",
+      "severity": "50%",
+      "p99_us": 919,
+      "error_rate_bps": 0,
+      "oom_hosts": [],
+      "sla_pass": true,
+      "risk_level": "green",
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 2000000us\n  workload /order window 0us..2000000us constant 10000rps\n  chaos at 400000us cpu_throttle orders 50% for 800000us\n  assert p99 < 100000us\n  assert error_rate < 6.00%\n  assert spof_count == 0\n}\n"
+    },
+    {
+      "node": "orders",
+      "fault": "Leak",
+      "severity": "1 MiB/request",
+      "p99_us": 711,
+      "error_rate_bps": 0,
+      "oom_hosts": [],
+      "sla_pass": true,
+      "risk_level": "green",
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 2000000us\n  workload /order window 0us..2000000us constant 10000rps\n  chaos at 400000us leak orders 1MB for 800000us\n  assert p99 < 100000us\n  assert error_rate < 6.00%\n  assert spof_count == 0\n}\n"
+    },
+    {
+      "node": "cache",
+      "fault": "Kill",
+      "severity": "1 instance",
+      "p99_us": 719,
+      "error_rate_bps": 0,
+      "oom_hosts": [],
+      "sla_pass": true,
+      "risk_level": "green",
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 2000000us\n  workload /order window 0us..2000000us constant 10000rps\n  chaos at 400000us kill cache for 800000us\n  assert p99 < 100000us\n  assert error_rate < 6.00%\n  assert spof_count == 0\n}\n"
+    },
+    {
+      "node": "cache",
+      "fault": "Delay",
+      "severity": "50 ms",
+      "p99_us": 41119,
+      "error_rate_bps": 4416,
+      "oom_hosts": [],
+      "sla_pass": false,
+      "risk_level": "red",
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 2000000us\n  workload /order window 0us..2000000us constant 10000rps\n  chaos at 400000us delay lookup 50ms for 800000us\n  assert p99 < 100000us\n  assert error_rate < 6.00%\n  assert spof_count == 0\n}\n"
+    },
+    {
+      "node": "cache",
+      "fault": "Loss",
+      "severity": "5%",
+      "p99_us": 2011,
+      "error_rate_bps": 0,
+      "oom_hosts": [],
+      "sla_pass": true,
+      "risk_level": "amber",
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 2000000us\n  workload /order window 0us..2000000us constant 10000rps\n  chaos at 400000us loss lookup 5% for 800000us\n  assert p99 < 100000us\n  assert error_rate < 6.00%\n  assert spof_count == 0\n}\n"
+    },
+    {
+      "node": "db",
+      "fault": "Kill",
+      "severity": "1 instance",
+      "p99_us": 711,
+      "error_rate_bps": 0,
+      "oom_hosts": [],
+      "sla_pass": true,
+      "risk_level": "green",
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 2000000us\n  workload /order window 0us..2000000us constant 10000rps\n  chaos at 400000us kill db count 1 for 800000us\n  assert p99 < 100000us\n  assert error_rate < 6.00%\n  assert spof_count == 0\n}\n"
+    },
+    {
+      "node": "db",
+      "fault": "Delay",
+      "severity": "50 ms",
+      "p99_us": 41119,
+      "error_rate_bps": 4416,
+      "oom_hosts": [],
+      "sla_pass": false,
+      "risk_level": "red",
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 2000000us\n  workload /order window 0us..2000000us constant 10000rps\n  chaos at 400000us delay query 50ms for 800000us\n  assert p99 < 100000us\n  assert error_rate < 6.00%\n  assert spof_count == 0\n}\n"
+    },
+    {
+      "node": "db",
+      "fault": "Loss",
+      "severity": "5%",
+      "p99_us": 2207,
+      "error_rate_bps": 0,
+      "oom_hosts": [],
+      "sla_pass": true,
+      "risk_level": "amber",
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 2000000us\n  workload /order window 0us..2000000us constant 10000rps\n  chaos at 400000us loss query 5% for 800000us\n  assert p99 < 100000us\n  assert error_rate < 6.00%\n  assert spof_count == 0\n}\n"
+    },
+    {
+      "node": "events_queue",
+      "fault": "Kill",
+      "severity": "1 instance",
+      "p99_us": 711,
+      "error_rate_bps": 0,
+      "oom_hosts": [],
+      "sla_pass": true,
+      "risk_level": "green",
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 2000000us\n  workload /order window 0us..2000000us constant 10000rps\n  chaos at 400000us kill events_queue for 800000us\n  assert p99 < 100000us\n  assert error_rate < 6.00%\n  assert spof_count == 0\n}\n"
+    },
+    {
+      "node": "events_queue",
+      "fault": "Delay",
+      "severity": "50 ms",
+      "p99_us": 711,
+      "error_rate_bps": 0,
+      "oom_hosts": [],
+      "sla_pass": true,
+      "risk_level": "green",
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 2000000us\n  workload /order window 0us..2000000us constant 10000rps\n  chaos at 400000us delay publish 50ms for 800000us\n  assert p99 < 100000us\n  assert error_rate < 6.00%\n  assert spof_count == 0\n}\n"
+    },
+    {
+      "node": "events_queue",
+      "fault": "Loss",
+      "severity": "5%",
+      "p99_us": 712,
+      "error_rate_bps": 0,
+      "oom_hosts": [],
+      "sla_pass": true,
+      "risk_level": "green",
+      "replay_op": "scenario counterexample {\n  seed: 42 duration: 2000000us\n  workload /order window 0us..2000000us constant 10000rps\n  chaos at 400000us loss publish 5% for 800000us\n  assert p99 < 100000us\n  assert error_rate < 6.00%\n  assert spof_count == 0\n}\n"
+    }
+  ],
+  "pairs_tested": 8,
+  "synergy": {
+    "node": "orders + db",
+    "fault": "Delay + Loss",
+    "severity": "50 ms + 5%",
+    "p99_us": 102207,
+    "error_rate_bps": 0,
+    "oom_hosts": [],
+    "sla_pass": false,
+    "risk_level": "red",
+    "replay_op": "scenario counterexample {\n  seed: 42 duration: 2000000us\n  workload /order window 0us..2000000us constant 10000rps\n  chaos at 400000us delay ingress 50ms for 800000us\n  chaos at 400000us loss query 5% for 800000us\n  assert p99 < 100000us\n  assert error_rate < 6.00%\n  assert spof_count == 0\n}\n"
+  }
+}
