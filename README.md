@@ -1,8 +1,18 @@
-> **Early Access (`v1.4.0-rc.1`).** SysSim is calibrated and verified on local test servers and is ready for early-access evaluation with platform teams—not yet claimed as validated across arbitrary production stacks. On our own v1.3 unseen server it underpredicted outage errors by about half (3.88% vs 8.575%), which drove the stricter v1.4 error gate and Redis offline-timeout physics documented below. Real Docker and third-party stack accuracy are measured and reported separately.
+> **Early Access (`v1.4.1`).** SysSim is calibrated and verified on local test servers and is ready for early-access evaluation with platform teams—not yet claimed as validated across arbitrary production stacks. On our own v1.3 unseen server it underpredicted outage errors by about half (3.88% vs 8.575%), which drove the stricter v1.4 error gate and Redis offline-timeout physics documented below. Real Docker and third-party stack accuracy are measured and reported separately.
 
-# SysSim v1.4.0-rc.1
+# SysSim v1.4.1
 
-Read [the preregistered scoring protocol](docs/SCORING_SPEC_V14.md) and [the accuracy report](docs/ACCURACY_REPORT.md). For new predictions the default is `--scoring-profile v14`. Set Redis `offline_latency` (alias `client_timeout`) from measured stopped-cache cost before locking. Zero preserves immediate fallback. Compose and Kubernetes export whole milliseconds rounded up. Use `python3 verify_v14.py` for offline validation with cached dependencies. Existing holdouts are replayed without issuing new traffic to those fixtures.
+Read [the preregistered scoring protocol](docs/SCORING_SPEC_V14_1.md) and [the accuracy report](docs/ACCURACY_REPORT.md). For new predictions the default is `--scoring-profile v14.1`. Set Redis `offline_latency` (alias `client_timeout`) from measured stopped-cache cost before locking. Zero preserves immediate fallback. Compose and Kubernetes export whole milliseconds rounded up. Use `python3 verify_v14_1.py` for offline validation with cached dependencies. Existing holdouts are replayed without issuing new traffic to those fixtures.
+
+## External pilot
+
+Use the [one-page partner brief](docs/EXTERNAL_BLIND_TEST_TEMPLATE.md) to collect a topology while keeping event results private. Follow [the Docker publication procedure](docs/ACCURACY_REPORT.md) before any public score. Publish the entire append-only `attempt_log.jsonl`, including unsuccessful attempts. Only the locked CLI verdict counts. The stress and retry checks are separate diagnostics.
+
+**Provenance.** `6e268d6` and `d220a78` are internal pre-squash build commits that preceded the single initial public commit in [the GitHub repository](https://github.com/salione898909/syssim). They are local references, not public timestamps. The published [v14 specification](https://github.com/salione898909/syssim/blob/main/docs/SCORING_SPEC_V14.md) matches the archived file verbatim. Its SHA-256 is `2391e7f86721fc3a0725e4c49d347193353eb57f14659909694ce6ed34f25962`.
+
+**Test B.** Omitting `offline_latency` also passed the v14 error gate. The prediction was 16.04% against 19.195% observed, a −3.155 pp miss. Including `offline_latency: 10ms` moved the signed miss from −3.16 pp under to +1.78 pp over. Both passed. The overall p99 prediction is in the deadline bucket, one request from CENSORED. Use successful-request `ok_p99_us` (+0.192% at the median) as the primary reliable tail metric for this fixture.
+
+**Native Windows evidence.** The maintainer verified the v1.4.0-rc.1 executable in Windows 10 [Version 10.0.19045.6466] using `cmd.exe`. Running `dist\syssim-v1.4.0-rc.1\syssim.exe --version` returned `syssim-cli 1.4.0-rc.1`. The visual check used `syssim.exe tui examples\api\cluster.infra --profile examples\api\api.prof examples\api\load.op`. It covered [1] Overview with sparklines and [CHAOS !] replay and [7] Arch Map with L0–L4 and HOP INSPECTOR. That build displayed a cosmetic `SYSSIM v1.3` title. The v1.4.1 header uses the package version. The new Windows executable was cross-compiled and inspected on Linux. The native check applies to the earlier release.
 
 ## Historical v1.3 workflow
 
@@ -10,7 +20,7 @@ Read the [accuracy report](docs/ACCURACY_REPORT.md) first. The [original audit](
 
 On a Postgres node, `pool_acquire_timeout: 34ms` caps time waiting for a free connection. The earlier request deadline still wins. Omit the field or use `0ms` to retain the legacy deadline. Set this from your application configuration before calibration. Inspect `db_busy_us`, `db_zombie_slot_us` and `db_zombie_pct` to quantify slot time lost to failed requests.
 
-For previously measured configurations use `--run-kind retrospective` in both phases. Scoring checks median and worst error differences against 10 percentage points. Read overall and successful p99 together. A deadline-pinned percentile is CENSORED and fewer than 50 successes on either side yield INSUFFICIENT_OK. Run `python3 verify_v14.py` in a provisioned source checkout. Existing v1.3 experiment files are verified by digest without replacing the holdout. The verifier returns nonzero on a missed gate.
+For previously measured configurations use `--run-kind retrospective` in both phases. The historical `v13-audit` profile checks median and worst error differences against 10 percentage points. For a new lock, use the v14.1 rules above. Read overall and successful p99 together. A deadline-pinned percentile is CENSORED and fewer than 50 successes on either side yield INSUFFICIENT_OK. Run `python3 verify_v14_1.py` in a provisioned source checkout. Existing v1.3 experiment files are verified by digest without replacing the holdout. The verifier returns nonzero on a missed gate.
 
 ## Does a retry change prevent recovery?
 
@@ -18,13 +28,13 @@ The included PR example changes `max_retries` from 0 to 4. The fix keeps four at
 
 Open PowerShell at the extracted source root and run the paired checks.
 
-    $sim = (Resolve-Path .\dist\syssim-v1.4.0-rc.1\syssim.exe).Path
+    $sim = (Resolve-Path .\dist\syssim-v1.4.1\syssim.exe).Path
     cd benchmarks\blind_test_stack
     & $sim diff base.infra candidate.infra --profile app.prof load.op --metastable --md unsafe.md --json unsafe.json
     & $sim diff base.infra fixed.infra --profile app.prof load.op --metastable --md fixed.md --json fixed.json
     & $sim hunt fixed.infra --profile app.prof load.op --metastable
 
-On Linux use the binary in dist/syssim-v1.4.0-rc.1. Set `check_metastable: 'true'` in the composite action to run the extra check alongside ordinary policy and diff checks. The CLI flag selects the recovery experiment. In Tab 2 click Metastable or press m. Tab 5 exposes the service budget in Quick-Tune.
+On Linux use the binary in dist/syssim-v1.4.1. Set `check_metastable: 'true'` in the composite action to run the extra check alongside ordinary policy and diff checks. The CLI flag selects the recovery experiment. In Tab 2 click Metastable or press m. Tab 5 exposes the service budget in Quick-Tune.
 
 The default schedule drives 450 RPS for 5 seconds, 1,125 RPS for 5 seconds and 450 RPS for 20 seconds. Change it with `--spike-multiplier`, `--trigger-duration` and `--recovery-window`. The final ten seconds must satisfy both upper-bound service objectives, p99 at most three times baseline, and fewer retries than primaries. Exit 1 blocks a failed candidate. Exit 2 indicates invalid input, a failed baseline or an execution error. The headline “never recovers” is scoped to the observation window.
 
@@ -76,7 +86,7 @@ The script uses a fresh Compose project and a random local port. Initial setup d
 
 Use an isolated HTTP/1.1 target with a repeatable GET route. Only loopback addresses with explicit ports are accepted. Supply one scenario with one workload and no scripted chaos. Use one synchronous application service. Copy the supplied stack files and adjust the topology and timings to describe your system before measuring. In PowerShell, from the extracted syssim directory, run the following after starting your target.
 
-    $sim = (Resolve-Path .\dist\syssim-v1.4.0-rc.1\syssim.exe).Path
+    $sim = (Resolve-Path .\dist\syssim-v1.4.1\syssim.exe).Path
     cd benchmarks\blind_test_stack
     & $sim blind-test stack.infra --profile stack.prof blind.op --target-url http://127.0.0.1:8080/api/order --low-rps 80,120,160 --high-rps 480 --max-rps 900
 
@@ -89,8 +99,8 @@ For the standalone reference fixture, run cargo run --release --locked -p syssim
 1. Three to eight ascending rates are measured for three seconds each. The supplied experiment uses 80, 120 and 160 RPS with paced cohorts of one, two and three. The server handles 1,080 calibration requests plus any separately logged pre-lock probes. Choose these rates from an independent conservative capacity estimate. The verifier checks the 35% limit retrospectively because capacity is unknown before the sweep.
 2. The fit uses the median of the low-load medians after subtracting known synchronous overhead. Dispersion uses the median of ln(p99/p50) divided by 2.3263, clipped to 0 through 1.5. The error floor is a request-weighted mean in basis points. The USL regression uses cohort concurrency divided by observed median latency as a throughput proxy. The profile records raw coefficients and R-squared. If median spread is below 5% or R-squared below 0.9, curvature is treated as unidentified and the active coefficients are zero. R-squared measures this fit only.
 3. The generated profile is recompiled. The command commits its predictions, low-load samples, model and profile fingerprints, thresholds and sweep grid before the high-load requests. The verifier checks the digest logged by the independent server on the first holdout request.
-4. High-load and outage windows each run for three seconds. The v14 sweep uses one second per 25 RPS step from the multiple at or below the holdout to the largest multiple within the ceiling. The hard test resolves ±25 RPS. A passing step requires no more than 1% errors, p99 at most 50 ms and delivery at least 95% of offered load. Capacity is the last passing point before the first failure. An unbracketed result fails validation. These benchmark criteria are fixed independently of the input scenario's own assertions.
-5. The v14 profile gates both error rates and p99. The signed error-rate difference uses percentage points. A zero prediction misses any outage at or above 1%. Every trial and the median get their own error limits under [the scoring protocol](docs/SCORING_SPEC_V14.md). Successful and overall p99 use 25% median and 35% worst-case relative tolerances. Capacity must be within one 25 RPS step on every trial. Exit 0 indicates a valid passing scorecard, 1 a failed, invalid or inconclusive result, and 2 an execution or integrity error.
+4. High-load and outage windows each run for three seconds. The v14.1 sweep uses one second per 25 RPS step from the multiple at or below the holdout to the largest multiple within the ceiling. The hard test resolves ±25 RPS. A passing step requires no more than 1% errors, p99 at most 50 ms and delivery at least 95% of offered load. Capacity is the last passing point before the first failure. An unbracketed result fails validation. These benchmark criteria are fixed independently of the input scenario's own assertions.
+5. The v14.1 profile gates both error rates and p99. The signed error-rate difference uses percentage points. At 1% observed or above, a prediction of half the observed rate or less fails. Every trial and the median get their own error limits under [the scoring protocol](docs/SCORING_SPEC_V14_1.md). Successful and overall p99 use 25% median and 35% worst-case relative tolerances. Capacity must be within one 25 RPS step on every trial. Exit 0 indicates a valid passing scorecard, 1 a failed, invalid or inconclusive result, and 2 an execution or integrity error.
 
 ### Confidence and compatibility
 
@@ -102,7 +112,7 @@ A profile may declare provenance immediately inside its opening brace. An endpoi
 
 Open PowerShell in the extracted syssim directory and try this first.
 
-    $sim = (Resolve-Path .\dist\syssim-v1.4.0-rc.1\syssim.exe).Path
+    $sim = (Resolve-Path .\dist\syssim-v1.4.1\syssim.exe).Path
     & $sim init checkout --template fullstack-go-kafka
     cd checkout
     & $sim tui cluster.infra --profile api.prof load.op --tab map
@@ -151,10 +161,10 @@ CDN hits stop the route. Shielding adds a second lookup with the same hit probab
 Extract the ZIP and open the inner `syssim` directory. The release bundle contains Linux x64 and cross-compiled Windows x64 binaries. Keep the examples folder beside the binary. On Windows, open PowerShell there and run
 
 ```powershell
-.\dist\syssim-v1.4.0-rc.1\syssim.exe tui
+.\dist\syssim-v1.4.1\syssim.exe tui
 ```
 
-On Linux run `./dist/syssim-v1.4.0-rc.1/syssim tui`. Press **5** in the preset picker to load Global Shop. Press Space to play, or drag to second 26. Check the failover badge and the service counts. Press **2** and click **Capacity Curve** for a load sweep.
+On Linux run `./dist/syssim-v1.4.1/syssim tui`. Press **5** in the preset picker to load Global Shop. Press Space to play, or drag to second 26. Check the failover badge and the service counts. Press **2** and click **Capacity Curve** for a load sweep.
 
 To install for your user, run `.\install.ps1` in PowerShell or `bash install.sh` on Linux. The installers check the selected executable against SHA256SUMS.txt. Use an archive from a trusted source. The checksum list travels with the binaries and cannot authenticate the publisher. The Windows installer adds a user PATH entry. On Linux add `$HOME/.local/bin` to PATH if needed. Windows and macOS runtime behavior was not tested.
 
@@ -165,7 +175,7 @@ To build for another platform such as macOS, install Rust and Python 3, then run
 You can use the included executable directly. From the extracted syssim directory in Windows PowerShell, run
 
 ```powershell
-$sim = (Resolve-Path .\dist\syssim-v1.4.0-rc.1\syssim.exe).Path
+$sim = (Resolve-Path .\dist\syssim-v1.4.1\syssim.exe).Path
 & $sim init team-demo --template modular
 Set-Location team-demo
 & $sim check cluster.infra --profile api.prof load.op --policy policy.json
@@ -175,7 +185,7 @@ Set-Location team-demo
 On Linux, use the following commands from the same directory.
 
 ```sh
-sim="$PWD/dist/syssim-v1.4.0-rc.1/syssim"
+sim="$PWD/dist/syssim-v1.4.1/syssim"
 "$sim" init team-demo --template modular
 cd team-demo
 "$sim" check cluster.infra --profile api.prof load.op --policy policy.json
@@ -218,7 +228,7 @@ Open cluster.infra first. The server recognizes api.prof and load.op alongside i
 ## Global Shop and capacity
 
 ```sh
-sim=./dist/syssim-v1.4.0-rc.1/syssim
+sim=./dist/syssim-v1.4.1/syssim
 d=examples/multi_region
 "$sim" run "$d/global_shop.infra" --profile "$d/global_shop.prof" "$d/region_failover.op" --json shop.json
 "$sim" capacity "$d/global_shop.infra" --profile "$d/global_shop.prof" "$d/capacity.op" --min-rps 1000 --max-rps 4000 --steps 8 --json capacity.json --md capacity.md
@@ -434,11 +444,11 @@ sh studio/build.sh
 python3 -m pip install playwright pyyaml tree-sitter tree-sitter-powershell
 python3 -m playwright install chromium
 cargo fetch --locked
-python3 verify_v14.py
+python3 verify_v14_1.py
 python3 verification/live_shapes.py
 ```
 
-Use Linux x64 with MinGW for the Windows build or set SYSSIM_WINDOWS_EXE to a prebuilt Windows x64 executable from the same source. Provision the toolchain and Cargo cache once before disconnecting. The verifier forces Cargo offline and requires Terraform on PATH for the regional formatting gate. It writes the release ZIP one directory above the workspace. It also uses Node.js for the JS binding test, Python 3 and standard Linux tools. Set CHROMIUM_PATH for a system browser. Check the final line of the log for the 46-gate result. The historical v0.2 scripts and log are retained for the live calibration workflow. Provision Go and the cached modules in benchmarks/blind_test_stack/go_api for offline checks. A working Docker daemon enables the live Compose experiment. Preload its images and build dependencies before disconnecting. [Live validation instructions](benchmarks/real_vs_sim/README.md) cover that separate experiment.
+Use Linux x64 with MinGW for the Windows build or set SYSSIM_WINDOWS_EXE to a prebuilt Windows x64 executable from the same source. Provision the toolchain and Cargo cache once before disconnecting. The verifier forces Cargo offline and requires Terraform on PATH for the regional formatting gate. It writes the release ZIP one directory above the workspace. It also uses Node.js for the JS binding test, Python 3 and standard Linux tools. Set CHROMIUM_PATH for a system browser. Check the final line of the log for the 48-gate result. The historical v0.2 scripts and log are retained for the live calibration workflow. Provision Go and the cached modules in benchmarks/blind_test_stack/go_api for offline checks. A working Docker daemon enables the live Compose experiment. Preload its images and build dependencies before disconnecting. [Live validation instructions](benchmarks/real_vs_sim/README.md) cover that separate experiment.
 
 ## Language and migration
 

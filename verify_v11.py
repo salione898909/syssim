@@ -70,8 +70,8 @@ def bundle(tmp):
     assert services['api']['ports']==['127.0.0.1::8080']
     ast.parse((stack/'run_docker_blind_test.py').read_text())
     assert not g.run('gofmt','-l',stack/'go_api/main.go').strip()
-    assert '1.4.0-rc.1' in g.cli('--version')
-    dest=Path('dist/syssim-v1.4.0-rc.1')
+    assert '1.4.1' in g.cli('--version')
+    dest=Path('dist/syssim-v1.4.1')
     sums={line.split('  ',1)[1]:line[:64] for line in (dest/'SHA256SUMS.txt').read_text().splitlines()}
     assert {'syssim','syssim.exe','studio/index.html','editors/vscode/package.json','benchmarks/blind_test_stack/go_api/main.go'}<=set(sums)
     for name,digest in sums.items(): assert sha(dest/name)==digest

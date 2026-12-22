@@ -3,7 +3,7 @@
   "displayName":"SysSim",
   "description":"Offline diagnostics, navigation and formatting for SysSim projects",
   "publisher":"syssim-local",
-  "version":"1.4.0-rc.1",
+  "version":"1.4.1",
   "engines":{"vscode":"^1.85.0"},
   "categories":["Programming Languages","Linters","Formatters"],
   "activationEvents":["onLanguage:syssim"],

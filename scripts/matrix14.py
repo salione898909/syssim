@@ -82,25 +82,25 @@ def experiment(tmp,name,acquire,work,delay):
     for k in ('trials','scores','outcome','deadline_evidence','fault_via_ok'):assert data[k]==read(check)[k]
     g.say(md.read_text())
     if not delay:return data['pass']
-    return ablate(data,infra,prof,options) and data['pass']
+    return ablate(data,infra,prof,options,tmp) and data['pass']
 
-def ablate(data,infra,prof,options):
+def ablate(data,infra,prof,options,tmp):
     """No HTTP traffic. Reuse saved low cohorts and exactly the original ten observations."""
     pred=data['prediction']
-    zero=v/'ablation14.infra'
+    zero=tmp/'ablation14.infra'
     zero.write_text(infra.read_text().replace(' offline_latency: 10ms',''))
-    low=v/'ablation14_low.json'
+    low=tmp/'ablation14_low.json'
     save(low,pred['low'])
-    fit=v/'ablation14.prof'
-    lock=v/'ablation14_model.json'
+    fit=tmp/'ablation14.prof'
+    lock=tmp/'ablation14_model.json'
     g.cli('blind-test',zero,'--profile',stack/'stack.prof',op,*options,'--target-url',pred['target'],'--from-low',low,'--calibrated-prof',fit,'--lock-only','--run-kind','retrospective','--lock-out',lock)
     assert sha(fit)==sha(prof)
     simulated=read(lock)
     observed=statistics.median(t['fault']['error_bps'] for t in data['trials'])
     predicted=simulated['fault']['error_bps']
-    report=v/'ablation14.json'
+    report=tmp/'ablation14.json'
     save(report,dict(run_kind='retrospective ablation only',prediction=simulated,trials=data['trials'],observed_median_bps=observed,delta_bps=predicted-observed))
-    text=g.cli('explain-drift','--blind-report',report,'--infra',zero,'--profile',fit,'--md',v/'ablation14.md','--json',v/'ablation14_diagnosis.json')
+    text=g.cli('explain-drift','--blind-report',report,'--infra',zero,'--profile',fit,'--md',tmp/'ablation14.md','--json',tmp/'ablation14_diagnosis.json')
     g.say('Retrospective ablation | error bps',predicted,observed,text)
     return 'CACHE_OFFLINE_TIMEOUT_DRIFT' in text and predicted<observed
 

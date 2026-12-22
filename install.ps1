@@ -1,7 +1,7 @@
 $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 if (-not (Test-Path (Join-Path $root 'SHA256SUMS.txt'))) {
-    $root = Join-Path $root 'dist\syssim-v1.4.0-rc.1'
+    $root = Join-Path $root 'dist\syssim-v1.4.1'
 }
 $exe = Join-Path $root 'syssim.exe'
 if (-not (Test-Path $exe)) { throw 'Build the bundle on Windows with python scripts/release_bundle.py first.' }

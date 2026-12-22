@@ -15,7 +15,7 @@ pub struct Options {
     target_url: String,
     #[arg(long,default_value="blind",value_parser=["blind","retrospective"])]
     run_kind: String,
-    #[arg(long,default_value="v14",value_parser=["v14","v13-audit"])]
+    #[arg(long,default_value="v14.1",value_parser=["v14.1","v14","v13-audit"])]
     scoring_profile: String,
     #[arg(long, requires = "score_from_lock")]
     witness_url: Option<String>,
@@ -313,10 +313,11 @@ fn capacity(rows: &[Reading]) -> u32 {
         .map_or(0, |r| r.rps)
 }
 pub fn run(mut ir: SysSimIr, mut o: Options) -> Result<bool> {
-    let v14 = o.scoring_profile == "v14";
+    let strict = o.scoring_profile == "v14.1";
+    let v14 = strict || o.scoring_profile == "v14";
     if v14 {
         if o.step_rps.is_some_and(|x| x != 25) || o.max_p99_delta_pct != 25. {
-            return Err("v14 requires a 25 RPS step and 25 percent p99 limit".into());
+            return Err("v14 profiles require a 25 RPS step and 25 percent p99 limit".into());
         }
         o.step_rps = Some(25);
     }
@@ -472,7 +473,7 @@ pub fn run(mut ir: SysSimIr, mut o: Options) -> Result<bool> {
         .transpose()?;
         let predicted = capacity(&sweep);
         let mut lock = json!({"protocol":"syssim-blind-v2","request_sha256":hash(&c.request),"created_utc":utc()?,"step_rps":step,"target":o.target_url,"low":low,"profile_sha256":hash(profile.as_bytes()),"model_sha256":hash(&ir.binary()?),"seed":ir.scenarios[0].seed,"high":high,"fault":fault,"sweep":sweep,"max_sustainable_rps":predicted,"sla":{"max_error_bps":100,"max_p99_us":50000,"min_delivery_pct":95},"limits_pct":[o.max_p99_delta_pct,o.max_rps_delta_pct],"seconds":{"high":3,"sweep":seconds,"fault":3}});
-        lock["scoring_policy"] = policy(v14);
+        lock["scoring_policy"] = policy(&o.scoring_profile);
         lock["run_kind"] = json!(o.run_kind);
         lock["prediction_sha256"] = json!(hash(&serde_json::to_vec(&lock)?));
         let bytes = serde_json::to_vec_pretty(&lock)?;
@@ -567,7 +568,9 @@ pub fn run(mut ir: SysSimIr, mut o: Options) -> Result<bool> {
     } else {
         "blind"
     };
-    if !legacy && lock["scoring_policy"] != policy(v14) {
+    // A different scoring policy is permitted only on saved v14 observations.
+    let comparison = strict && o.rescore.is_some() && lock["scoring_policy"] == policy("v14");
+    if !legacy && !comparison && lock["scoring_policy"] != policy(&o.scoring_profile) {
         return Err("unsupported scoring policy".into());
     }
     let mut trace = Vec::new();
@@ -723,10 +726,19 @@ pub fn run(mut ir: SysSimIr, mut o: Options) -> Result<bool> {
     if v14 {
         md = md.replace(
             "Holdout ",
-            &format!("Scoring v14 · Witness `{witness}` (operator supplied)\n\nHoldout "),
+            &format!(
+                "Scoring {} · Witness `{witness}` (operator supplied)\n\nHoldout ",
+                o.scoring_profile
+            ),
         );
     }
     let mut details = String::new();
+    if strict {
+        details.push_str("\nAt 100 bps observed or above, predicting half or less fails independently of the band.\n");
+        if comparison {
+            details.push_str("\nRetrospective comparison of a v14 lock under v14.1. Original verdict preserved.\n");
+        }
+    }
     let mut scores = vec![];
     let mut pass = valid;
     for (phase, label) in [
@@ -800,16 +812,16 @@ pub fn run(mut ir: SysSimIr, mut o: Options) -> Result<bool> {
             let med = (values[n / 2] + values[(n - 1) / 2]) / 2.;
             let (min, max) = (values[0], values[n - 1]);
             let spread = 100. * (max - min) / med.max(1.);
-            let gate = (is_error && v14).then(|| error_gate(p, med, &values));
+            let gate = (is_error && v14).then(|| assess_errors(p, med, &values, strict));
             let status = if let Some(g) = &gate {
-                details+=&format!("\n{label} error limit at median {} bps, median margin {:+.2} bps, tightest trial margin {:+.2} bps. {}\n",g.limit,g.margin,g.worst,if g.missed{"MISSED_OUTAGE"}else{""});
+                details+=&format!("\n{label} error limit at median {} bps, median margin {:+.2} bps, tightest trial margin {:+.2} bps. {}\n",g.limit,g.margin,g.worst,g.reason());
                 if g.pass() {
                     "PASS"
                 } else {
                     misses.push(format!(
                         "{label} error gate failed. Minimum margin {:.2} bps {}",
                         g.worst.min(g.margin),
-                        if g.missed { "MISSED_OUTAGE" } else { "" }
+                        g.reason()
                     ));
                     "FAIL"
                 }
@@ -923,7 +935,7 @@ pub fn run(mut ir: SysSimIr, mut o: Options) -> Result<bool> {
     for miss in &misses {
         md += &format!("\n- {miss}")
     }
-    let report = json!({"scoring_profile":o.scoring_profile,"fault_via_ok":via,"run_kind":kind,"lock_provenance":{"witness_url":o.witness_url,"lock_sha256":digest,"locked_at_utc":lock["created_utc"],"commit_ref":commit},"outcome":outcome,"scoring_policy":policy(v14),"retrospective":retrospective,"source_sha256":source_hash,"deadline_evidence":evidence,"lock_sha256":digest,"verified":true,"pass":pass,"valid":valid,"scores":scores,"live":trials[0],"trials":trials,"prediction":lock,"step_rps":step,"known_misses":misses});
+    let report = json!({"scoring_profile":o.scoring_profile,"fault_via_ok":via,"run_kind":kind,"lock_provenance":{"witness_url":o.witness_url,"lock_sha256":digest,"locked_at_utc":lock["created_utc"],"commit_ref":commit},"outcome":outcome,"scoring_policy":policy(&o.scoring_profile),"retrospective":retrospective,"source_sha256":source_hash,"deadline_evidence":evidence,"lock_sha256":digest,"verified":true,"pass":pass,"valid":valid,"scores":scores,"live":trials[0],"trials":trials,"prediction":lock,"step_rps":step,"known_misses":misses});
     write(&o.json, &serde_json::to_vec_pretty(&report)?)?;
     write(&o.md, md.as_bytes())?;
     println!("4/4 {md}");
@@ -960,8 +972,15 @@ fn utc() -> Result<String> {
 }
 
 const ERROR_PP: f64 = 10.;
-fn policy(v14: bool) -> serde_json::Value {
-    if v14 {
+fn policy(profile: &str) -> serde_json::Value {
+    if profile == "v14.1" {
+        let mut spec = policy("v14");
+        spec["profile"] = json!(profile);
+        spec["spec_sha256"] = json!(hash(include_bytes!("../../../docs/SCORING_SPEC_V14_1.md")));
+        spec["severe_underprediction"] = json!("obs >= 100 && 2 * pred <= obs");
+        return spec;
+    }
+    if profile == "v14" {
         return json!({"profile":"v14","spec_sha256":hash(include_bytes!("../../../docs/SCORING_SPEC_V14.md")),"error_bps":"zero observed 100, otherwise clamp(round(obs/2),200,1000)","missed_outage_bps":100,"error_aggregation":"median_and_each_trial","capacity_step_rps":25,"minimum_ok":50,"censored_fault_min_ok":100,"p99_limits_pct":[25,35],"censoring":"deadline_hdr_rank_v1"});
     }
     json!({"minimum_ok":50,"capacity_steps":1,"ok_p99_gated":true,"error_limit_pp":ERROR_PP,"error_aggregation":"median_and_worst","censoring":"deadline_hdr_rank_v1","censored_p99":"inconclusive_unless_failed"})
@@ -1049,13 +1068,28 @@ struct ErrorGate {
     margin: f64,
     worst: f64,
     missed: bool,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    severe_underprediction: Option<bool>,
 }
 impl ErrorGate {
+    fn reason(&self) -> &'static str {
+        if self.missed {
+            "MISSED_OUTAGE"
+        } else if self.severe_underprediction == Some(true) {
+            "SEVERE_UNDERPREDICTION"
+        } else {
+            ""
+        }
+    }
     fn pass(&self) -> bool {
-        !self.missed && self.margin >= 0. && self.worst >= 0.
+        self.reason().is_empty() && self.margin >= 0. && self.worst >= 0.
     }
 }
+#[cfg(test)]
 fn error_gate(pred: f64, med: f64, values: &[f64]) -> ErrorGate {
+    assess_errors(pred, med, values, false)
+}
+fn assess_errors(pred: f64, med: f64, values: &[f64], strict: bool) -> ErrorGate {
     let limit = |v: f64| {
         if v == 0. {
             100.
@@ -1072,6 +1106,11 @@ fn error_gate(pred: f64, med: f64, values: &[f64]) -> ErrorGate {
             .copied()
             .map(margin)
             .fold(f64::INFINITY, f64::min),
+        severe_underprediction: strict.then(|| {
+            std::iter::once(med)
+                .chain(values.iter().copied())
+                .any(|obs| obs >= 100. && 2. * pred <= obs)
+        }),
         missed: pred == 0. && (med >= 100. || values.iter().any(|v| *v >= 100.)),
     }
 }
@@ -1097,4 +1136,48 @@ fn v14_censor_rules() {
     assert!(!via_ok(99, "CENSORED", "PASS", "PASS"));
     assert!(!via_ok(100, "CENSORED", "CENSORED", "PASS"));
     assert!(!via_ok(100, "CENSORED", "PASS", "FAIL"));
+}
+
+#[cfg(test)]
+mod v141 {
+    use super::*;
+    #[test]
+    fn one_basis_point_fails() {
+        assert!(error_gate(1., 200., &[200.]).pass());
+        let g = assess_errors(1., 200., &[200.], true);
+        assert!(!g.pass());
+        assert_eq!(g.reason(), "SEVERE_UNDERPREDICTION");
+    }
+    #[test]
+    fn half_fails() {
+        let g = assess_errors(100., 200., &[200.], true);
+        assert!(!g.pass());
+        assert_eq!(g.reason(), "SEVERE_UNDERPREDICTION");
+        assert!(error_gate(100., 200., &[200.]).pass());
+    }
+    #[test]
+    fn above_half_passes() {
+        assert!(assess_errors(101., 200., &[200.], true).pass());
+    }
+    #[test]
+    fn saved_medians() {
+        for (pred, obs) in [(2777., 2968.5), (2097., 1919.5)] {
+            assert!(assess_errors(pred, obs, &[obs], true).pass());
+        }
+    }
+    #[test]
+    fn individual_outage_and_zero() {
+        assert!(!assess_errors(101., 200., &[199., 200., 202.], true).pass());
+        assert!(assess_errors(0., 99., &[99.], true).pass());
+        assert_eq!(
+            assess_errors(0., 99., &[98., 100.], true).reason(),
+            "MISSED_OUTAGE"
+        );
+        assert!(assess_errors(100., 0., &[0.], true).pass());
+        assert!(!assess_errors(101., 0., &[0.], true).pass());
+        assert_eq!(
+            assess_errors(50., 100., &[100.], true).reason(),
+            "SEVERE_UNDERPREDICTION"
+        );
+    }
 }

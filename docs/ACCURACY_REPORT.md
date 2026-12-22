@@ -1,6 +1,6 @@
-> **Early Access (`v1.4.0-rc.1`).** SysSim is calibrated and verified on local test servers and is ready for early-access evaluation with platform teams—not yet claimed as validated across arbitrary production stacks. On our own v1.3 unseen server it underpredicted outage errors by about half (3.88% vs 8.575%), which drove the stricter v1.4 error gate and Redis offline-timeout physics documented below. Real Docker and third-party stack accuracy are measured and reported separately.
+> **Early Access (`v1.4.1`).** SysSim is calibrated and verified on local test servers and is ready for early-access evaluation with platform teams—not yet claimed as validated across arbitrary production stacks. On our own v1.3 unseen server it underpredicted outage errors by about half (3.88% vs 8.575%), which drove the stricter v1.4 error gate and Redis offline-timeout physics documented below. Real Docker and third-party stack accuracy are measured and reported separately.
 
-# SysSim 1.4.0-rc.1 accuracy report
+# SysSim 1.4.1 accuracy report
 
 ## Historical evidence through v1.3
 
@@ -175,6 +175,13 @@ The historical 388 bps prediction differs from 857.5 by 469.5 bps. A hypothetica
 
 ## 4 — v1.4 preregistered matrix
 
+**Provenance.** `6e268d6` and `d220a78` are internal pre-squash build commits that preceded the single initial public commit in [the GitHub repository](https://github.com/salione898909/syssim). They are local references, not public timestamps. The published [v14 specification](https://github.com/salione898909/syssim/blob/main/docs/SCORING_SPEC_V14.md) matches the archived file verbatim. Its SHA-256 is `2391e7f86721fc3a0725e4c49d347193353eb57f14659909694ce6ed34f25962`.
+
+**Test B.** Omitting `offline_latency` also passed the v14 error gate. The prediction was 16.04% against 19.195% observed, a −3.155 pp miss. Including `offline_latency: 10ms` moved the signed miss from −3.16 pp under to +1.78 pp over. Both passed. The overall p99 prediction is in the deadline bucket, one request from CENSORED. Use successful-request `ok_p99_us` (+0.192% at the median) as the primary reliable tail metric for this fixture.
+
+**Native Windows evidence.** The maintainer verified the v1.4.0-rc.1 executable in Windows 10 [Version 10.0.19045.6466] using `cmd.exe`. Running `dist\syssim-v1.4.0-rc.1\syssim.exe --version` returned `syssim-cli 1.4.0-rc.1`. The visual check used `syssim.exe tui examples\api\cluster.infra --profile examples\api\api.prof examples\api\load.op`. It covered [1] Overview with sparklines and [CHAOS !] replay and [7] Arch Map with L0–L4 and HOP INSPECTOR. That build displayed a cosmetic `SYSSIM v1.3` title. The v1.4.1 header uses the package version. The new Windows executable was cross-compiled and inspected on Linux. The native check applies to the earlier release.
+
+
 The local scoring commit was `6e268d6bedd3c043395c62f7c24435fd7fff175c`. The protocol SHA-256 is `2391e7f86721fc3a0725e4c49d347193353eb57f14659909694ce6ed34f25962`. The model and fixture commit was `d220a78b4cde27aee4115c22df3cac8fef462548`. After freezing the experiment, the release parser gained a unitless zero spelling and zero overhead was omitted from standard simulation JSON for byte compatibility. Neither change alters request timing or scoring. The release binary replayed both locks and all saved trial scores offline. The server read each sidecar before its first holdout request. No local test has an independent public timestamp. Each configuration used a new process on the same host. A ten-trial range describes repeatability there, not variation across hosts.
 
 Both configurations used 80, 120 and 160 RPS for calibration, 480 RPS online and offline, 25 RPS capacity steps, two DB slots, 40 service workers and a 50 ms deadline. A uses 5,800 µs work per slot, 172 IOPS per lane and a 24 ms acquisition timeout. B uses 5,000 µs, 200 IOPS per lane, 22 ms acquisition and 10 ms offline latency. The modeled injection window lasts three seconds. Requests reaching Redis after the simulated fault ends can see recovery while the server stays offline until the probe drains.
@@ -325,7 +332,7 @@ The ablation removed only offline_latency. It reused the saved low-load cohorts,
 
 ## 5 — Retry-storm recovery
 
-The PR enables four retries. The fix keeps four and caps retries at 10% of primaries. The recovery verdict covers the final ten seconds only. The original v1.3 tables remain in audit/v13. The tables below are from this build.
+The PR enables four retries. The fix keeps four and caps retries at 10% of primaries. The recovery verdict covers the final ten seconds only. The original v1.3 tables remain in audit/v13. These tables and their digests refer to the original v1.4.0-rc.1 run preserved in audit/v14. The new regression run writes its results separately in verification.
 
 ### Four retries · Simulation
 
@@ -387,7 +394,15 @@ Final 10s | 4500 | 14.66 | 0.00 | 0 | 0
 
 live_metastable_fixed.md SHA-256 `e85f4de8d9b708588f44062eba6317a3c4ba65a2dda36af8dbcfb1807f38c62e`
 
-## 6 — Docker and external validation
+## 6 — v14.1 scoring and Docker publication
+
+The [v14.1 scoring specification](SCORING_SPEC_V14_1.md) applies to new locks. Its SHA-256 is `bf42916ac0ead0a674ffc11c60a191e2303b69ef5e4a0f41e80860f42fbbd103`. At 100 bps observed or above, `pred * 2 <= obs` fails even inside the absolute band. At that threshold a zero prediction is labeled MISSED_OUTAGE. Apply the rule to the median and each individual trial. Only the locked CLI score determines the official verdict. DB stress and the two retry-storm checks are diagnostics. They cannot change it.
+
+The saved A and B results above remain v14 evidence. Offline v14.1 comparisons also passed for both sets of ten observations. The separately labeled results are in `verification/rescore_v14_1_pool2.md` and `verification/rescore_v14_1_redis_timeout.md`. No new holdout measurements were made for these comparisons.
+
+Publish `attempt_log.jsonl` verbatim with every report after posting the witness. Include crashes, aborted runs, timeouts, INVALID results, and reruns. A hard kill may leave just a start record. Retain it. The log is append-only by the harness, not externally immutable. Check the original host timestamp, revisions and digests independently.
+
+### Docker and external validation
 
 DOCKER_DAEMON_UNAVAILABLE. No live Docker measurements were collected. Go vet, build, Compose configuration, CLI and model checks ran.
 
@@ -397,7 +412,7 @@ From a public checkout with a configured remote, use a fresh output directory.
 
 ```sh
 runner=benchmarks/blind_test_stack/run_docker_blind_test.py
-python3 "$runner" --phase lock --out docker-evidence
+python3 "$runner" --scoring-profile v14.1 --phase lock --out docker-evidence
 git add -- docker-evidence/
 git commit -m "Precommit Docker prediction" -- docker-evidence/
 git push
@@ -407,7 +422,7 @@ commit=$(git rev-parse HEAD)
 Post docker-evidence/WITNESS_POST.md publicly as a GitHub issue comment or versioned Gist. Confirm the visible hashes, server time and edit history before measuring. Git author dates can be backdated and hosted text can be edited. Supply the actual permalink as WITNESS_URL.
 
 ```sh
-python3 "$runner" --phase score --out docker-evidence --commit-ref "$commit" --witness-url "${WITNESS_URL:?Set the published permalink}"
+python3 "$runner" --scoring-profile v14.1 --phase score --out docker-evidence --commit-ref "$commit" --witness-url "${WITNESS_URL:?Set the published permalink}"
 ```
 
-DeathStarBench remains model-checked and simulated only. No independent production stack was measured. GC pauses, cold-cache warmup and kernel scheduler jitter remain unmodeled. The Windows executable was cross-compiled and inspected on Linux. Native Windows behavior was not exercised.
+DeathStarBench remains model-checked and simulated only. No independent production stack was measured. GC pauses, cold-cache warmup and kernel scheduler jitter remain unmodeled.

@@ -1512,7 +1512,11 @@ pub fn render(frame: &mut Frame, s: &AppState) {
     v.line(
         0,
         ACC,
-        format!("SYSSIM  v1.3    /    {cluster}    /    {}", s.name),
+        format!(
+            "{}    /    {cluster}    /    {}",
+            concat!("SYSSIM v", env!("CARGO_PKG_VERSION")),
+            s.name
+        ),
     );
     let labels = if w >= 120 {
         [

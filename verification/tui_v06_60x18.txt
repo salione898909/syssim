@@ -1,4 +1,4 @@
- SYSSIM  v1.3    /    flash-sale    /    flash_s[ESTIMATE]  
+ SYSSIM v1.4.1    /    flash-sale    /    flash_[ESTIMATE]  
  [1] Run [2] Blast [3] HA [4] Policy [5] IDE [6] IaC [7] Map
  + Verdict --+ + Latency ---+ + Traffic --+ + Cost -------+ 
  | FAIL P004 | | 0.71 ms    | | 10000 RPS | | $8,856.86   | 

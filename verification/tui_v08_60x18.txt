@@ -1,4 +1,4 @@
- SYSSIM  v1.3    /    storefront    /    example[ESTIMATE]c 
+ SYSSIM v1.4.1    /    storefront    /    exampl[ESTIMATE]/ 
  [1] Run [2] Blast [3] HA [4] Policy [5] IDE [6] IaC [7] Map
  + Verdict --+ + Latency ---+ + Traffic --+ + Cost -------+ 
  | PASS      | | 3.00 ms    | | 1000 RPS  | | $550.91     | 

@@ -4,6 +4,6 @@ HTTP client observations. 450 RPS for 5s, 1125 RPS for 5s, 450 RPS for 20s. Verd
 
 Phase | Requests | p99 ms | Error % | Retries | Suppressed
 ---|---:|---:|---:|---:|---:
-Baseline | 2250 | 15.79 | 0.00 | 4 | 0
-Spike | 5625 | 76.11 | 96.88 | 560 | 5450
-Final 10s | 4500 | 14.66 | 0.00 | 0 | 0
+Baseline | 2250 | 15.35 | 0.00 | 0 | 0
+Spike | 5625 | 77.06 | 96.39 | 560 | 5422
+Final 10s | 4500 | 14.15 | 0.00 | 0 | 0

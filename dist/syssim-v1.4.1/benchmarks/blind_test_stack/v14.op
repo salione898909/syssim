@@ -1,0 +1,7 @@
+scenario unseen {
+  seed: 1400
+  duration: 3s
+  workload /api/order constant 480rps
+  assert error_rate <= 1%
+  assert p99 <= 50ms
+}

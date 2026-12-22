@@ -1,0 +1,36 @@
+ SYSSIM v1.4.1    /    flash-sale    /    flash_sale                                                                    
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map    
+ [ Metastable ] [ Capacity Curve ] [ Scan Blast ] [ Compound Search ] [ Replay Fault ]                                  
+ BLAST RADIUS   /   p99 ms  +  error %  ------------------------------------------------------------------------------- 
+ Arrows or hjkl move    Enter replay    c compound search    s select pair    r scan singles                            
+                                                                                                                        
+              Kill                 Delay                Loss                 CPU throttle         Leak                  
+ edge         > FAIL  0.70             --                   --                   --                   --                
+                40.00% err                                                                                              
+ orders         LOW  0.71            WARN 50.69           WARN  0.71           LOW  0.92            LOW  0.71           
+                 0.00% err            0.00% err            2.01% err            0.00% err            0.00% err          
+ cache          LOW  0.72            FAIL  0.70           WARN  2.01             --                   --                
+                 0.00% err           40.05% err            0.00% err                                                    
+ db             LOW  0.71            FAIL  0.70           WARN  2.21             --                   --                
+                 0.00% err           40.05% err            0.00% err                                                    
+ events_queue   LOW  0.71            LOW  0.71            LOW  0.71              --                   --                
+                 0.00% err            0.00% err            0.00% err                                                    
+                                                                                                                        
+ edge / Kill   1 instance    0.70 ms   40.00% errors   OOM hosts []   Window 20-60%                                     
+ scenario counterexample {                                                                                              
+   seed: 42 duration: 100000000us                                                                                       
+   workload /order window 0us..100000000us constant 10000rps                                                            
+   chaos at 20000000us kill edge for 40000000us                                                                         
+   assert p99 < 100000us                                                                                                
+   assert monthly_cost < 10000.00                                                                                       
+   assert error_rate < 6.00%                                                                                            
+   assert ubuntu.max_ram < 536870912000B                                                                                
+   assert p99 != 0us                                                                                                    
+   assert ubuntu.oom_kills == 0                                                                                         
+   assert db.max_repl_lag < 1000000us                                                                                   
+ }                                                                                                                      
+                                                                                                                        
+                                                                                                                        
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] [ Open ] [ Save Report ] [ Actions ] Ready                                     
+ Ctrl+P actions | 1-7 tabs | Double click to replay | ? Help | q Quit                                                   

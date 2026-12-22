@@ -172,7 +172,7 @@ def package(destination, marker, crate_count):
         for f in sorted(Path('.').rglob('*')):
             if set(f.parts)&{'target','node_modules','.git','__pycache__','.terraform'} or f.suffix in {'.pyc','.tmp'}:
                 continue
-            if f.parts[:1]==('dist',) and f.parts[1:2] not in [('syssim-v1.4.0-rc.1',),('syssim-v1.3.0',)]: continue
+            if f.parts[:1]==('dist',) and f.parts[1:2] not in [('syssim-v1.4.1',),('syssim-v1.3.0',)]: continue
             if f.is_file() and f!=logfile and not f.is_symlink():
                 z.write(f,'syssim/'+f.as_posix())
         z.writestr('syssim/'+logfile.as_posix(),logfile.read_bytes()+(marker+'\n').encode())

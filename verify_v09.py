@@ -8,7 +8,7 @@ def terraform(source,dest):
     g.cli('build',source,'--target','terraform','--out',dest)
     g.run('terraform','fmt','-check',dest)
     g.run('cargo','test','--locked','-p','syssim-emit','--test','hcl','hcl_from_cli',env={'RUSTFLAGS':'-D warnings','SYSSIM_HCL_DIR':str(dest.resolve())})
-def release(output=g.root.parent/'syssim-v1.4.0-rc.1.zip'):
+def release(output=g.root.parent/'syssim-v1.4.1.zip'):
     with tempfile.TemporaryDirectory() as folder:
         tmp=Path(folder)
         prev.release(tmp/'prev.zip')
@@ -43,7 +43,7 @@ def release(output=g.root.parent/'syssim-v1.4.0-rc.1.zip'):
             assert all(c=='\n' or 32<=ord(c)<=126 for c in text)
             (g.v/f'tui_v09_{tab}.txt').write_text(text)
         g.say('Gate 26 | Verify release checksums')
-        dest=Path('dist/syssim-v1.4.0-rc.1')
+        dest=Path('dist/syssim-v1.4.1')
         for line in (dest/'SHA256SUMS.txt').read_text().splitlines():
             sha,name=line.split('  ',1)
             assert prev.hashlib.sha256((dest/name).read_bytes()).hexdigest()==sha

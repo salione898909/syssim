@@ -94,7 +94,7 @@ DeathStarBench remains model-checked and simulated only. No independent producti
 """
     p.write_text(text)
 
-def finish(tmp,results,live):
+def finish(tmp,results,live,patch=False):
     from scripts.check14 import verify,release_replay
     assert release_replay(tmp)==results
     for name in ("pool2","redis_timeout"):verify(name)
@@ -109,11 +109,12 @@ def finish(tmp,results,live):
         g.cli('import','--from-'+target,folder/name,'--out',imported)
         assert 'offline_latency: 10ms' in imported.read_text()
     g.say('Gate 46 | Release and report')
-    report(live)
+    if not patch:report(live)
     for file in ['README.md','docs/ACCURACY_REPORT.md']:assert Path(file).read_text().startswith('> **Early Access')
     g.run(sys.executable,'scripts/release_bundle.py')
-    dist=Path('dist/syssim-v1.4.0-rc.1')
-    assert g.run(dist/'syssim','--version').strip()=='syssim-cli 1.4.0-rc.1'
+    version='1.4.1' if patch else '1.4.0-rc.1'
+    dist=Path('dist/syssim-v'+version)
+    assert g.run(dist/'syssim','--version').strip()=='syssim-cli '+version
     assert (dist/'syssim.exe').read_bytes()[:2]==b'MZ'
     hashes=(dist/'SHA256SUMS.txt').read_text().splitlines()
     for line in hashes:
@@ -122,7 +123,7 @@ def finish(tmp,results,live):
     for doc in [spec,Path('docs/ACCURACY_REPORT.md')]:assert sha(dist/doc)==sha(doc)
     frame=g.cli('tui','--snapshot','120x36')
     assert all(c=='\n' or 32<=ord(c)<127 for c in frame)
-    (v/'tui_v14.txt').write_text(frame)
+    (v/('tui_v14_1.txt' if patch else 'tui_v14.txt')).write_text(frame)
     log=Path(g.log.name).read_text()
     assert int(re.search(r'^(\d+) tests passed',log,re.M)[1])>=102
     runs=re.findall(r'10M requests · ([.\d]+) s · peak child RSS (\d+) KiB',log)
@@ -130,5 +131,7 @@ def finish(tmp,results,live):
     g.say(len(hashes),'release digests verified, non_ascii == 0')
     missed=[i for i,ok in enumerate([*results,live],43) if ok is False]
     marker='SysSim v1.4 gates 1-46 passed (historical v1.2 FAIL and v1.3 Gate 40 INCONCLUSIVE preserved)' if not missed else f'SysSim v1.4 gates not passed {missed}. Original evidence preserved.'
-    g.package(g.root.parent/'syssim-v1.4.zip',marker,15)
+    if patch:
+        g.say(marker)
+    else:g.package(g.root.parent/'syssim-v1.4.zip',marker,15)
     if missed:raise SystemExit(1)

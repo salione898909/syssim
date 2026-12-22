@@ -1,0 +1,36 @@
+ SYSSIM v1.4.1    /    flash-sale    /    flash_sale                                                                    
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map    
+ [ [ ] [ ] ] [ Prev ] [ Next ] [ - ] [ + ] [ Undo ] [ Reset ]                                                           
+ [.infra] [.prof] [.op] i Edit                                          QUICK-TUNE   h/l node                           
+   1  cluster flash-sale {                                              [Format] [Save & Run] [Snippets]                
+   2    cloud: "aws" region: "us-east-1"                                < edge >  1/5                                   
+   3                                                                                                                    
+   4    host ubuntu {                                                   > circuit_breaker  true                         
+   5      ram: 1000GB swap: 16GB                                          max_rps  50000rps                             
+   6      cpu_cores: 16 disk_iops: 50000                                  timeout  250000us                             
+   7      swappiness: 60 page_cache: 10%                                                                                
+   8      oom_killer: true                                                                                              
+   9    }                                                                                                               
+  10                                                                    Tab knob   +/- edit                             
+  11    node edge gateway on ubuntu {                                   u undo     R reset                              
+  12      max_rps: 50_000rps                                            Compile: OK                                     
+  13      max_requests: 2048                                            SLA: PASS                                       
+  14      timeout: 250ms                                                p99: 0.71 ms                                    
+  15      circuit_breaker: true                                         Error rate: 5.28%                               
+  16      cb_err_threshold: 40%                                         Monthly cost: USD 8856.86                       
+  17      cb_open_duration: 400ms                                                                                       
+  18    }                                                                                                               
+  19                                                                                                                    
+  20    node orders service on ubuntu {                                                                                 
+  21      image: "ghcr.io/syssim-app/orders:latest"                                                                     
+  22      replicas: 4                                                                                                   
+  23      workers_per_replica: 512                                                                                      
+  24      base_mem: 256MB                                                                                               
+  25      timeout: 40ms max_retries: 4                                                                                  
+  26      exponential_backoff: true                                                                                     
+  27    }                                                                                                               
+  28                                                                                                                    
+                                                                                                                        
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] [ Open ] [ Save Report ] [ Actions ] Ready                                     
+ Ctrl+P actions | 1-7 tabs | Tab knob | +/- tune | u undo | ? Help | q Quit                                             

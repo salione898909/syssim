@@ -1,6 +1,6 @@
 [package]
 name="syssim-emit"
-version="1.4.0-rc.1"
+version="1.4.1"
 edition="2021"
 [dependencies]
 syssim-cost={path="../syssim-cost"}

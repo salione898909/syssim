@@ -3958,7 +3958,6 @@
   "async_accepted": 947606,
   "async_dropped": 0,
   "pool_waits": 0,
-  "cache_offline_overhead_us": 0,
   "db_busy_us": 53723009,
   "db_zombie_slot_us": 0,
   "db_zombie_pct": 0.0,
