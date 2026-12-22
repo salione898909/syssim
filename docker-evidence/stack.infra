@@ -1,0 +1,16 @@
+cluster blind_shop {
+  host app { cpu_cores: 8 ram: 8GB }
+  host storage { cpu_cores: 4 ram: 8GB }
+  node gateway gateway on app { max_rps: 5000rps timeout: 60ms }
+  node orders service on app { replicas: 1 workers_per_replica: 40 timeout: 50ms }
+  node hot redis on storage { offline_latency: 10760us hit_rate: 95% base_latency: 100us }
+  node db postgres on storage { primary_count: 1 replica_count: 1 pool_max: 1 pool_acquire_timeout: 35ms max_iops: 300 read_from_replicas: true }
+  link request gateway -> orders { latency: 100us bandwidth: 10Gbps }
+  link lookup orders -> hot { latency: 50us bandwidth: 10Gbps }
+  link query orders -> db { latency: 100us bandwidth: 10Gbps }
+  route /api/order {
+    gateway -> orders
+    orders -> hot
+    on_miss orders -> db
+  }
+}

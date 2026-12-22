@@ -1,0 +1,87 @@
+{
+  "healthy_miss": [
+    {
+      "redis_us": 248,
+      "http_us": 17756
+    },
+    {
+      "redis_us": 173,
+      "http_us": 17630
+    },
+    {
+      "redis_us": 154,
+      "http_us": 17598
+    },
+    {
+      "redis_us": 221,
+      "http_us": 17555
+    },
+    {
+      "redis_us": 179,
+      "http_us": 17652
+    },
+    {
+      "redis_us": 251,
+      "http_us": 17856
+    },
+    {
+      "redis_us": 207,
+      "http_us": 17639
+    },
+    {
+      "redis_us": 182,
+      "http_us": 17591
+    },
+    {
+      "redis_us": 168,
+      "http_us": 17769
+    },
+    {
+      "redis_us": 228,
+      "http_us": 17925
+    }
+  ],
+  "stopped": [
+    {
+      "redis_us": 11131,
+      "http_us": 28664
+    },
+    {
+      "redis_us": 11082,
+      "http_us": 28809
+    },
+    {
+      "redis_us": 10916,
+      "http_us": 28654
+    },
+    {
+      "redis_us": 10601,
+      "http_us": 28038
+    },
+    {
+      "redis_us": 10707,
+      "http_us": 28209
+    },
+    {
+      "redis_us": 10557,
+      "http_us": 28330
+    },
+    {
+      "redis_us": 10999,
+      "http_us": 28691
+    },
+    {
+      "redis_us": 10994,
+      "http_us": 28744
+    },
+    {
+      "redis_us": 10847,
+      "http_us": 28327
+    },
+    {
+      "redis_us": 11100,
+      "http_us": 29065
+    }
+  ],
+  "measured_redis_offline_overhead_ms": 10.76
+}

@@ -1,0 +1,20 @@
+{
+  "files": {
+    "stack.infra": "46bc5bcdbd884bf7e4cc2013a5fd59341c9a7082ec7c3dfb11f96e7f036bf50a",
+    "stack.prof": "f3b3165da85d57696834cd89bfcf8d5a0a21a136a99c7d1ecef2279a1bf3c855",
+    "blind.op": "b554e45587a3554640066c76db37cc4814266d12e94c4052f0ad7563b7364627",
+    "go_api/main.go": "5a1ceac95867cd974d93c8450e6b0caf8fb80085d78ef87b041b08608e1db94e",
+    "go_api/go.mod": "69b04d914cffb43bf9d91344752d022cf0f3c5b5fcc8950c307157cabb8961ec",
+    "go_api/go.sum": "16edb1ec05c18256e2855a0afa664d03a9b99e8b377f5aa8672d35f9d0c6b3a0",
+    "go_api/Dockerfile": "06607ac634a550011c5a1f08c18e3d425d1db0434aabfdb1940cebb56eb42489",
+    "docker-compose.yml": "c05e28d31bb8a4f0ad707af019c68fc7743aae24685a99254ccecf1d96922316"
+  },
+  "config": {
+    "acquire_timeout_ms": 35,
+    "max_retries": 0,
+    "pool_max": 1,
+    "redis_client_timeout_ms": 10,
+    "request_timeout_ms": 50,
+    "retry_budget_pct": 100
+  }
+}
