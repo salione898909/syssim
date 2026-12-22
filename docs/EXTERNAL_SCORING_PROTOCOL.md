@@ -58,3 +58,5 @@ Maintain a public table in `docs/EXTERNAL_TRIALS_LEDGER.md`:
 | _(none yet)_ | - | - | - | - | Pre-lock commitments posted here |
 
 Every post-lock test ends in exactly one row: `PASS`, `FAIL`, `INCONCLUSIVE`, or `WITHDRAWN` (count only, no private data). No locked test is ever deleted.
+
+
