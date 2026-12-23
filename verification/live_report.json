@@ -8,20 +8,20 @@
       "predicted": 40.0
     },
     {
-      "delta_pct": -50.73886312156186,
-      "live": 4567.0,
+      "delta_pct": -45.820299859777805,
+      "live": 5023.0,
       "metric": "p50 us",
       "predicted": 9271.0
     },
     {
-      "delta_pct": -64.19478260869565,
-      "live": 5147.0,
+      "delta_pct": 95.88869565217391,
+      "live": 28159.0,
       "metric": "p95 us",
       "predicted": 14375.0
     },
     {
-      "delta_pct": -68.34004523638771,
-      "live": 5739.0,
+      "delta_pct": 274.5959066585756,
+      "live": 67903.0,
       "metric": "p99 us",
       "predicted": 18127.0
     },

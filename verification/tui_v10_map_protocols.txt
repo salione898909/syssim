@@ -1,4 +1,4 @@
- SYSSIM v1.5.1    /    fullstack_vite_go_kafka    /    examples/fullstack_vite_go_kafka/cluster.infra                   
+ SYSSIM v1.6.0    /    fullstack_vite_go_kafka    /    examples/fullstack_vite_go_kafka/cluster.infra                   
  [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map    
                                                                                                                         
  [ Logical Flow ]  [ Physical Machines ]  [ Protocols ]                                                                 

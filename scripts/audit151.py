@@ -76,7 +76,7 @@ cp "$FIXTURE/${1##*/}" "$3"
     (tmp/'SHA256SUMS.txt').write_text(sha(archive)+'  '+archive.name+'\n')
     home=tmp/'user'
     env=dict(PATH=str(mock)+':'+os.environ['PATH'],HOME=str(home),FIXTURE=str(tmp),SYSSIM_LOCAL_DIR='')
-    for version,path in [('', 'latest/download'),('v1.5.1','download/v1.5.1')]:
+    for version,path in [('', 'latest/download'),('v1.6.0','download/v1.6.0')]:
         env.update(SYSSIM_VERSION=version,EXPECTED_BASE=REPO+'/releases/'+path)
         g.run('bash','install.sh',env=env)
         assert sha(home/'.local/bin/syssim')==sha(Path(g.sim))
@@ -90,7 +90,7 @@ def production(tmp):
     g.say('Gate 59 | package metadata, legal and trust documents')
     check()
     packages=json.loads(g.run('cargo','metadata','--no-deps','--locked','--format-version','1'))['packages']
-    assert len(packages)==15 and all(p['version']=='1.5.1' and p['license']=='MIT' and p['repository']==p['homepage']==REPO for p in packages)
+    assert len(packages)==15 and all(p['version']=='1.6.0' and p['license']=='MIT' and p['repository']==p['homepage']==REPO for p in packages)
     for file in ['LICENSE','CONTRIBUTING.md','SECURITY.md']:assert Path(file).stat().st_size>100
     g.cli('init',tmp/'quickstart')
     demo=tmp/'quickstart'
@@ -107,14 +107,14 @@ def production(tmp):
     assert set(ci['jobs']['workspace']['strategy']['matrix']['os'])=={'ubuntu-latest','windows-latest','macos-latest'}
     assert 'workflow_dispatch' in release['on'] and 'v*.*.*' in release['on']['push']['tags']
     targets=release['jobs']['build']['strategy']['matrix']['include']
-    assert {x['target'] for x in targets}=={'x86_64-unknown-linux-gnu','x86_64-pc-windows-msvc','aarch64-apple-darwin','x86_64-apple-darwin'}
+    assert {x['target'] for x in targets}=={'x86_64-unknown-linux-gnu','x86_64-pc-windows-msvc','aarch64-apple-darwin','x86_64-apple-darwin','aarch64-unknown-linux-gnu'}
     pub=release['jobs']['publish']
     assert pub['permissions']['contents']=='write' and 'softprops/action-gh-release@v2' in str(pub)
     assert all(x['asset'] in str(pub) for x in targets) and 'sha256sum -c SHA256SUMS.txt' in str(pub)
     g.say('Gate 63 | verified installer, mock downloads and corrupt archive rejection')
     installer(tmp)
     g.say('Gate 64 | final archive, cross-build, memory and time')
-    dist=Path('dist/syssim-v1.5.1')
+    dist=Path('dist/syssim-v1.6.0')
     hashes={s[66:]:s[:64] for s in (dist/'SHA256SUMS.txt').read_text().splitlines()}
     assert {'syssim','syssim.exe','LICENSE','CONTRIBUTING.md','SECURITY.md'}<=hashes.keys()
     assert hashes['docs/SCORING_SPEC_V14_1.md']==SPEC
@@ -124,8 +124,8 @@ def production(tmp):
     assert len(runs)==2 and all(float(t)<=3.5 and int(m)<=16384 for t,m in runs)
     check()
     g.say(len(hashes),'checksums verified | non_ascii == 0 | 10M seconds and KiB',runs)
-    dest=ROOT.parent/'syssim-v1.5.1.zip'
-    g.package(dest,'SysSim v1.5.1 | 64/64 engineering gates passed | witnessed tests A and B pending at candidate audit',15)
+    dest=tmp/'inherited64.zip'
+    g.package(dest,'SysSim v1.6.0 | 64/64 engineering gates passed | witnessed tests A and B pending at candidate audit',15)
     with ZipFile(dest) as z:
         assert not any({'target','.git','__pycache__','node_modules'}&set(Path(f).parts) for f in z.namelist())
         for file,digest in hashes.items():assert hashlib.sha256(z.read('syssim/'+dist.as_posix()+'/'+file)).hexdigest()==digest

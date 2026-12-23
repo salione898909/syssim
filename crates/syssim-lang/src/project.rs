@@ -309,7 +309,9 @@ pub fn format_source(src: &str) -> R<String> {
             && tokens.get(i + 2).is_some_and(|x| {
                 matches!(
                     (t.v, x.v),
-                    ("pool_discipline", "fifo") | ("max_in_flight", "0")
+                    ("pool_reconnect", "0us")
+                        | ("pool_discipline", "fifo")
+                        | ("max_in_flight", "0")
                 )
             })
         {

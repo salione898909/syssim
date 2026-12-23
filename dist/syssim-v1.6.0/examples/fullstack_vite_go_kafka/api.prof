@@ -1,0 +1,1 @@
+profile fullstack_vite_go_kafka { endpoint /api/order { cpu_cost: 350us payload_out: 256B } }

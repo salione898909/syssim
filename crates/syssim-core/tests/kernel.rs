@@ -43,6 +43,7 @@ fn fixture() -> (SysSimIr, ScenarioIr) {
             replica_count: 1,
             pool_max: 3,
             pool_acquire_timeout_us: 0,
+            pool_reconnect_us: 0,
             pool_discipline: Default::default(),
             max_iops: 10000,
             wal_bytes_per_sec: 100000,

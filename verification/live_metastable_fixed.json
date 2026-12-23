@@ -20,7 +20,7 @@
   "result": {
     "baseline": {
       "error_bps": 0,
-      "p99_us": 14892,
+      "p99_us": 14983,
       "requests": 2250,
       "retries": 0,
       "retries_suppressed_by_budget": 0
@@ -29,225 +29,225 @@
     "pass": true,
     "recovery": {
       "error_bps": 0,
-      "p99_us": 15333,
+      "p99_us": 13373,
       "requests": 4500,
-      "retries": 3,
+      "retries": 0,
       "retries_suppressed_by_budget": 0
     },
     "spike": {
-      "error_bps": 9724,
-      "p99_us": 76695,
+      "error_bps": 9614,
+      "p99_us": 84293,
       "requests": 5625,
       "retries": 560,
-      "retries_suppressed_by_budget": 5470
+      "retries_suppressed_by_budget": 5408
     },
     "timeline": [
       {
         "error_bps": 0,
-        "p99_us": 17777,
+        "p99_us": 14382,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 13572,
+        "p99_us": 15214,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 15006,
+        "p99_us": 14629,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 13728,
+        "p99_us": 16732,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 13485,
+        "p99_us": 13942,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
-        "error_bps": 9653,
-        "p99_us": 75613,
+        "error_bps": 9440,
+        "p99_us": 77031,
         "requests": 1125,
         "retries": 112,
-        "retries_suppressed_by_budget": 1086
+        "retries_suppressed_by_budget": 1062
       },
       {
-        "error_bps": 9795,
-        "p99_us": 79454,
-        "requests": 1125,
-        "retries": 113,
-        "retries_suppressed_by_budget": 1102
-      },
-      {
-        "error_bps": 9751,
-        "p99_us": 85065,
-        "requests": 1125,
-        "retries": 113,
-        "retries_suppressed_by_budget": 1097
-      },
-      {
-        "error_bps": 9608,
-        "p99_us": 76233,
-        "requests": 1125,
-        "retries": 110,
-        "retries_suppressed_by_budget": 1081
-      },
-      {
-        "error_bps": 9813,
-        "p99_us": 75199,
+        "error_bps": 9457,
+        "p99_us": 90227,
         "requests": 1125,
         "retries": 112,
-        "retries_suppressed_by_budget": 1104
+        "retries_suppressed_by_budget": 1064
       },
       {
-        "error_bps": 1422,
-        "p99_us": 98864,
+        "error_bps": 9724,
+        "p99_us": 83936,
+        "requests": 1125,
+        "retries": 112,
+        "retries_suppressed_by_budget": 1094
+      },
+      {
+        "error_bps": 9760,
+        "p99_us": 75475,
+        "requests": 1125,
+        "retries": 112,
+        "retries_suppressed_by_budget": 1098
+      },
+      {
+        "error_bps": 9688,
+        "p99_us": 83049,
+        "requests": 1125,
+        "retries": 112,
+        "retries_suppressed_by_budget": 1090
+      },
+      {
+        "error_bps": 1511,
+        "p99_us": 101961,
         "requests": 450,
         "retries": 45,
-        "retries_suppressed_by_budget": 64
+        "retries_suppressed_by_budget": 65
       },
       {
         "error_bps": 0,
-        "p99_us": 15925,
+        "p99_us": 13431,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 13982,
+        "p99_us": 13897,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 13482,
+        "p99_us": 14468,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 13473,
+        "p99_us": 13620,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 14055,
+        "p99_us": 13548,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 13343,
+        "p99_us": 13475,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 14247,
-        "requests": 450,
-        "retries": 1,
-        "retries_suppressed_by_budget": 0
-      },
-      {
-        "error_bps": 0,
-        "p99_us": 13500,
+        "p99_us": 13287,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 13282,
+        "p99_us": 13650,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 13357,
+        "p99_us": 13512,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 13644,
+        "p99_us": 13373,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 15302,
+        "p99_us": 13271,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 13313,
+        "p99_us": 13365,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 13339,
+        "p99_us": 13287,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 14555,
-        "requests": 450,
-        "retries": 1,
-        "retries_suppressed_by_budget": 0
-      },
-      {
-        "error_bps": 0,
-        "p99_us": 15035,
+        "p99_us": 13675,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 20609,
-        "requests": 450,
-        "retries": 2,
-        "retries_suppressed_by_budget": 0
-      },
-      {
-        "error_bps": 0,
-        "p99_us": 13822,
+        "p99_us": 13259,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0
       },
       {
         "error_bps": 0,
-        "p99_us": 17835,
+        "p99_us": 13587,
+        "requests": 450,
+        "retries": 0,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 0,
+        "p99_us": 13283,
+        "requests": 450,
+        "retries": 0,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 0,
+        "p99_us": 14041,
+        "requests": 450,
+        "retries": 0,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 0,
+        "p99_us": 13293,
         "requests": 450,
         "retries": 0,
         "retries_suppressed_by_budget": 0

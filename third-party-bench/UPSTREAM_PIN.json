@@ -1,0 +1,9 @@
+{
+  "name": "Kutt",
+  "repository": "https://github.com/thedevs-network/kutt",
+  "commit": "d29825d2eed1db60df30443a092d3dcf3c551901",
+  "license": "MIT",
+  "endpoint": "GET /{address}+",
+  "path": ["server/handlers/links.handler.js#redirect", "server/queries/link.queries.js#find", "server/redis.js"],
+  "modifications": []
+}

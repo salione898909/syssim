@@ -56,6 +56,19 @@ func main() {
 		}
 		fmt.Fprint(w, "ready")
 	})
+	// Cache-only calibration. Never enter the DB fallback or admission path.
+	http.HandleFunc("/probe-redis", func(w http.ResponseWriter, r *http.Request) {
+		start := time.Now()
+		err := cache.Get(r.Context(), "uncached").Err()
+		w.Header().Set("X-Redis-Us", strconv.FormatInt(time.Since(start).Microseconds(), 10))
+		w.Header().Set("X-Pool-Size", strconv.Itoa(cache.Options().PoolSize))
+		if err == nil || err == redis.Nil {
+			http.Error(w, "expected stopped redis", 409)
+			return
+		}
+		w.Header().Set("X-Cache-State", "offline")
+		w.WriteHeader(http.StatusNoContent)
+	})
 	http.HandleFunc("/api/order", func(w http.ResponseWriter, r *http.Request) {
 		select {
 		case queue <- struct{}{}:

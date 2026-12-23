@@ -79,7 +79,7 @@ def release(output=g.root.parent/'syssim-v0.8.zip'):
         editor()
         terminal()
         g.say('Gate 22 · Cross-platform staging, executables and editor client')
-        dest=Path('dist/syssim-v1.5.1')
+        dest=Path('dist/syssim-v1.6.0')
         g.run(sys.executable,'scripts/release_bundle.py')
         files={line.split('  ',1)[1]:line[:64] for line in (dest/'SHA256SUMS.txt').read_text().splitlines()}
         for name,sha in files.items():
@@ -87,7 +87,7 @@ def release(output=g.root.parent/'syssim-v0.8.zip'):
         assert {'syssim','syssim.exe','editors/vscode/extension.js','editors/vscode/package.json','studio/index.html','install.sh','install.ps1'}<=set(files)
         assert 'pei-x86-64' in g.run('objdump','-f',dest/'syssim.exe')
         assert 'elf64-x86-64' in g.run('objdump','-f',dest/'syssim')
-        assert '1.5.1' in g.run(dest/'syssim','--version')
+        assert '1.6.0' in g.run(dest/'syssim','--version')
         g.say('Verified',len(files),'SHA256 checksums. Cross-compiled Windows binary inspected, not run.')
     g.package(output,'SysSim v1.0 gates 1-22 passed',15)
 

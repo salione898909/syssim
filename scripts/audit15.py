@@ -124,7 +124,7 @@ def trace(tmp):
 def verify(tmp):
     g.say('Gate 49 | workspace and full Rust tests')
     packages=list(Path('crates').glob('*/Cargo.toml'))
-    assert len(packages)==15 and all(tomllib.loads(f.read_text())['package']['version']=='1.5.1' for f in packages)
+    assert len(packages)==15 and all(tomllib.loads(f.read_text())['package']['version']=='1.6.0' for f in packages)
     tests=g.run('cargo','test','--workspace','--locked')
     assert all('test '+name+' ... ok' in tests for name in ['discipline15','compatibility15','bulkhead15','external::external_boundaries'])
     g.say('Gate 50 | historical bincode, default identity, parsing')
@@ -153,7 +153,7 @@ def verify(tmp):
     cap=tmp/'cap.infra'
     cap.write_text((tmp/'random.infra').read_text().replace('workers_per_replica: 40','workers_per_replica: 8 max_in_flight: 40'))
     frame=g.cli('tui',cap,'--profile',profile,op,'--snapshot','120x36')
-    assert all(x in frame for x in ['SYSSIM v1.5.1','max_in_flight=40','pool_discipline=random','doomed_db_pct='])
+    assert all(x in frame for x in ['SYSSIM v1.6.0','max_in_flight=40','pool_discipline=random','doomed_db_pct='])
     assert all(c=='\n' or ' '<=c<='~' for c in src+frame)
     g.say('non_ascii == 0')
     g.say('Gate 57 | independent 10M benchmark')
@@ -161,14 +161,14 @@ def verify(tmp):
     trials=re.findall(r'10M requests · ([.\d]+) s · peak child RSS (\d+) KiB',results)
     assert len(trials)==2 and all(float(t)<=3.5 and int(m)<=16384 for t,m in trials)
     g.say('Gate 58 | dual-platform bundle and clean archive')
-    dist=Path('dist/syssim-v1.5.1')
+    dist=Path('dist/syssim-v1.6.0')
     hashes={s[66:]:s[:64] for s in (dist/'SHA256SUMS.txt').read_text().splitlines()}
     assert hashes['docs/SCORING_SPEC_V14_1.md']==SPEC141==sha(Path('docs/SCORING_SPEC_V14_1.md'))
     assert hashes['syssim']==sha(Path(g.sim)) and hashes['syssim.exe']==sha(Path('target/x86_64-pc-windows-gnu/release/syssim.exe'))
     assert hashes=={p.relative_to(dist).as_posix():sha(p) for p in dist.rglob('*') if p.is_file() and p.name!='SHA256SUMS.txt'}
     g.say(len(hashes),'of',len(hashes),'verified',trials)
     dest=tmp/'inherited.zip'
-    g.package(dest,'SysSim v1.5.1 | 58/58 verification gates passed | historical FAIL and INCONCLUSIVE preserved | Docker dry run only',15)
+    g.package(dest,'SysSim v1.6.0 | 58/58 verification gates passed | historical FAIL and INCONCLUSIVE preserved | Docker dry run only',15)
     with ZipFile(dest) as z:
         assert not any({'target','.git','__pycache__','node_modules'} & set(Path(f).parts) for f in z.namelist())
         assert 'syssim/docker-evidence/attempt_log.jsonl' in z.namelist()

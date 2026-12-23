@@ -9,3 +9,6 @@
 /verification/** -text
 /benchmarks/blind_test_stack/** -text
 /docker-v151-*/** -text
+/docker-v151-b/** -text
+/docker-v160-c/** -text
+/third-party-bench/** -text

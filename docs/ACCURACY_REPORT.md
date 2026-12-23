@@ -1,6 +1,6 @@
-> **Early Access (`v1.5.1`).** SysSim is calibrated and verified on local test servers and is ready for early-access evaluation with platform teams—not yet claimed as validated across arbitrary production stacks. On our own v1.3 unseen server it underpredicted outage errors by about half (3.88% vs 8.575%), which drove the stricter v1.4 error gate and Redis offline-timeout physics documented below. Real Docker and third-party stack accuracy are measured and reported separately.
+> **Early Access (`v1.6.0 candidate`).** SysSim is calibrated and verified on local test servers and is ready for early-access evaluation with platform teams—not yet claimed as validated across arbitrary production stacks. On our own v1.3 unseen server it underpredicted outage errors by about half (3.88% vs 8.575%), which drove the stricter v1.4 error gate and Redis offline-timeout physics documented below. Real Docker and third-party stack accuracy are measured and reported separately.
 
-# SysSim 1.5.1 accuracy report
+# SysSim 1.6.0 accuracy report
 
 ## Historical evidence through v1.3
 
@@ -553,4 +553,24 @@ gh run list --workflow release.yml --limit 3
 
 ### Witnessed Docker results for v1.5.1
 
-Pending Issues #2 and #3. <!-- v151-results -->
+Issue #2 was published as FAIL in commit 27b5d12. The earlier proposed A configuration has no public lock or score. The commands above are retained only as historical context.
+
+## 8 — v1.6.0 evidence and prospective procedure
+
+Earlier commands describe historical releases. Use [the v1.6 witness procedure](WITNESS_16.md) for new trials. The two original Docker results remain FAIL. [Issue 1](https://github.com/salione898909/syssim/issues/1) missed error rate by +12.255 pp. [Issue 2](https://github.com/salione898909/syssim/issues/2) passed that gate by 559.5 bps, with -4.405 pp error delta, +12.4% high p99, 650 vs 650 RPS and -6.1% overall outage p99. Its sole failing gate was success p99, 48.191 vs 32.679 ms (+47.5%). The 15.512 ms excess almost equals the old serial 15.518 ms cache estimate. go-redis v9.7.0 internal/pool/pool.go dialConn short-circuits after PoolSize dial errors. This is a plausible mechanism. Its effect on prediction accuracy awaits a new public trial.
+
+**No outage-load data** enters pre-lock calibration. In v1.6 the Go harness reads ten healthy forced misses at one per second for DB and Redis timings. While Redis is stopped only the dedicated Redis handler runs. It records the first stopped request (which may reuse a stale socket), warms with twice the configured pool size and measures 30 calls at concurrency ten. It subtracts the healthy Redis median from the median of the last 15 calls in start order, rounds to microseconds and floors at zero. Raw timings remain in docker_prelock_probe.json. This changes the acquisition procedure described in the frozen v14.1 document. Scoring bands and historical evidence remain unchanged. Public overrides of max_iops are prohibited.
+
+### Controlled connection cancellation
+
+Go 1.24.4, database/sql, lib/pq v1.10.9 and PostgreSQL 16.4 on loopback, trust authentication without TLS. The first UTC probe started 2026-12-23T01:54:30.203546346Z. See [60 timestamped records](../verification/pq_audit16.jsonl) and the [reproducer](../benchmarks/blind_test_stack/go_api/cmd/pq-audit/main.go). From go_api run `go run ./cmd/pq-audit` against a disposable local PostgreSQL server on port 55482. One open connection, 20 interleaved repetitions per condition, 15 ms context deadline, 100 ms pg_sleep. The queued case holds the only slot until the queued call returns.
+
+| Case | Median query µs | Median next PID lookup µs | PID changes |
+|---|---:|---:|---:|
+| SELECT 1 | 152 | 93 | 0/20 |
+| Queue timeout | 15,244 | 372.5 | 0/20 |
+| Mid-query cancellation | 17,045.5 | 2,770 | 20/20 |
+
+The waiting call returned context deadline exceeded. Mid-query cancellation returned a PostgreSQL cancellation error and left zero open connections. lib/pq conn_go18.go watchCancel (lines 102–139) sets cn.err to the context error, sends a separate cancel request and closes the original socket. The caller need not see literal driver.ErrBadConn. The next lookup includes reconnection, scheduling and query time. Its median exceeded the control by 2,677 µs. This experiment did not wait for normal sleep completion.
+
+Postgres nodes accept optional `pool_reconnect: 2677us` as an illustrative, environment-specific cost. Default zero preserves old results. A cancelled in-flight DB request discards one connection. Healthy idle slots are reused first. Replacing a discarded slot occupies it before SQL service. Queue expiry alone never discards. This approximation excludes cancel acknowledgement latency and detailed handshake scheduling. Neither prospective trial uses this measured value. Kutt and Go C remain unrun.

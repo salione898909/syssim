@@ -142,3 +142,18 @@ fn bulkhead15() {
         assert_eq!(r.retries > 0, retries > 0);
     }
 }
+
+#[test]
+fn reconnect_after_cancel() {
+    for d in ["fifo", "random"] {
+        let src = INF.replace("pool_max:", &format!("pool_discipline: {d} pool_max:"));
+        let base = fixture(&src);
+        let explicit = fixture(&src.replace("pool_max:", "pool_reconnect: 0us pool_max:"));
+        assert_eq!(base.binary().unwrap(), explicit.binary().unwrap());
+        let changed = fixture(&src.replace("pool_max:", "pool_reconnect: 2700us pool_max:"));
+        for i in [&base, &changed] {
+            assert_eq!(SysSimIr::from_binary(&i.binary().unwrap()).unwrap(), *i);
+        }
+        assert_ne!(measure(&base, 577).0, measure(&changed, 577).0);
+    }
+}

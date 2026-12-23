@@ -646,6 +646,7 @@ pub fn compile(
                         PostgresCluster {
                             primary_count: f.count("primary_count", 1, 1, 10000)?,
                             replica_count: f.count("replica_count", 1, 0, 10000)?,
+                            pool_reconnect_us: f.num("pool_reconnect", "us", 0)?,
                             pool_discipline: match f.0.remove("pool_discipline") {
                                 None => PoolDiscipline::Fifo,
                                 Some(t) => match t.v {

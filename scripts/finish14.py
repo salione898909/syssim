@@ -112,7 +112,7 @@ def finish(tmp,results,live,patch=False):
     if not patch:report(live)
     for file in ['README.md','docs/ACCURACY_REPORT.md']:assert Path(file).read_text().startswith('> **Early Access')
     g.run(sys.executable,'scripts/release_bundle.py')
-    version='1.5.1' if patch else '1.4.0-rc.1'
+    version='1.6.0' if patch else '1.4.0-rc.1'
     dist=Path('dist/syssim-v'+version)
     assert g.run(dist/'syssim','--version').strip()=='syssim-cli '+version
     assert (dist/'syssim.exe').read_bytes()[:2]==b'MZ'

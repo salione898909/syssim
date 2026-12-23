@@ -1,0 +1,32 @@
+services:
+  server:
+    build: "https://github.com/thedevs-network/kutt.git#d29825d2eed1db60df30443a092d3dcf3c551901"
+    ports: ["127.0.0.1:18316:3000"]
+    environment:
+      DB_CLIENT: pg
+      DB_NAME: kutt
+      DB_HOST: postgres
+      DB_USER: postgres
+      DB_PASSWORD: "${BENCH_DB_PASSWORD:?required}"
+      JWT_SECRET: "${BENCH_JWT:?required}"
+      DEFAULT_DOMAIN: "127.0.0.1:18316"
+      DISALLOW_ANONYMOUS_LINKS: "false"
+      REDIS_ENABLED: "true"
+      REDIS_HOST: redis
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+  postgres:
+    image: postgres:16.4-alpine
+    environment:
+      POSTGRES_DB: kutt
+      POSTGRES_PASSWORD: "${BENCH_DB_PASSWORD:?required}"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-d", "kutt"]
+      interval: 2s
+      timeout: 3s
+      retries: 40
+  redis:
+    image: redis:7.4-alpine

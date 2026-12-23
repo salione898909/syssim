@@ -93,9 +93,9 @@ def extra(tmp):
         sock.bind(('127.0.0.1',0))
         assert 'unreachable' in g.cli('live',*args(p),'--target-url',f'http://127.0.0.1:{sock.getsockname()[1]}/',want=2)
     g.say('Gate 32 | Bundle version and integrity')
-    assert '1.5.1' in g.cli('--version')
+    assert '1.6.0' in g.cli('--version')
     g.run('sha256sum','--version')
-    dest=Path('dist/syssim-v1.5.1')
+    dest=Path('dist/syssim-v1.6.0')
     for line in (dest/'SHA256SUMS.txt').read_text().splitlines():
         sha,name=line.split('  ',1)
         assert prev.prev.hashlib.sha256((dest/name).read_bytes()).hexdigest()==sha

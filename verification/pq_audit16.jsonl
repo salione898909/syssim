@@ -1,0 +1,60 @@
+{"after_pid":105,"before_pid":105,"case":"control","error":"","iteration":0,"next_select_us":491,"open_after_query":1,"query_us":362,"start":"2026-12-23T01:54:30.203546346Z"}
+{"after_pid":105,"before_pid":105,"case":"queued","error":"context deadline exceeded","iteration":0,"next_select_us":356,"open_after_query":1,"query_us":15259,"start":"2026-12-23T01:54:30.206460705Z"}
+{"after_pid":107,"before_pid":105,"case":"running","error":"pq: canceling statement due to user request","iteration":0,"next_select_us":2772,"open_after_query":0,"query_us":17229,"start":"2026-12-23T01:54:30.222222962Z"}
+{"after_pid":107,"before_pid":107,"case":"control","error":"","iteration":1,"next_select_us":66,"open_after_query":1,"query_us":92,"start":"2026-12-23T01:54:30.242413651Z"}
+{"after_pid":107,"before_pid":107,"case":"queued","error":"context deadline exceeded","iteration":1,"next_select_us":370,"open_after_query":1,"query_us":15223,"start":"2026-12-23T01:54:30.242801836Z"}
+{"after_pid":109,"before_pid":107,"case":"running","error":"pq: canceling statement due to user request","iteration":1,"next_select_us":2500,"open_after_query":0,"query_us":17232,"start":"2026-12-23T01:54:30.258607332Z"}
+{"after_pid":109,"before_pid":109,"case":"control","error":"","iteration":2,"next_select_us":47,"open_after_query":1,"query_us":92,"start":"2026-12-23T01:54:30.278447077Z"}
+{"after_pid":109,"before_pid":109,"case":"queued","error":"context deadline exceeded","iteration":2,"next_select_us":412,"open_after_query":1,"query_us":15313,"start":"2026-12-23T01:54:30.278675481Z"}
+{"after_pid":111,"before_pid":109,"case":"running","error":"pq: canceling statement due to user request","iteration":2,"next_select_us":2903,"open_after_query":0,"query_us":16675,"start":"2026-12-23T01:54:30.294521093Z"}
+{"after_pid":111,"before_pid":111,"case":"control","error":"","iteration":3,"next_select_us":103,"open_after_query":1,"query_us":147,"start":"2026-12-23T01:54:30.31425224Z"}
+{"after_pid":111,"before_pid":111,"case":"queued","error":"context deadline exceeded","iteration":3,"next_select_us":307,"open_after_query":1,"query_us":15240,"start":"2026-12-23T01:54:30.314570664Z"}
+{"after_pid":113,"before_pid":111,"case":"running","error":"pq: canceling statement due to user request","iteration":3,"next_select_us":2943,"open_after_query":0,"query_us":17197,"start":"2026-12-23T01:54:30.330357849Z"}
+{"after_pid":113,"before_pid":113,"case":"control","error":"","iteration":4,"next_select_us":109,"open_after_query":1,"query_us":466,"start":"2026-12-23T01:54:30.35095119Z"}
+{"after_pid":113,"before_pid":113,"case":"queued","error":"context deadline exceeded","iteration":4,"next_select_us":437,"open_after_query":1,"query_us":15486,"start":"2026-12-23T01:54:30.351648856Z"}
+{"after_pid":115,"before_pid":113,"case":"running","error":"pq: canceling statement due to user request","iteration":4,"next_select_us":3082,"open_after_query":0,"query_us":16882,"start":"2026-12-23T01:54:30.367716609Z"}
+{"after_pid":115,"before_pid":115,"case":"control","error":"","iteration":5,"next_select_us":110,"open_after_query":1,"query_us":212,"start":"2026-12-23T01:54:30.388082086Z"}
+{"after_pid":115,"before_pid":115,"case":"queued","error":"context deadline exceeded","iteration":5,"next_select_us":328,"open_after_query":1,"query_us":15209,"start":"2026-12-23T01:54:30.388463175Z"}
+{"after_pid":117,"before_pid":115,"case":"running","error":"pq: canceling statement due to user request","iteration":5,"next_select_us":2494,"open_after_query":0,"query_us":17033,"start":"2026-12-23T01:54:30.404153413Z"}
+{"after_pid":117,"before_pid":117,"case":"control","error":"","iteration":6,"next_select_us":94,"open_after_query":1,"query_us":132,"start":"2026-12-23T01:54:30.4238352Z"}
+{"after_pid":117,"before_pid":117,"case":"queued","error":"context deadline exceeded","iteration":6,"next_select_us":387,"open_after_query":1,"query_us":15264,"start":"2026-12-23T01:54:30.424121601Z"}
+{"after_pid":119,"before_pid":117,"case":"running","error":"pq: canceling statement due to user request","iteration":6,"next_select_us":2348,"open_after_query":0,"query_us":17341,"start":"2026-12-23T01:54:30.439911895Z"}
+{"after_pid":119,"before_pid":119,"case":"control","error":"","iteration":7,"next_select_us":71,"open_after_query":1,"query_us":172,"start":"2026-12-23T01:54:30.459721024Z"}
+{"after_pid":119,"before_pid":119,"case":"queued","error":"context deadline exceeded","iteration":7,"next_select_us":396,"open_after_query":1,"query_us":15222,"start":"2026-12-23T01:54:30.460012383Z"}
+{"after_pid":121,"before_pid":119,"case":"running","error":"pq: canceling statement due to user request","iteration":7,"next_select_us":2543,"open_after_query":0,"query_us":17083,"start":"2026-12-23T01:54:30.475917189Z"}
+{"after_pid":121,"before_pid":121,"case":"control","error":"","iteration":8,"next_select_us":100,"open_after_query":1,"query_us":136,"start":"2026-12-23T01:54:30.495692662Z"}
+{"after_pid":121,"before_pid":121,"case":"queued","error":"context deadline exceeded","iteration":8,"next_select_us":387,"open_after_query":1,"query_us":15246,"start":"2026-12-23T01:54:30.496004142Z"}
+{"after_pid":123,"before_pid":121,"case":"running","error":"pq: canceling statement due to user request","iteration":8,"next_select_us":2531,"open_after_query":0,"query_us":16967,"start":"2026-12-23T01:54:30.511801281Z"}
+{"after_pid":123,"before_pid":123,"case":"control","error":"","iteration":9,"next_select_us":85,"open_after_query":1,"query_us":121,"start":"2026-12-23T01:54:30.531508089Z"}
+{"after_pid":123,"before_pid":123,"case":"queued","error":"context deadline exceeded","iteration":9,"next_select_us":349,"open_after_query":1,"query_us":15222,"start":"2026-12-23T01:54:30.531791496Z"}
+{"after_pid":125,"before_pid":123,"case":"running","error":"pq: canceling statement due to user request","iteration":9,"next_select_us":2199,"open_after_query":0,"query_us":17158,"start":"2026-12-23T01:54:30.547556928Z"}
+{"after_pid":125,"before_pid":125,"case":"control","error":"","iteration":10,"next_select_us":63,"open_after_query":1,"query_us":67,"start":"2026-12-23T01:54:30.567068417Z"}
+{"after_pid":125,"before_pid":125,"case":"queued","error":"context deadline exceeded","iteration":10,"next_select_us":436,"open_after_query":1,"query_us":15246,"start":"2026-12-23T01:54:30.567244183Z"}
+{"after_pid":127,"before_pid":125,"case":"running","error":"pq: canceling statement due to user request","iteration":10,"next_select_us":2705,"open_after_query":0,"query_us":17007,"start":"2026-12-23T01:54:30.58312248Z"}
+{"after_pid":127,"before_pid":127,"case":"control","error":"","iteration":11,"next_select_us":58,"open_after_query":1,"query_us":130,"start":"2026-12-23T01:54:30.603057793Z"}
+{"after_pid":127,"before_pid":127,"case":"queued","error":"context deadline exceeded","iteration":11,"next_select_us":347,"open_after_query":1,"query_us":15233,"start":"2026-12-23T01:54:30.603298456Z"}
+{"after_pid":129,"before_pid":127,"case":"running","error":"pq: canceling statement due to user request","iteration":11,"next_select_us":3362,"open_after_query":0,"query_us":16936,"start":"2026-12-23T01:54:30.619069876Z"}
+{"after_pid":129,"before_pid":129,"case":"control","error":"","iteration":12,"next_select_us":162,"open_after_query":1,"query_us":903,"start":"2026-12-23T01:54:30.639623848Z"}
+{"after_pid":129,"before_pid":129,"case":"queued","error":"context deadline exceeded","iteration":12,"next_select_us":380,"open_after_query":1,"query_us":15315,"start":"2026-12-23T01:54:30.640788503Z"}
+{"after_pid":131,"before_pid":129,"case":"running","error":"pq: canceling statement due to user request","iteration":12,"next_select_us":3674,"open_after_query":0,"query_us":18793,"start":"2026-12-23T01:54:30.656679454Z"}
+{"after_pid":131,"before_pid":131,"case":"control","error":"","iteration":13,"next_select_us":92,"open_after_query":1,"query_us":169,"start":"2026-12-23T01:54:30.679363803Z"}
+{"after_pid":131,"before_pid":131,"case":"queued","error":"context deadline exceeded","iteration":13,"next_select_us":716,"open_after_query":1,"query_us":15243,"start":"2026-12-23T01:54:30.679767922Z"}
+{"after_pid":133,"before_pid":131,"case":"running","error":"pq: canceling statement due to user request","iteration":13,"next_select_us":2483,"open_after_query":0,"query_us":16769,"start":"2026-12-23T01:54:30.695925164Z"}
+{"after_pid":133,"before_pid":133,"case":"control","error":"","iteration":14,"next_select_us":102,"open_after_query":1,"query_us":293,"start":"2026-12-23T01:54:30.715348165Z"}
+{"after_pid":133,"before_pid":133,"case":"queued","error":"context deadline exceeded","iteration":14,"next_select_us":378,"open_after_query":1,"query_us":15214,"start":"2026-12-23T01:54:30.715825455Z"}
+{"after_pid":135,"before_pid":133,"case":"running","error":"pq: canceling statement due to user request","iteration":14,"next_select_us":3072,"open_after_query":0,"query_us":17058,"start":"2026-12-23T01:54:30.731543285Z"}
+{"after_pid":135,"before_pid":135,"case":"control","error":"","iteration":15,"next_select_us":90,"open_after_query":1,"query_us":97,"start":"2026-12-23T01:54:30.751873248Z"}
+{"after_pid":135,"before_pid":135,"case":"queued","error":"context deadline exceeded","iteration":15,"next_select_us":365,"open_after_query":1,"query_us":15330,"start":"2026-12-23T01:54:30.752153781Z"}
+{"after_pid":137,"before_pid":135,"case":"running","error":"pq: canceling statement due to user request","iteration":15,"next_select_us":3342,"open_after_query":0,"query_us":16730,"start":"2026-12-23T01:54:30.768234703Z"}
+{"after_pid":137,"before_pid":137,"case":"control","error":"","iteration":16,"next_select_us":115,"open_after_query":1,"query_us":942,"start":"2026-12-23T01:54:30.788445592Z"}
+{"after_pid":137,"before_pid":137,"case":"queued","error":"context deadline exceeded","iteration":16,"next_select_us":353,"open_after_query":1,"query_us":15215,"start":"2026-12-23T01:54:30.789606382Z"}
+{"after_pid":139,"before_pid":137,"case":"running","error":"pq: canceling statement due to user request","iteration":16,"next_select_us":2453,"open_after_query":0,"query_us":16705,"start":"2026-12-23T01:54:30.80537595Z"}
+{"after_pid":139,"before_pid":139,"case":"control","error":"","iteration":17,"next_select_us":58,"open_after_query":1,"query_us":119,"start":"2026-12-23T01:54:30.824673076Z"}
+{"after_pid":139,"before_pid":139,"case":"queued","error":"context deadline exceeded","iteration":17,"next_select_us":375,"open_after_query":1,"query_us":15245,"start":"2026-12-23T01:54:30.824895391Z"}
+{"after_pid":141,"before_pid":139,"case":"running","error":"pq: canceling statement due to user request","iteration":17,"next_select_us":2785,"open_after_query":0,"query_us":17689,"start":"2026-12-23T01:54:30.84066557Z"}
+{"after_pid":141,"before_pid":141,"case":"control","error":"","iteration":18,"next_select_us":80,"open_after_query":1,"query_us":157,"start":"2026-12-23T01:54:30.861295811Z"}
+{"after_pid":141,"before_pid":141,"case":"queued","error":"context deadline exceeded","iteration":18,"next_select_us":289,"open_after_query":1,"query_us":15215,"start":"2026-12-23T01:54:30.861607011Z"}
+{"after_pid":143,"before_pid":141,"case":"running","error":"pq: canceling statement due to user request","iteration":18,"next_select_us":7489,"open_after_query":0,"query_us":16878,"start":"2026-12-23T01:54:30.877287979Z"}
+{"after_pid":143,"before_pid":143,"case":"control","error":"","iteration":19,"next_select_us":247,"open_after_query":1,"query_us":161,"start":"2026-12-23T01:54:30.901823855Z"}
+{"after_pid":143,"before_pid":143,"case":"queued","error":"context deadline exceeded","iteration":19,"next_select_us":349,"open_after_query":1,"query_us":15259,"start":"2026-12-23T01:54:30.902399833Z"}
+{"after_pid":145,"before_pid":143,"case":"running","error":"pq: canceling statement due to user request","iteration":19,"next_select_us":2768,"open_after_query":0,"query_us":17193,"start":"2026-12-23T01:54:30.918173748Z"}

@@ -13,7 +13,7 @@ pub struct Options {
     pub op: String,
     #[arg(long)]
     target_url: String,
-    #[arg(long,default_value="blind",value_parser=["blind","retrospective"])]
+    #[arg(long,default_value="blind",value_parser=["blind","retrospective","UNWITNESSED_LOCAL_EXPERIMENT"])]
     run_kind: String,
     #[arg(long,default_value="v14.1",value_parser=["v14.1","v14","v13-audit"])]
     scoring_profile: String,
@@ -563,7 +563,14 @@ pub fn run(mut ir: SysSimIr, mut o: Options) -> Result<bool> {
         || o.rescore.is_some()
         || o.run_kind == "retrospective"
         || lock["run_kind"] == "retrospective";
-    let kind = if retrospective {
+    const LOCAL: &str = "UNWITNESSED_LOCAL_EXPERIMENT";
+    let local = lock["run_kind"] == LOCAL || o.run_kind == LOCAL;
+    if local && o.witness_url.is_some() {
+        return Err("Local experiments cannot be witnessed".into());
+    }
+    let kind = if local {
+        LOCAL
+    } else if retrospective {
         "retrospective"
     } else {
         "blind"
@@ -934,6 +941,9 @@ pub fn run(mut ir: SysSimIr, mut o: Options) -> Result<bool> {
     }
     for miss in &misses {
         md += &format!("\n- {miss}")
+    }
+    if local {
+        md = format!("# {LOCAL}\n\n{md}");
     }
     let report = json!({"scoring_profile":o.scoring_profile,"fault_via_ok":via,"run_kind":kind,"lock_provenance":{"witness_url":o.witness_url,"lock_sha256":digest,"locked_at_utc":lock["created_utc"],"commit_ref":commit},"outcome":outcome,"scoring_policy":policy(&o.scoring_profile),"retrospective":retrospective,"source_sha256":source_hash,"deadline_evidence":evidence,"lock_sha256":digest,"verified":true,"pass":pass,"valid":valid,"scores":scores,"live":trials[0],"trials":trials,"prediction":lock,"step_rps":step,"known_misses":misses});
     write(&o.json, &serde_json::to_vec_pretty(&report)?)?;

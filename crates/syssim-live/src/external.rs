@@ -162,9 +162,9 @@ fn predict(ir: &SysSimIr, storm: bool) -> Result<Prediction> {
 fn error(p: u64, o: u64) -> &'static str {
     match o {
         0 if p > 100 => "FAIL (OUT_OF_BAND)",
-        100.. if p == 0 => "FAIL (MISSED_OUTAGE)",
+        1.. if p == 0 => "FAIL (MISSED_OUTAGE)",
         100.. if p * 2 <= o => "FAIL (SEVERE_UNDERPREDICTION)",
-        100.. if p.abs_diff(o) > o.div_ceil(2).clamp(200, 1000) => "FAIL (OUT_OF_BAND)",
+        1.. if p.abs_diff(o) > o.div_ceil(2).clamp(200, 1000) => "FAIL (OUT_OF_BAND)",
         _ => "PASS",
     }
 }
@@ -182,10 +182,8 @@ fn evaluate(p: &Prediction, o: &Observed) -> (&'static str, serde_json::Value) {
     } else {
         latency(p.p99_us, o.p99_us)
     };
-    let tail = if p.p99_censored
-        && (p.ok_count < 100 || o.ok_count.unwrap_or(0) < 100 || o.ok_p99_us.is_none())
-    {
-        "INCONCLUSIVE"
+    let tail = if o.ok_p99_us.is_some() && (p.ok_count < 100 || o.ok_count.unwrap_or(0) < 100) {
+        "INSUFFICIENT_SUCCESSES"
     } else {
         latency(p.ok_p99_us, o.ok_p99_us)
     };
@@ -198,7 +196,10 @@ fn evaluate(p: &Prediction, o: &Observed) -> (&'static str, serde_json::Value) {
     let gates = [rate, overall, tail, recovery];
     let verdict = if gates.iter().any(|x| x.starts_with("FAIL")) {
         "FAIL"
-    } else if gates.contains(&"INCONCLUSIVE") || o.total_requests.is_none() || o.ok_count.is_none()
+    } else if (overall != "PASS" && tail != "PASS")
+        || gates.contains(&"INCONCLUSIVE")
+        || o.total_requests.is_none()
+        || o.ok_count.is_none()
     {
         "INCONCLUSIVE"
     } else {
@@ -251,7 +252,7 @@ fn score(path: &Path, observed: &Path, url: &str, out: &Path) -> Result<bool> {
     let l: Lock = serde_json::from_slice(&raw)?;
     if !l.consent_recorded
         || !safe(&l.alias)
-        || l.protocol != "v1.0"
+        || l.protocol != "v1.1"
         || l.scoring_spec != "v14.1"
         || l.protocol_sha256 != hash(PROTOCOL)
         || l.scoring_spec_sha256 != hash(SPEC)
@@ -339,7 +340,7 @@ pub fn run(cmd: Command) -> Result<bool> {
             let ir = syssim_lang::compile((&infra, &i), Some((&profile, &p)), Some((&op, &s)))?;
             let prediction = predict(&ir, event_type == "retry_storm")?;
             let l = Lock {
-                protocol: "v1.0".into(),
+                protocol: "v1.1".into(),
                 scoring_spec: "v14.1".into(),
                 protocol_sha256: hash(PROTOCOL),
                 scoring_spec_sha256: hash(SPEC),
@@ -400,5 +401,52 @@ fn external_boundaries() {
     assert_eq!(error(80, 200), "FAIL (SEVERE_UNDERPREDICTION)");
     assert_eq!(error(100, 200), "FAIL (SEVERE_UNDERPREDICTION)");
     assert_eq!(error(101, 200), "PASS");
-    assert_eq!(error(0, 99), "PASS");
+    assert_eq!(error(4632, 99), "FAIL (OUT_OF_BAND)");
+    assert_eq!(error(0, 99), "FAIL (MISSED_OUTAGE)");
+    assert_eq!(error(50, 99), "PASS");
+    assert_eq!(error(300, 99), "FAIL (OUT_OF_BAND)");
+    for o in 1..100 {
+        assert_eq!(error(0, o), "FAIL (MISSED_OUTAGE)");
+        assert_eq!(error(o + 200, o), "PASS");
+        assert_eq!(error(o + 201, o), "FAIL (OUT_OF_BAND)");
+    }
+}
+
+#[test]
+fn mandatory_latency() {
+    let mut p = Prediction {
+        total_requests: 10000,
+        error_count: 50,
+        error_bps: 50,
+        ok_count: 9950,
+        p50_us: 10,
+        p95_us: 20,
+        p99_us: 30,
+        p99_censored: false,
+        ok_p50_us: 10,
+        ok_p99_us: 25,
+        recovered: None,
+        db_busy_us: 0,
+        db_zombie_slot_us: 0,
+    };
+    let mut o = Observed {
+        total_requests: Some(10000),
+        error_bps: Some(99),
+        ok_count: Some(9901),
+        ..Default::default()
+    };
+    assert_eq!(evaluate(&p, &o).0, "INCONCLUSIVE");
+    p.error_bps = 4632;
+    assert_eq!(evaluate(&p, &o).0, "FAIL");
+    p.error_bps = 50;
+    o.ok_p99_us = Some(25);
+    assert_eq!(evaluate(&p, &o).0, "PASS");
+    p.ok_count = 99;
+    assert_eq!(evaluate(&p, &o).0, "INCONCLUSIVE");
+    o.p99_us = Some(30);
+    assert_eq!(evaluate(&p, &o).0, "PASS");
+    p.p99_censored = true;
+    assert_eq!(evaluate(&p, &o).0, "INCONCLUSIVE");
+    p.ok_count = 100;
+    assert_eq!(evaluate(&p, &o).0, "PASS");
 }

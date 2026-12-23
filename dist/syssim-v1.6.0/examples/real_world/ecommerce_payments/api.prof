@@ -1,0 +1,1 @@
+profile ecommerce_payments { endpoint /api { cpu_cost: 2ms  } }

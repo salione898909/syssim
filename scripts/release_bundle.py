@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parents[1]
 os.chdir(root)
 subprocess.run(['cargo','build','--release','--locked','-p','syssim-cli'],check=True)
 name = 'syssim.exe' if os.name=='nt' else 'syssim'
-dest = root/'dist/syssim-v1.5.1'
+dest = root/'dist/syssim-v1.6.0'
 dest.parent.mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
     stage = Path(tmp)/dest.name
@@ -22,6 +22,11 @@ with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
     for src in ('LICENSE','SECURITY.md','CONTRIBUTING.md','docs/EXTERNAL_TRIALS_LEDGER.md','docs/EXTERNAL_SCORING_PROTOCOL.md','docs/SCORING_SPEC_V14_1.md','docs/EXTERNAL_BLIND_TEST_TEMPLATE.md','docs/SCORING_SPEC_V14.md','docs/ACCURACY_REPORT.md','README.md','studio/index.html','install.sh','install.ps1'):
         (stage/src).parent.mkdir(exist_ok=True)
         shutil.copy2(src, stage/src)
+    from vsix import build
+    build(stage/'syssim.vsix')
+    for src in ('docs/CLI_REFERENCE.md','docs/LAUNCH_POSTS.md','packaging/homebrew/syssim.rb','docs/WITNESS_16.md'):
+        (stage/src).parent.mkdir(exist_ok=True,parents=True)
+        shutil.copy2(src,stage/src)
     lines=[]
     for path in sorted(stage.rglob('*')):
         if path.is_file():

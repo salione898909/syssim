@@ -148,6 +148,7 @@ pub enum $kind {
         #[serde(default)]
         pool_acquire_timeout_us: u64,
  $(#[$attr])* #[serde(default)] pool_discipline:PoolDiscipline,
+ $(#[$attr])* #[serde(default)] pool_reconnect_us:u64,
     },
     Queue {
         max_depth: u32,
@@ -270,6 +271,19 @@ record!(AssertionIr {
 });
 impl SysSimIr {
     pub fn binary(&self) -> bincode::Result<Vec<u8>> {
+        if self.nodes.iter().any(|n| {
+            matches!(
+                n.kind,
+                NodeKindIr::PostgresCluster {
+                    pool_reconnect_us: 1..,
+                    ..
+                }
+            )
+        }) {
+            let mut bytes = b"SS16".to_vec();
+            bincode::serialize_into(&mut bytes, self)?;
+            return Ok(bytes);
+        }
         if self.nodes.iter().any(|n| match n.kind {
             NodeKindIr::Service { max_in_flight, .. } => max_in_flight != 0,
             NodeKindIr::PostgresCluster {
@@ -278,7 +292,7 @@ impl SysSimIr {
             _ => false,
         }) {
             let mut bytes = b"SS15".to_vec();
-            bincode::serialize_into(&mut bytes, self)?;
+            bytes.extend(self.historical(15)?);
             Ok(bytes)
         } else {
             self.historical(14)
@@ -286,6 +300,9 @@ impl SysSimIr {
     }
     pub fn from_binary(b: &[u8]) -> bincode::Result<Self> {
         if let Some(data) = b.strip_prefix(b"SS15") {
+            return Self::read_old(data, 15);
+        }
+        if let Some(data) = b.strip_prefix(b"SS16") {
             return bincode::deserialize(data);
         }
         for version in [14, 13, 12] {
@@ -331,7 +348,15 @@ impl SysSimIr {
                 kind_bytes = bincode::serialize(&old)?;
             }
             if matches!(tag[0], 4 | 6) {
-                kind_bytes.extend([0; 4]);
+                if version == 15 {
+                    let field: u32 = bounded(&mut b)?;
+                    kind_bytes.extend(field.to_le_bytes());
+                } else {
+                    kind_bytes.extend([0; 4]);
+                }
+                if tag[0] == 6 {
+                    kind_bytes.extend([0; 8]);
+                }
             }
             let kind = bincode::deserialize(&kind_bytes)?;
             let (image, max_requests, usl_alpha, usl_beta) = bounded(&mut b)?;
@@ -453,6 +478,24 @@ impl SysSimIr {
         ))?;
         for n in &self.nodes {
             let mut node = bincode::serialize(n)?;
+            let mut end =
+                bincode::serialized_size(&(&n.engine, n.id, &n.name, n.host_id, &n.kind))? as usize;
+            if let NodeKindIr::PostgresCluster {
+                pool_reconnect_us, ..
+            } = n.kind
+            {
+                if pool_reconnect_us != 0 {
+                    return Err(Box::new(bincode::ErrorKind::Custom(
+                        "legacy model lacks reconnect".into(),
+                    )));
+                }
+                node.drain(end - 8..end);
+                end -= 8;
+            }
+            if version == 15 {
+                bytes.extend(node);
+                continue;
+            }
             match n.kind {
                 NodeKindIr::Service {
                     max_in_flight: 0, ..
@@ -461,9 +504,6 @@ impl SysSimIr {
                     pool_discipline: PoolDiscipline::Fifo,
                     ..
                 } => {
-                    let end =
-                        bincode::serialized_size(&(&n.engine, n.id, &n.name, n.host_id, &n.kind))?
-                            as usize;
                     node.drain(end - 4..end);
                 }
                 NodeKindIr::Service { .. } | NodeKindIr::PostgresCluster { .. } => {
@@ -506,7 +546,7 @@ impl SysSimIr {
                 }
                 let end = bincode::serialized_size(&(&n.engine, n.id, &n.name, n.host_id, &n.kind))?
                     as usize;
-                node.drain(end - 12..end - 4);
+                node.drain(end - 20..end - 12);
             }
             bytes.extend(node);
         }

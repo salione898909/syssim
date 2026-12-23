@@ -10,6 +10,28 @@ ROOT=HERE.parent.parent
 EXE='syssim.exe' if os.name=='nt' else 'syssim'
 from datetime import datetime, timezone
 import signal
+from concurrent.futures import ThreadPoolExecutor
+LOCAL='UNWITNESSED_LOCAL_EXPERIMENT'
+
+
+def burst(url):
+    def sample(_):
+        start=time.monotonic_ns()
+        with urllib.request.urlopen(url+'/probe-redis',timeout=3) as r:
+            r.read()
+            if r.headers['X-Cache-State']!='offline' or 'X-Db-Us' in r.headers:
+                raise RuntimeError('Expected cache-only offline response')
+            return dict(start_ns=start,redis_us=int(r.headers['X-Redis-Us']),pool_size=int(r.headers['X-Pool-Size']))
+    cold=sample(0)
+    size=cold['pool_size']
+    if not 1<=size<=2048:raise ValueError('Redis pool outside probe budget')
+    with ThreadPoolExecutor(max_workers=10) as pool:
+        # Drain pre-existing idle sockets, then cross the dial error threshold.
+        warm=list(pool.map(sample,range(2*size)))
+        rows=sorted(pool.map(sample,range(30)),key=lambda r:r['start_ns'])
+    return dict(cold_dial_us=cold['redis_us'],cold=cold,warmup=warm,stopped=rows,
+                concurrency=10,steady_state_redis_us=statistics.median(r['redis_us'] for r in rows[15:]))
+
 import sys
 import uuid
 
@@ -61,7 +83,7 @@ def audited(args, run):
         fingerprint=digest(lock)
     except OSError:
         fingerprint=None
-    entry=dict(attempt_id=attempt_id,attempt_number=n,report_stem=stem)
+    entry=dict(local_experiment=args.local_experiment,attempt_id=attempt_id,attempt_number=n,report_stem=stem)
     append_record(log,dict(**entry,event='START',started_utc=timestamp(),commit_ref=args.commit_ref,
                       witness_url=args.witness_url,lock_sha256=fingerprint,scoring_profile=args.scoring_profile))
     result=dict(**entry,event='FINISH',status='CRASHED',blind_test_verdict=None,db_stress_ok=None,
@@ -86,8 +108,8 @@ def audited(args, run):
     finally:
         result['finished_utc']=timestamp()
         append_record(log,result)
-        print('RETROSPECTIVE - NOT A BLIND PASS' if (args.pool_max,args.acquire_timeout_ms,args.redis_timeout_ms,args.high_rps)==(1,35,10,480) else 'Check public timestamp before claiming blind validation.')
-        print('OFFICIAL BLIND-TEST VERDICT:',result['blind_test_verdict'] or 'NOT_AVAILABLE')
+        print(LOCAL if args.local_experiment else 'RETROSPECTIVE - NOT A BLIND PASS' if (args.pool_max,args.acquire_timeout_ms,args.redis_timeout_ms,args.high_rps)==(1,35,10,480) else 'Check public timestamp before claiming blind validation.')
+        print(LOCAL if args.local_experiment else 'OFFICIAL BLIND-TEST VERDICT:',result['blind_test_verdict'] or 'NOT_AVAILABLE')
         print('COMPANION DB-STRESS CHECK (non-verdict):',{True:'OK',False:'NOT_STRESSED',None:'NOT_RUN'}[result['db_stress_ok']])
         print('COMPANION RETRY-STORM CHECK (non-verdict):',{True:'OK',False:'FAILED',None:'NOT_RUN'}[result['retry_storm_ok']])
 
@@ -155,7 +177,8 @@ def main():
     parser.add_argument('--commit-ref')
     parser.add_argument('--witness-url')
     parser.add_argument('--scoring-profile',default='v14.1')
-    parser.add_argument('--max-iops',type=int,help='Override healthy query throughput in the locked model. Repeat the override at score time.')
+    parser.add_argument('--local-experiment',action='store_true')
+    parser.add_argument('--max-iops',type=int,help='Local sensitivity only')
     parser.add_argument('--pool-max',type=int,default=1)
     parser.add_argument('--acquire-timeout-ms',type=int,default=35)
     parser.add_argument('--redis-timeout-ms',type=int,default=10)
@@ -164,6 +187,13 @@ def main():
     parser.add_argument('--model-in-flight',action='store_true',help='Use 8 workers and a 40-request admission cap. Default uses 40 legacy workers.')
     args,extra=parser.parse_known_args()
     def run(args,folder=None,stem=None,result=None,fingerprint=None):
+        if args.max_iops is not None and not args.local_experiment:
+            parser.error('--max-iops is forbidden in witnessed runs; pass --local-experiment for unwitnessed local sensitivity tests.')
+        if args.local_experiment:
+            if args.witness_url or args.commit_ref not in (None,'local_unlocked_timestamp'):
+                parser.error('Local experiments cannot carry a witness or public commit')
+            args.commit_ref='local_unlocked_timestamp'
+            print(LOCAL)
         if not (1<=args.pool_max<=64 and 1<=args.acquire_timeout_ms<=60000 and 1<=args.redis_timeout_ms<=60000 and 160<args.high_rps<900 and args.pool_discipline in ('fifo','random','lifo')):
             parser.error('Expected pool 1..64, positive timeouts <=60000 ms, 161..899 high RPS and fifo, random or lifo')
         if args.max_iops is not None and not 1<=args.max_iops<=4294967295:
@@ -198,7 +228,8 @@ def execute(parser,args,folder,stem,result,fingerprint):
     low=out/'low_cohorts.json'
     witness=out/'WITNESS_POST.md'
     def witness_text():
-        lines=[f'# SysSim {args.scoring_profile} prediction witness',f'- Run kind {kind}','',f'- scoring_spec_sha256 `{digest(spec)}`',
+        # Calibration has changed since the frozen scoring document.
+        lines=[f'# SysSim {args.scoring_profile} prediction witness','Scoring thresholds unchanged. Calibration now uses a stopped-cache burst on a Redis-only handler, with no outage-load data.',f'- Run kind {kind}','',f'- scoring_spec_sha256 `{digest(spec)}`',
                '','All `--phase score` attempts after this timestamp—including crashes, `INVALID`, and reruns—will be published in `attempt_log.jsonl`.','']
         for key,path in [('lock',lock),('infra',infra),('calibration',prof),('prelock_probe',probe),('low_cohorts',low),('stack_config',manifest)]:
             lines.append(f'- {key}_sha256 `{digest(path)}`')
@@ -208,7 +239,7 @@ def execute(parser,args,folder,stem,result,fingerprint):
     spec=ROOT/'docs'/('SCORING_SPEC_V14_1.md' if args.scoring_profile=='v14.1' else 'SCORING_SPEC_V14.md')
     if args.scoring_profile=='v14.1' and digest(spec)!='bf42916ac0ead0a674ffc11c60a191e2303b69ef5e4a0f41e80860f42fbbd103':
         raise SystemExit('Scoring specification changed')
-    kind='retrospective' if (args.pool_max,args.acquire_timeout_ms,args.redis_timeout_ms,args.high_rps)==(1,35,10,480) else 'blind'
+    kind=LOCAL if args.local_experiment else 'retrospective' if (args.pool_max,args.acquire_timeout_ms,args.redis_timeout_ms,args.high_rps) in ((1,35,10,480),(1,15,15,480)) else 'blind'
     cfg=dict(redis_client_timeout_ms=args.redis_timeout_ms,pool_max=args.pool_max,acquire_timeout_ms=args.acquire_timeout_ms,request_timeout_ms=50,workers=8,max_in_flight=40,max_retries=0,retry_budget_pct=100)
     def settings(delay,iops):
         return dict(files=files,config=cfg,max_iops_override=args.max_iops,measured_max_iops=iops,max_iops=args.max_iops or iops,prelock_probe_sha256=digest(probe),high_rps=args.high_rps,pool_discipline=args.pool_discipline,
@@ -218,7 +249,8 @@ def execute(parser,args,folder,stem,result,fingerprint):
     if args.phase=='score':
         if digest(lock)!=fingerprint or fingerprint!=side.read_text().strip():raise SystemExit('SHA-256 mismatch before launch')
         if not args.witness_url and args.commit_ref!='local_unlocked_timestamp':parser.error('Supply --witness-url for a public score')
-        if witness.read_text(encoding='utf8')!=witness_text():raise SystemExit('Witness inputs changed')
+        if args.local_experiment != (json.loads(manifest.read_bytes())['run_kind']==LOCAL):raise SystemExit('Cannot switch experiment mode')
+        if not args.local_experiment and witness.read_text(encoding='utf8')!=witness_text():raise SystemExit('Witness inputs changed')
         pred=json.loads(lock.read_bytes())
         if pred['scoring_policy']['spec_sha256']!=digest(spec):raise SystemExit('Scoring specification changed')
         if pred['profile_sha256']!=digest(prof):raise SystemExit('Profile differs from lock')
@@ -236,7 +268,7 @@ def execute(parser,args,folder,stem,result,fingerprint):
         with socket.socket() as sock:
             sock.bind(('127.0.0.1',0))
             port=sock.getsockname()[1]
-    binary=next((p for p in (ROOT/'dist/syssim-v1.5.1'/EXE,ROOT/EXE,ROOT/'target/release'/EXE,ROOT/'dist/syssim-v1.5.0'/EXE,ROOT/'dist/syssim-v1.4.1'/EXE) if p.is_file()),shutil.which('syssim'))
+    binary=os.getenv('SYSSIM_BIN') or next((p for p in (ROOT/'target/release'/EXE,ROOT/'dist/syssim-v1.6.0'/EXE,ROOT/EXE) if p.is_file()),shutil.which('syssim'))
     if not binary or not shutil.which('docker'):raise SystemExit('Install SysSim and Docker Compose v2')
     project='syssimblind'+hashlib.sha256(str(out).encode()).hexdigest()[:12]
     env={**os.environ,'DB_POOL_MAX':str(args.pool_max),'REDIS_CLIENT_TIMEOUT_MS':str(args.redis_timeout_ms),'MAX_RETRIES':'0','RETRY_BUDGET_PCT':'100','DB_POOL_ACQUIRE_TIMEOUT_MS':str(args.acquire_timeout_ms),'BLIND_DB_PASSWORD':secrets.token_hex(20)}
@@ -294,19 +326,20 @@ def execute(parser,args,folder,stem,result,fingerprint):
             iops=measured['measured_max_iops']
             try:
                 compose('stop','-t','1','redis')
-                stopped=samples('offline')
+                offline=burst(url)
             finally:
                 compose('start','redis')
                 ready()
             def median(rows):return statistics.median(x['redis_us'] for x in rows)
-            delay=max(0,round(median(stopped)-median(healthy)))
-            probe.write_text(json.dumps(dict(healthy_miss=healthy,stopped=stopped,measured_redis_offline_overhead_ms=delay/1000,**measured),indent=2))
+            delay=max(0,round(offline['steady_state_redis_us']-median(healthy)))
+            probe.write_text(json.dumps(dict(run_kind=kind,healthy_miss=healthy,**offline,measured_redis_offline_overhead_ms=delay/1000,**measured),indent=2))
             infra.write_text(render_stack(args,delay,iops))
             manifest.write_text(json.dumps(settings(delay,iops),indent=2))
             subprocess.run([*cmd,'--from-low',low,'--profile',HERE/'stack.prof',HERE/'blind.op','--low-rps','80,120,160',
                             '--high-rps',str(args.high_rps),'--max-rps','900','--lock-only','--lock-out',lock,'--calibrated-prof',prof],check=True)
             if digest(lock)!=side.read_text().strip():raise RuntimeError('Commitment mismatch')
             if json.loads(lock.read_bytes())['scoring_policy']['spec_sha256']!=digest(spec):raise RuntimeError('Scorer does not match specification')
+            if args.local_experiment:return 0
             witness.write_text(witness_text(),encoding='utf8')
             print(witness.read_text(encoding='utf8'),flush=True)
             print('SHA-256',digest(lock),flush=True)
@@ -327,6 +360,7 @@ def execute(parser,args,folder,stem,result,fingerprint):
                 if score not in (0,1):raise SystemExit(score if score>0 else 1)
                 report=record_verdict(out/(stem+'.json'),score,result,fingerprint,args.scoring_profile)
             finally: server.shutdown()
+        if args.local_experiment:return score
         companions(report,binary,url,folder,result)
         return score
     finally:

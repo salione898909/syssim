@@ -7,9 +7,10 @@ if [[ -n ${SYSSIM_VERSION:-} ]]; then
 fi
 case "$(uname -s)-$(uname -m)" in
     Linux-x86_64) asset=syssim-linux-x86_64.tar.gz ;;
-    Darwin-arm64) asset=syssim-macos-arm64.tar.gz ;;
+    Linux-aarch64|Linux-arm64) asset=syssim-linux-aarch64.tar.gz ;;
+    Darwin-arm64) asset=syssim-macos-aarch64.tar.gz ;;
     Darwin-x86_64) asset=syssim-macos-x86_64.tar.gz ;;
-    *) echo 'Supported systems are Linux x86_64 and macOS arm64 or x86_64' >&2; exit 1 ;;
+    *) echo 'Supported systems are Linux x86_64 or aarch64 and macOS arm64 or x86_64' >&2; exit 1 ;;
 esac
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT

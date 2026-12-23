@@ -1,0 +1,23 @@
+{
+  "address": "uVFxnH",
+  "containers": {
+    "server": "b26febf22b090bd5cee028b3c575e7a1f2921b96a7661bf56a0c06bf7e443914",
+    "redis": "993195164c2ed95078492e25f08668e88138478816232d4d0736ca8ee48400a0",
+    "postgres": "39417f78b803a70e3f8a4d81bd8bb6863921c87be347cacea55f1d42201677dc"
+  },
+  "query": "SELECT links.*,domains.address FROM links LEFT JOIN domains ON links.domain_id=domains.id WHERE links.address='uVFxnH' AND links.domain_id IS NULL LIMIT 1;\n",
+  "warmup_ms": 4.11,
+  "samples_ms": [
+    0.392,
+    0.291,
+    0.27,
+    0.311,
+    0.225,
+    0.267,
+    0.276,
+    0.265,
+    0.257,
+    0.216
+  ],
+  "iops": 3724
+}

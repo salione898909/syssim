@@ -183,6 +183,7 @@ struct Node {
     down: u64,
     in_flight: u32,
     workers: u32,
+    discarded: u32,
     keys: u64,
     second: u64,
     count: u64,
@@ -451,6 +452,7 @@ fn memory(ir: &SysSimIr, h: usize, m: &mut Memory, nodes: &mut [Node], t: u64) -
             v.base = 0;
             v.in_flight = 0;
             v.workers = 0;
+            v.discarded = 0;
             v.keys = 0;
             v.wal = 0;
             v.lanes.fill(0);
@@ -1009,6 +1011,17 @@ pub fn run_observed(
             let n = &mut nodes[i];
             let h = ir.nodes[i].host_id as usize;
             if gen == n.generation {
+                if action == FAIL
+                    && matches!(
+                        ir.nodes[i].kind,
+                        PostgresCluster {
+                            pool_reconnect_us: 1..,
+                            ..
+                        }
+                    )
+                {
+                    n.discarded += 1;
+                }
                 n.workers = n.workers.saturating_sub(1);
                 let bytes = n.rss.saturating_sub(CONNECTION);
                 size(n, &mut out.hosts[h], bytes);
@@ -1459,6 +1472,7 @@ pub fn run_observed(
                     PostgresCluster {
                         pool_max,
                         pool_acquire_timeout_us,
+                        pool_reconnect_us,
                         primary_count,
                         replica_count,
                         max_iops,
@@ -1510,7 +1524,16 @@ pub fn run_observed(
                                     live(&active, t, key, primary_count + replica_count) as usize;
                                 let primary = active.min(primary_count as usize);
                                 let replica = read_from_replicas && active > primary;
-                                let mut end = t;
+                                // Reuse healthy connections first. A replacement occupies a pool slot
+                                // but no SQL lane until the connection is ready.
+                                let ready = if n.workers > pool_max - n.discarded {
+                                    n.discarded -= 1;
+                                    emit!(r, id, t, key, "reconnect", None);
+                                    t.saturating_add(pool_reconnect_us)
+                                } else {
+                                    t
+                                };
+                                let mut end = ready;
                                 for (range, ops) in [
                                     (0..primary, writes + if replica { 0 } else { reads }),
                                     (primary..active, if replica { reads } else { 0 }),
@@ -1525,7 +1548,7 @@ pub fn run_observed(
                                             .saturating_mul(
                                                 1 + chance(&mut rng, lock_contention_bps) as u64,
                                             );
-                                    let finish = n.lanes[lane].max(t).saturating_add(work);
+                                    let finish = n.lanes[lane].max(ready).saturating_add(work);
                                     n.lanes[lane] = n.lanes[lane].max(finish.min(r.deadline));
                                     end = end.max(finish)
                                 }

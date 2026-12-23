@@ -1,0 +1,2221 @@
+{
+  "run_kind": "blind",
+  "healthy_miss": [
+    {
+      "redis_us": 245,
+      "http_us": 18105,
+      "db_us": 4537
+    },
+    {
+      "redis_us": 237,
+      "http_us": 18014,
+      "db_us": 4587
+    },
+    {
+      "redis_us": 288,
+      "http_us": 17908,
+      "db_us": 4545
+    },
+    {
+      "redis_us": 283,
+      "http_us": 18122,
+      "db_us": 4666
+    },
+    {
+      "redis_us": 255,
+      "http_us": 18029,
+      "db_us": 4590
+    },
+    {
+      "redis_us": 208,
+      "http_us": 16808,
+      "db_us": 3543
+    },
+    {
+      "redis_us": 218,
+      "http_us": 17757,
+      "db_us": 4490
+    },
+    {
+      "redis_us": 207,
+      "http_us": 17696,
+      "db_us": 4484
+    },
+    {
+      "redis_us": 230,
+      "http_us": 18053,
+      "db_us": 4611
+    },
+    {
+      "redis_us": 227,
+      "http_us": 17764,
+      "db_us": 4512
+    }
+  ],
+  "cold_dial_us": 13151,
+  "cold": {
+    "start_ns": 59482269192398,
+    "redis_us": 13151,
+    "pool_size": 200
+  },
+  "warmup": [
+    {
+      "start_ns": 59482283545942,
+      "redis_us": 12489,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482283829755,
+      "redis_us": 49345,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482284399180,
+      "redis_us": 25201,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482284792798,
+      "redis_us": 37024,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482285574533,
+      "redis_us": 61775,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482286185461,
+      "redis_us": 74171,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482286559877,
+      "redis_us": 83418,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482287277110,
+      "redis_us": 96172,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482287932439,
+      "redis_us": 121856,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482288426461,
+      "redis_us": 108891,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482298558516,
+      "redis_us": 127640,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482311378492,
+      "redis_us": 127940,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482324118764,
+      "redis_us": 128187,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482336900038,
+      "redis_us": 128186,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482349702012,
+      "redis_us": 128326,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482362469386,
+      "redis_us": 128584,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482375393466,
+      "redis_us": 127860,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482388314146,
+      "redis_us": 127367,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482401102120,
+      "redis_us": 127798,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482414141906,
+      "redis_us": 127458,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482427049885,
+      "redis_us": 127283,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482440149774,
+      "redis_us": 127382,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482453045953,
+      "redis_us": 127510,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482465917030,
+      "redis_us": 127761,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482478796109,
+      "redis_us": 127863,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482492020102,
+      "redis_us": 127196,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482504124246,
+      "redis_us": 128076,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482516447199,
+      "redis_us": 128530,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482529598190,
+      "redis_us": 128122,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482542404865,
+      "redis_us": 128067,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482555159737,
+      "redis_us": 128109,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482568397832,
+      "redis_us": 127784,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482581433817,
+      "redis_us": 127824,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482594526105,
+      "redis_us": 127455,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482607458686,
+      "redis_us": 127274,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482620124154,
+      "redis_us": 127083,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482633033934,
+      "redis_us": 127243,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482645731504,
+      "redis_us": 127301,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482658484877,
+      "redis_us": 127348,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482671232749,
+      "redis_us": 127234,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482684064825,
+      "redis_us": 127209,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482696948004,
+      "redis_us": 127223,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482710086094,
+      "redis_us": 126773,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482722773363,
+      "redis_us": 127169,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482735486334,
+      "redis_us": 127513,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482747986595,
+      "redis_us": 127068,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482761039781,
+      "redis_us": 127182,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482773845756,
+      "redis_us": 127069,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482786524526,
+      "redis_us": 127271,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482799309400,
+      "redis_us": 127219,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482812056172,
+      "redis_us": 127413,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482824899749,
+      "redis_us": 127300,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482837594519,
+      "redis_us": 127052,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482850687406,
+      "redis_us": 126731,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482863738492,
+      "redis_us": 119035,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482875769633,
+      "redis_us": 106261,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482888858920,
+      "redis_us": 126876,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482901629894,
+      "redis_us": 126691,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482914408167,
+      "redis_us": 126788,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482927323647,
+      "redis_us": 126794,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482940277329,
+      "redis_us": 126944,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482952966499,
+      "redis_us": 127013,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482965499361,
+      "redis_us": 127260,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482978193831,
+      "redis_us": 127396,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59482990796097,
+      "redis_us": 127469,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483003754479,
+      "redis_us": 127242,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483016405347,
+      "redis_us": 127628,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483029096017,
+      "redis_us": 127449,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483041962695,
+      "redis_us": 127595,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483054972779,
+      "redis_us": 127556,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483068086568,
+      "redis_us": 127221,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483080744736,
+      "redis_us": 127504,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483093598513,
+      "redis_us": 127223,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483106488592,
+      "redis_us": 127045,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483119010354,
+      "redis_us": 127357,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483131916433,
+      "redis_us": 127032,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483144982220,
+      "redis_us": 126725,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483157288473,
+      "redis_us": 127392,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483170422462,
+      "redis_us": 127041,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483183447247,
+      "redis_us": 126746,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483196118516,
+      "redis_us": 126824,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483208891890,
+      "redis_us": 127001,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483221614861,
+      "redis_us": 127058,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483234354133,
+      "redis_us": 127270,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483247096105,
+      "redis_us": 127281,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483259830177,
+      "redis_us": 127194,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483272611451,
+      "redis_us": 127252,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483285410425,
+      "redis_us": 127323,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483298213000,
+      "redis_us": 127340,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483311047076,
+      "redis_us": 127436,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483323727946,
+      "redis_us": 127461,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483336630325,
+      "redis_us": 127526,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483349400498,
+      "redis_us": 127746,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483362450384,
+      "redis_us": 126924,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483375068651,
+      "redis_us": 127164,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483387873826,
+      "redis_us": 127220,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483400787406,
+      "redis_us": 127127,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483413482176,
+      "redis_us": 127055,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483426426057,
+      "redis_us": 126900,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483439277534,
+      "redis_us": 126747,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483452084809,
+      "redis_us": 126735,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483465076092,
+      "redis_us": 126846,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483478028574,
+      "redis_us": 126573,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483490131617,
+      "redis_us": 127465,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483503060098,
+      "redis_us": 127249,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483515824671,
+      "redis_us": 127574,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483528597844,
+      "redis_us": 127572,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483541364517,
+      "redis_us": 127654,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483553982284,
+      "redis_us": 127868,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483566786759,
+      "redis_us": 127873,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483579625435,
+      "redis_us": 127873,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483592691822,
+      "redis_us": 127560,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483605544099,
+      "redis_us": 127548,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483618378075,
+      "redis_us": 127641,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483631093946,
+      "redis_us": 127810,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483644132232,
+      "redis_us": 127950,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483656908405,
+      "redis_us": 128066,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483669768283,
+      "redis_us": 127675,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483682634360,
+      "redis_us": 114768,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483695410134,
+      "redis_us": 127869,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483708328314,
+      "redis_us": 127538,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483721042885,
+      "redis_us": 127563,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483733871461,
+      "redis_us": 127382,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483746844443,
+      "redis_us": 126718,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483759887329,
+      "redis_us": 127046,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483772967916,
+      "redis_us": 126796,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483786006902,
+      "redis_us": 126499,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483798398258,
+      "redis_us": 126888,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483811442544,
+      "redis_us": 126619,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483824426227,
+      "redis_us": 126353,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483836579572,
+      "redis_us": 127129,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483849405148,
+      "redis_us": 127326,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483862106719,
+      "redis_us": 127327,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483874868192,
+      "redis_us": 127295,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483887730769,
+      "redis_us": 127044,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483900560745,
+      "redis_us": 127080,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483913341619,
+      "redis_us": 127151,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483926144794,
+      "redis_us": 127208,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483939052573,
+      "redis_us": 127170,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483951676740,
+      "redis_us": 127328,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483964535518,
+      "redis_us": 127462,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483977494199,
+      "redis_us": 127364,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59483990179369,
+      "redis_us": 127800,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484002901140,
+      "redis_us": 127513,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484015598510,
+      "redis_us": 127121,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484028463088,
+      "redis_us": 126872,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484041308865,
+      "redis_us": 126530,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484054174042,
+      "redis_us": 126079,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484067026619,
+      "redis_us": 125623,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484079880797,
+      "redis_us": 124875,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484092937183,
+      "redis_us": 124433,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484105906065,
+      "redis_us": 124322,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484119048055,
+      "redis_us": 124211,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484131301605,
+      "redis_us": 124787,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484143810567,
+      "redis_us": 125147,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484156438034,
+      "redis_us": 125354,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484168733186,
+      "redis_us": 126123,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484181157249,
+      "redis_us": 126550,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484193466609,
+      "redis_us": 127057,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484205696766,
+      "redis_us": 127412,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484218187335,
+      "redis_us": 128523,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484231129225,
+      "redis_us": 127881,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484244203321,
+      "redis_us": 127384,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484257156811,
+      "redis_us": 126929,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484269876690,
+      "redis_us": 126565,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484282770577,
+      "redis_us": 126541,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484295720567,
+      "redis_us": 126643,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484308580053,
+      "redis_us": 126642,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484321410938,
+      "redis_us": 126712,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484334489034,
+      "redis_us": 126348,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484347580830,
+      "redis_us": 125806,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484360051498,
+      "redis_us": 126137,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484372537567,
+      "redis_us": 126201,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484384847928,
+      "redis_us": 126694,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484397212691,
+      "redis_us": 127573,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484410199082,
+      "redis_us": 127454,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484423126071,
+      "redis_us": 127494,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484435975957,
+      "redis_us": 127566,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484448824442,
+      "redis_us": 127207,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484461546222,
+      "redis_us": 126662,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484474218299,
+      "redis_us": 126999,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484486998081,
+      "redis_us": 126650,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484499775963,
+      "redis_us": 126670,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484512604648,
+      "redis_us": 127023,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484525591839,
+      "redis_us": 126828,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484538497327,
+      "redis_us": 126793,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484551403415,
+      "redis_us": 126738,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484564571915,
+      "redis_us": 126844,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484576814173,
+      "redis_us": 127110,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484588972226,
+      "redis_us": 127783,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484602144327,
+      "redis_us": 127389,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484614452887,
+      "redis_us": 128006,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484627498682,
+      "redis_us": 128071,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484640468472,
+      "redis_us": 128373,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484653297357,
+      "redis_us": 128749,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484666387653,
+      "redis_us": 128103,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484679186636,
+      "redis_us": 128536,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484692426039,
+      "redis_us": 128196,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484704871606,
+      "redis_us": 128763,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484717833197,
+      "redis_us": 127830,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484730610879,
+      "redis_us": 127438,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484743577670,
+      "redis_us": 126983,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484756543660,
+      "redis_us": 126249,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484769851266,
+      "redis_us": 125058,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484783183274,
+      "redis_us": 123922,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484795476234,
+      "redis_us": 124267,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484808764239,
+      "redis_us": 123903,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484821776932,
+      "redis_us": 124119,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484834815226,
+      "redis_us": 7,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484835556760,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484836154487,
+      "redis_us": 9,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484836733613,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484837217535,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484837734059,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484838180779,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484838652201,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484839246028,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484839770952,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484840256574,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484840860501,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484841357624,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484841825345,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484842225763,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484842613981,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484842968497,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484843311113,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484843662229,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484844038646,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484844486066,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484844864084,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484845281203,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484845660320,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484846119541,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484846690467,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484846835973,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484847562607,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484847748215,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484848423646,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484848552452,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484848974771,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484849199481,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484849759207,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484849875212,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484850329933,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484850593145,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484851099268,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484851231574,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484851736297,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484851884103,
+      "redis_us": 6,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484852530733,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484852716741,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484853345570,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484853475976,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484854010900,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484854116905,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484854498023,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484854622428,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484855171853,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484855281158,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484855733279,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484855846084,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484856295104,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484856385709,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484856842629,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484856959435,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484857316851,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484857533961,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484857776772,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484858011383,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484858255794,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484858718015,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484859003528,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484859302041,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484859665458,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484860334388,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484860526397,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484860825811,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484861129825,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484861743553,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484861924161,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484862156271,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484862798101,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484862990009,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484863130916,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484863798446,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484864111160,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484864208765,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484864985600,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484865239312,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484865443721,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484865885041,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484866617075,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484866821084,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484867008092,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484867591419,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484867837730,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484868046640,
+      "redis_us": 9,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484868700770,
+      "redis_us": 10,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484868816875,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484868988483,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484869627712,
+      "redis_us": 0,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484869757618,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484869872123,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484870523753,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484870693260,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484870808166,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484871642304,
+      "redis_us": 11,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484871808611,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484872106525,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484872236831,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484873108070,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484873317580,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484873436085,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484874212821,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484874387329,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484874596038,
+      "redis_us": 11,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484875020857,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484875501579,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484876103707,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484876245913,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484877005448,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484877152155,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484877982092,
+      "redis_us": 6,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484878614521,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484878775028,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484879070242,
+      "redis_us": 6,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484879612467,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484880508407,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484880744818,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484880869424,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484881176938,
+      "redis_us": 8,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484882036977,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484882246987,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484882403694,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484882520499,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484883454242,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484883615549,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484883808458,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484884371983,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484885409531,
+      "redis_us": 7,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484885538437,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484885673843,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484885929354,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484886809794,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484887531927,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484887980148,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484888398467,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484888974193,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484889397412,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484889613722,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484889906036,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484890387557,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484891254197,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484891504308,
+      "redis_us": 7,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484892245642,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484892426550,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484893298990,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484893507400,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484894443742,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484894977167,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484895505491,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484895638297,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484896586640,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484897020760,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484897765594,
+      "redis_us": 13,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484897948102,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484898496127,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484898926646,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484899640779,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484900129401,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484900261607,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484901033342,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484901247552,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484901656671,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484902149793,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484903257044,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484903397950,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484903536256,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484903937275,
+      "redis_us": 1,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484904158085,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484904737711,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484905616751,
+      "redis_us": 6,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484905960467,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484906730402,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484906989514,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484907117320,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484907745448,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484908262372,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484908853999,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484909110910,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484909775641,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484909966549,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484910964695,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484911240307,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484912101347,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484912259654,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484912525166,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484913217697,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484913723621,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484914374250,
+      "redis_us": 2,
+      "pool_size": 200
+    }
+  ],
+  "stopped": [
+    {
+      "start_ns": 59484947530961,
+      "redis_us": 7,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484947786072,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484947998882,
+      "redis_us": 17,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484948210092,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484948383999,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484948589009,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484948826820,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484949051930,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484949438948,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484949803764,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484950115178,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484951289032,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484951567445,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484952586491,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484952986909,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484953385427,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484953693341,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484954096860,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484954988500,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484955209510,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484955577827,
+      "redis_us": 5,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484956305660,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484956681777,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484956981191,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484957219402,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484957870732,
+      "redis_us": 3,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484958025439,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484959623912,
+      "redis_us": 4,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484959891224,
+      "redis_us": 2,
+      "pool_size": 200
+    },
+    {
+      "start_ns": 59484960264541,
+      "redis_us": 2,
+      "pool_size": 200
+    }
+  ],
+  "concurrency": 10,
+  "steady_state_redis_us": 3,
+  "measured_redis_offline_overhead_ms": 0.0,
+  "measured_db_query_us": 4541,
+  "measured_db_query_ms": 4.541,
+  "measured_max_iops": 220
+}

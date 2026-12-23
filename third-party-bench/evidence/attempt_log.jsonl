@@ -1,0 +1,2 @@
+{"attempt_number": 1, "witness_url": "https://github.com/salione898909/syssim/issues/3", "commit_ref": "32a169bc406a590e0871275f4d54ea24f3cc1962", "event": "START", "started_utc": "2026-12-23T08:18:46.393710Z"}
+{"attempt_number": 1, "witness_url": "https://github.com/salione898909/syssim/issues/3", "commit_ref": "32a169bc406a590e0871275f4d54ea24f3cc1962", "event": "FINISH", "status": "CRASHED", "finished_utc": "2026-12-23T08:18:46.525618Z"}

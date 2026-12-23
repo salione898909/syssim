@@ -1,4 +1,4 @@
-﻿# External Single-Incident Scoring Protocol (`v1.0`)
+﻿# External Single-Incident Scoring Protocol (`v1.1`)
 
 This protocol governs how SysSim scores **external partner incidents and staging replays** where `syssim blind-test --target-url` cannot be pointed at a live loopback server. It requires **zero engine changes** and removes manual scoring discretion by fixing rules before any prediction is locked.
 
@@ -30,23 +30,18 @@ Post the SHA-256 of `external_lock.json`, the SHA-256 of this protocol file, and
 
 ## 4. Exact Scoring Rules (Aligned with `SCORING_SPEC_V14_1.md`)
 
-1. **Error-rate gate (mandatory, always evaluated):**
-   - Healthy baseline (`obs_err_bps == 0`): `pred_err_bps <= 100` (`1.0 pp`).
-   - Non-zero outage (`obs_err_bps >= 100`):
-     - `FAIL (MISSED_OUTAGE)` if `pred_err_bps == 0`.
-     - `FAIL (SEVERE_UNDERPREDICTION)` if `pred_err_bps * 2 <= obs_err_bps`.
-     - `FAIL (OUT_OF_BAND)` if `|pred_err_bps - obs_err_bps| > clamp(round(0.50 * obs_err_bps), 200, 1000)`.
-   - Otherwise `error_bps: PASS`.
-2. **Latency gate (evaluated when `ok_p99_us` or uncensored `p99_us` is available):**
-   - Absolute relative error `|pred - obs| / max(obs, 1) <= 0.25` (`25%`).
-   - If simulated overall `p99_us` is deadline-pinned (`p99_censored: true`), it earns **no latency credit** (`CENSORED`).
-   - When `p99_censored: true`, the incident may still pass if and only if `ok_p99_us` is supplied, `pred.ok_count >= 100`, `obs.ok_count >= 100`, `ok_p99_us` is within `25%`, and `error_bps` passes.
+1. **Error rate**. Let p be predicted bps and o be observed bps. Both must be integers from 0 through 10000.
+   - For o == 0, pass when p <= 100. Otherwise fail OUT_OF_BAND.
+   - For 1 <= o <= 99, p == 0 fails MISSED_OUTAGE. Positive p passes only when abs(p - o) <= 200. Otherwise fail OUT_OF_BAND.
+   - For o >= 100, reject p == 0 as MISSED_OUTAGE first. Reject 2 * p <= o as SEVERE_UNDERPREDICTION next. Otherwise fail OUT_OF_BAND if abs(p - o) > clamp(ceil(o / 2), 200, 1000).
+   - The small-outage rule is specific to external protocol v1.1. The frozen multi-trial specification is unchanged.
+2. **Mandatory latency evidence**. PASS requires at least one passing scored latency. Score overall p99 unless deadline-pinned (CENSORED). Score successful p99 only with at least 100 predicted and 100 observed successes. Each eligible supplied metric must satisfy abs(pred - obs) / max(obs, 1) <= 0.25. With neither eligible metric, including censored overall latency without a qualified successful tail, return INCONCLUSIVE unless another gate fails.
 3. **Metastability recovery gate (only when `event_type == "retry_storm"`):**
    - `PASS` if `pred.recovered == obs.recovered`; otherwise `FAIL (WRONG_RECOVERY_REGIME)`.
 4. **Precedence of Final Verdict:**
    1. Any `FAIL` gate -> **`FAIL`** (even if optional metrics are missing).
-   2. Any missing required metric, or `p99_censored: true` without qualifying `ok_p99_us` -> **`INCONCLUSIVE`**.
-   3. All required and supplied latency gates pass -> **`PASS`**.
+   2. Any missing required metric or no passing latency gate -> **`INCONCLUSIVE`**.
+   3. All required gates and at least one eligible latency gate pass -> **`PASS`**.
    - Single-trial verdicts must always carry the label **`(n = 1 external incident; not a multi-trial statistical bound)`**.
 
 ## 5. Publication & Withdrawal Ledger

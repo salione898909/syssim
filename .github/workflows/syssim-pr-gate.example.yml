@@ -1,0 +1,21 @@
+name: SysSim outage guard
+on:
+  pull_request:
+    paths: ['syssim/**']
+permissions:
+  contents: read
+jobs:
+  outage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install verified release
+        run: |
+          set -eo pipefail
+          curl -fsSL https://github.com/salione898909/syssim/releases/download/v1.6.0/install.sh | SYSSIM_VERSION=v1.6.0 bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - name: Enforce outage thresholds
+        working-directory: syssim
+        run: |
+          set -eo pipefail
+          syssim check stack.infra --prof traffic.prof --op outage.op --max-error-bps 100 --max-ok-p99-ms 50 --max-doomed-db-pct 10 --require-recovery --github-comment | tee -a "$GITHUB_STEP_SUMMARY"

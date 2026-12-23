@@ -1,5 +1,6 @@
 mod diagnosis;
 mod drift;
+mod launch;
 mod project;
 mod suite;
 use clap::Parser;
@@ -27,6 +28,11 @@ enum Catalog {
     about = "Compile infrastructure and simulate workloads with a deterministic microsecond clock"
 )]
 enum Cli {
+    /// Run the Docker harness from a SysSim source tree.
+    DockerAudit {
+        #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
+        args: Vec<String>,
+    },
     ExplainDrift(diagnosis::Args),
     ExternalTest {
         #[command(subcommand)]
@@ -46,8 +52,16 @@ enum Cli {
         json: Option<String>,
     },
     /// Create a complete starter project.
+    Doctor {
+        #[arg(default_value = ".")]
+        path: std::path::PathBuf,
+    },
     Init {
-        dir: std::path::PathBuf,
+        dir: Option<std::path::PathBuf>,
+        #[arg(long,conflicts_with="from_compose",value_parser=["go-redis-pg","node-pg-redis","py-sqlalchemy-redis","java-hikari-redis","minimal"])]
+        preset: Option<String>,
+        #[arg(long)]
+        from_compose: Option<std::path::PathBuf>,
         #[arg(long, value_enum, default_value = "api")]
         template: project::Template,
         #[arg(long)]
@@ -171,9 +185,13 @@ enum Cli {
         policy: Option<String>,
         base: String,
         candidate: String,
-        #[arg(long)]
+        #[arg(long, visible_alias = "prof")]
         profile: Option<String>,
-        op: String,
+        op: Option<String>,
+        #[arg(long = "op", conflicts_with = "op")]
+        scenario: Option<String>,
+        #[arg(long)]
+        html: Option<String>,
         #[arg(long)]
         md: Option<String>,
         #[arg(long)]
@@ -198,10 +216,14 @@ enum Cli {
     },
     /// Check references, units, bounds and routing.
     Check {
+        #[command(flatten)]
+        gates: launch::Gates,
+        #[arg(long = "op", conflicts_with = "op")]
+        scenario: Option<String>,
         #[arg(long)]
         policy: Option<String>,
         infra: String,
-        #[arg(long)]
+        #[arg(long, visible_alias = "prof")]
         profile: Option<String>,
         op: Option<String>,
     },
@@ -297,6 +319,22 @@ fn execute() -> ResultOf<bool> {
                 false
             }))
         }
+        Cli::DockerAudit { args } => {
+            let exe = std::env::current_exe()?;
+            let script = exe
+                .ancestors()
+                .skip(1)
+                .map(|p| p.join("benchmarks/blind_test_stack/run_docker_blind_test.py"))
+                .find(|p| p.is_file())
+                .ok_or("Run docker-audit with the binary inside the SysSim source tree")?;
+            let status =
+                std::process::Command::new(if cfg!(windows) { "python" } else { "python3" })
+                    .arg(script)
+                    .args(args)
+                    .env("SYSSIM_BIN", exe)
+                    .status()?;
+            std::process::exit(status.code().unwrap_or(2))
+        }
         Cli::BlindTest(args) => {
             let ir = load(
                 args.infra.clone(),
@@ -346,11 +384,28 @@ fn execute() -> ResultOf<bool> {
                 }
             }
         },
+        Cli::Doctor { path } => return launch::doctor(path),
         Cli::Init {
             dir,
+            preset,
+            from_compose,
             template,
             force,
-        } => project::init(dir, template, force)?,
+        } => {
+            if preset.is_some() || from_compose.is_some() {
+                launch::init(
+                    dir.unwrap_or_else(|| "syssim".into()),
+                    preset.as_deref().unwrap_or("minimal"),
+                    from_compose,
+                )?
+            } else {
+                project::init(
+                    dir.ok_or("provide DIR, --preset or --from-compose")?,
+                    template,
+                    force,
+                )?
+            }
+        }
         Cli::Fmt { paths, check } => return project::fmt(paths, check),
         Cli::Lsp => syssim_lsp::serve(std::io::stdin().lock(), std::io::stdout().lock())?,
         Cli::Capacity {
@@ -540,6 +595,8 @@ fn execute() -> ResultOf<bool> {
             }
         }
         Cli::Diff {
+            scenario,
+            html,
             recovery,
             policy,
             base,
@@ -549,7 +606,30 @@ fn execute() -> ResultOf<bool> {
             md,
             json,
         } => {
-            let a = load(base, profile.clone(), Some(op.clone()))?;
+            let modern = html.is_some()
+                || scenario.is_some()
+                || op.is_none()
+                || (policy.is_none() && !recovery.metastable && md.is_none() && json.is_none());
+            let sibling = |name: &str| {
+                std::path::Path::new(&base)
+                    .with_file_name(name)
+                    .to_string_lossy()
+                    .into_owned()
+            };
+            let profile = profile.or_else(|| {
+                (op.is_none() && std::path::Path::new(&sibling("traffic.prof")).exists())
+                    .then(|| sibling("traffic.prof"))
+            });
+            let op = op.or(scenario).unwrap_or_else(|| sibling("outage.op"));
+            let a = load(base.clone(), profile.clone(), Some(op.clone()))?;
+            if modern && !recovery.metastable && policy.is_none() && md.is_none() && json.is_none()
+            {
+                let b = load(candidate.clone(), profile, Some(op))?;
+                return launch::diff(&a, &b, &base, &candidate, html);
+            }
+            if html.is_some() {
+                return Err("--html requires standalone diff".into());
+            }
             let b = load(candidate, profile, Some(op))?;
             if recovery.metastable {
                 return recovery.check(&b, Some(&a), md, json);
@@ -630,12 +710,21 @@ fn execute() -> ResultOf<bool> {
             fs::write(out, f.profile(&node))?
         }
         Cli::Check {
+            scenario,
+            gates,
             policy,
             infra,
             profile,
             op,
         } => {
-            let i = load(infra, profile, op)?;
+            let guard = scenario.is_some() || gates.active();
+            let i = load(infra, profile, op.or(scenario))?;
+            if guard {
+                if policy.is_some() {
+                    return Err("Run legacy --policy separately".into());
+                }
+                return gates.check(&i);
+            }
             if policy.is_some() {
                 let p = policy::Policy::read(policy)?;
                 let mut errors = p.nodes(&i);
@@ -808,6 +897,14 @@ fn execute() -> ResultOf<bool> {
     Ok(true)
 }
 fn main() -> ExitCode {
+    if std::env::args_os()
+        .nth(1)
+        .is_some_and(|x| x == "blind-test")
+        && std::env::args_os().any(|x| x.to_string_lossy().split('=').next() == Some("--max-iops"))
+    {
+        eprintln!("--max-iops is forbidden in witnessed runs; pass --local-experiment for unwitnessed local sensitivity tests. Use docker-audit for overrides.");
+        return ExitCode::from(2);
+    }
     match execute() {
         Ok(true) => ExitCode::SUCCESS,
         Ok(false) => ExitCode::FAILURE,

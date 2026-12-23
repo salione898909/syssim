@@ -29,7 +29,7 @@ class AuditTest(unittest.TestCase):
         self.enterContext(patch.object(harness.shutil,'which',return_value='mock'))
         self.enterContext(patch.object(harness.time,'sleep'))
         self.enterContext(patch.object(harness,'ThreadingHTTPServer'))
-        self.enterContext(patch.object(harness.threading,'Thread'))
+        self.enterContext(patch.object(harness,'threading'))
         self.enterContext(patch.object(harness.urllib.request,'urlopen',side_effect=self.request))
         self.enterContext(patch.object(harness.subprocess,'run',side_effect=self.command))
         self.enterContext(patch.object(harness.subprocess,'call',side_effect=self.command))
@@ -46,6 +46,7 @@ class AuditTest(unittest.TestCase):
         self.phase=phase
         self.output=io.StringIO()
         argv=['runner','--phase',phase,'--out',str(self.out),'--commit-ref','test-only','--witness-url','https://example.invalid/test',*extra]
+        if '--local-experiment' in extra:argv=argv[:5]+list(extra)
         with patch.object(sys,'argv',argv),contextlib.redirect_stdout(self.output),contextlib.redirect_stderr(self.output):
             return harness.main()
 
@@ -60,7 +61,10 @@ class AuditTest(unittest.TestCase):
         else:
             resp.read.return_value=b'ready'
             resp.headers={'X-Cache-State':'offline' if self.offline else 'miss','X-Redis-Us':'10200' if self.offline else '200'}
-            resp.headers['X-Db-Us']='9000' if self.offline else '5451'
+            if self.offline:
+                self.assertTrue(url.endswith('/probe-redis'))
+                resp.headers['X-Pool-Size']='10'
+            else:resp.headers['X-Db-Us']='5451'
         return res
 
     def command(self,cmd,**kwargs):
@@ -154,11 +158,31 @@ class AuditTest(unittest.TestCase):
         self.log=self.out/'attempt_log.jsonl'
         self.override=222
         with self.assertRaises(SystemExit):self.invoke('lock','--max-iops','0')
-        self.assertEqual(self.invoke('lock','--max-iops','222'),0)
+        with self.assertRaises(SystemExit):self.invoke('lock','--max-iops','222')
+        self.assertIn('forbidden',self.output.getvalue())
+        self.assertEqual(self.invoke('lock','--local-experiment','--max-iops','222'),0)
+        self.assertFalse((self.out/'WITNESS_POST.md').exists())
         cfg=json.loads((self.out/'stack_config.json').read_bytes())
         self.assertEqual((cfg['measured_max_iops'],cfg['max_iops']),(183,222))
         with self.assertRaises(SystemExit):self.invoke('score')
-        self.assertEqual(self.invoke('score','--max-iops','222'),0)
+        self.assertEqual(self.invoke('score','--local-experiment','--max-iops','222'),0)
+
+    def test_cache_only_cold_and_fast_fail(self):
+        from types import SimpleNamespace
+        calls=[]
+        @contextlib.contextmanager
+        def request(url,timeout):
+            self.assertTrue(url.endswith('/probe-redis'))
+            calls.append(url)
+            yield SimpleNamespace(read=lambda:b'',headers={
+                'X-Cache-State':'offline','X-Pool-Size':'10',
+                'X-Redis-Us':'15518' if len(calls)<=21 else '7'})
+        with patch.object(harness.urllib.request,'urlopen',side_effect=request):
+            data=harness.burst('http://127.0.0.1:1')
+        self.assertEqual(len(calls),51)
+        self.assertEqual(data['cold_dial_us'],15518)
+        self.assertEqual(data['steady_state_redis_us'],7)
+        self.assertEqual(len(data['stopped']),30)
 
     def test_v15_parameters(self):
         for name,value in [('pool-max','0'),('pool-max','65'),('acquire-timeout-ms','-1'),('redis-timeout-ms','0'),('pool-discipline','bogus'),('high-rps','900')]:

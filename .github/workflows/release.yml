@@ -17,12 +17,15 @@ jobs:
           - os: ubuntu-latest
             target: x86_64-unknown-linux-gnu
             asset: syssim-linux-x86_64.tar.gz
+          - os: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            asset: syssim-linux-aarch64.tar.gz
           - os: windows-latest
             target: x86_64-pc-windows-msvc
             asset: syssim-windows-x86_64.zip
           - os: macos-latest
             target: aarch64-apple-darwin
-            asset: syssim-macos-arm64.tar.gz
+            asset: syssim-macos-aarch64.tar.gz
           - os: macos-15-intel
             target: x86_64-apple-darwin
             asset: syssim-macos-x86_64.tar.gz
@@ -60,15 +63,29 @@ jobs:
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         with:
           pattern: binary-*
           merge-multiple: true
           path: release
+      - name: Stage offline assets
+        run: |
+          python3 scripts/vsix.py
+          cp syssim.vsix install.sh install.ps1 packaging/homebrew/syssim.rb release/
+          cp studio/index.html release/SysSim-Studio.html
       - name: Check complete set and hash archives
         working-directory: release
         run: |
-          sha256sum syssim-linux-x86_64.tar.gz syssim-windows-x86_64.zip syssim-macos-arm64.tar.gz syssim-macos-x86_64.tar.gz > SHA256SUMS.txt
+          sha256sum syssim-linux-x86_64.tar.gz syssim-windows-x86_64.zip syssim-macos-aarch64.tar.gz syssim-macos-x86_64.tar.gz syssim-linux-aarch64.tar.gz > SHA256SUMS.txt
+          for item in MAC_ARM:macos-aarch64 MAC_INTEL:macos-x86_64 LINUX_ARM:linux-aarch64 LINUX_INTEL:linux-x86_64; do
+            digest=$(sha256sum "syssim-${item#*:}.tar.gz" | cut -d' ' -f1)
+            sed -i "s/${item%:*}_SHA256/$digest/g" syssim.rb
+          done
+          sha256sum syssim.rb install.sh install.ps1 syssim.vsix SysSim-Studio.html >> SHA256SUMS.txt
+          cp SHA256SUMS.txt SHA256SUMS
           sha256sum -c SHA256SUMS.txt
           tar -xzf syssim-linux-x86_64.tar.gz syssim
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
@@ -85,4 +102,8 @@ jobs:
           files: |
             release/*.tar.gz
             release/*.zip
-            release/SHA256SUMS.txt
+            release/SHA256SUMS*
+            release/*.html
+            release/*.vsix
+            release/syssim.rb
+            release/install.*

@@ -1,4 +1,4 @@
- SYSSIM v1.5.1    /    shop    /    examples/multi_region/global_shop.infra                                             
+ SYSSIM v1.6.0    /    shop    /    examples/multi_region/global_shop.infra                                             
  [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map    
  + VERDICT & POLICY --------+ + LATENCY & ERRORS ---------+ + THROUGHPUT & HEALTH -----+ + MONTHLY COST --------------+ 
  | SLA: PASS     [ESTIMATE] | | p99: 28.02 ms             | | 1,000 RPS                | | $1,446.74                  | 
