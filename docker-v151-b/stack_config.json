@@ -1,0 +1,34 @@
+{
+  "files": {
+    "stack.infra": "46bc5bcdbd884bf7e4cc2013a5fd59341c9a7082ec7c3dfb11f96e7f036bf50a",
+    "stack.prof": "f3b3165da85d57696834cd89bfcf8d5a0a21a136a99c7d1ecef2279a1bf3c855",
+    "blind.op": "b554e45587a3554640066c76db37cc4814266d12e94c4052f0ad7563b7364627",
+    "go_api/main.go": "bc0fdfa7914a444fd4f30b9e95cf2d3c7bbb9fdacf5f58a5d30de71477d70aeb",
+    "go_api/go.mod": "69b04d914cffb43bf9d91344752d022cf0f3c5b5fcc8950c307157cabb8961ec",
+    "go_api/go.sum": "16edb1ec05c18256e2855a0afa664d03a9b99e8b377f5aa8672d35f9d0c6b3a0",
+    "go_api/Dockerfile": "06607ac634a550011c5a1f08c18e3d425d1db0434aabfdb1940cebb56eb42489",
+    "docker-compose.yml": "c362329c8556496f24fa327556b20ba92a4ff72eb56444f19ecdc21fcd50a015"
+  },
+  "config": {
+    "redis_client_timeout_ms": 15,
+    "pool_max": 1,
+    "acquire_timeout_ms": 15,
+    "request_timeout_ms": 50,
+    "workers": 8,
+    "max_in_flight": 40,
+    "max_retries": 0,
+    "retry_budget_pct": 100
+  },
+  "max_iops_override": null,
+  "measured_max_iops": 217,
+  "max_iops": 217,
+  "prelock_probe_sha256": "c7d6a232c8c6ced41db9a44ec53ebdd4f9d3776028726059fb85f52ae81f3078",
+  "high_rps": 480,
+  "pool_discipline": "random",
+  "model_in_flight": false,
+  "offline_latency_us": 15518,
+  "run_kind": "blind",
+  "scoring_profile": "v14.1",
+  "scoring_spec_sha256": "bf42916ac0ead0a674ffc11c60a191e2303b69ef5e4a0f41e80860f42fbbd103",
+  "infra_sha256": "58cb6938ea133ba31cc86a19204b9224dee21d0e80fa53d6f5e391498eeaad28"
+}
