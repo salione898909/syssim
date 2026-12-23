@@ -136,6 +136,7 @@ pub fn render(ir: &SysSimIr, target: &str) -> Result<(&'static str, String), Str
                     ("envoyproxy/envoy:v1.31-latest".into(), 8080, 1, 134217728)
                 }
                 Service {
+                    max_in_flight,
                     min_replicas,
                     replicas,
                     base_mem_bytes,
@@ -144,6 +145,9 @@ pub fn render(ir: &SysSimIr, target: &str) -> Result<(&'static str, String), Str
                     ..
                 } => {
                     env = json!({"UPSTREAM_TIMEOUT_MS":timeout_us.div_ceil(1000).to_string(),"MAX_RETRIES":max_retries.to_string()});
+                    if max_in_flight > 0 {
+                        env["MAX_IN_FLIGHT"] = json!(max_in_flight.to_string());
+                    }
                     if let Some(x) = min_replicas {
                         env["SYSSIM_MIN_REPLICAS"] = json!(x.to_string())
                     }
@@ -181,6 +185,7 @@ pub fn render(ir: &SysSimIr, target: &str) -> Result<(&'static str, String), Str
                 }
                 PostgresCluster {
                     pool_max,
+                    pool_discipline,
                     pool_acquire_timeout_us,
                     primary_count,
                     replica_count,
@@ -188,6 +193,7 @@ pub fn render(ir: &SysSimIr, target: &str) -> Result<(&'static str, String), Str
                 } => {
                     name = format!("{db}-{}", if role == 0 { "primary" } else { "replica" });
                     env = json!({"POOL_MAX":pool_max.to_string(),"WAL_SENDERS":(replica_count*2+2).max(10).to_string()});
+                    env["POOL_DISCIPLINE"] = json!(pool_discipline);
                     if pool_acquire_timeout_us > 0 {
                         env["POOL_ACQUIRE_TIMEOUT_MS"] =
                             json!(pool_acquire_timeout_us.div_ceil(1000).to_string())

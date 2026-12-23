@@ -1,0 +1,88 @@
+name: Release SysSim
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    uses: ./.github/workflows/ci.yml
+  build:
+    needs: verify
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            target: x86_64-unknown-linux-gnu
+            asset: syssim-linux-x86_64.tar.gz
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            asset: syssim-windows-x86_64.zip
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            asset: syssim-macos-arm64.tar.gz
+          - os: macos-15-intel
+            target: x86_64-apple-darwin
+            asset: syssim-macos-x86_64.tar.gz
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: '1.88.0'
+          targets: ${{ matrix.target }}
+      - run: cargo build --locked --release -p syssim-cli --target ${{ matrix.target }}
+      - name: Package native executable
+        shell: bash
+        run: |
+          mkdir package
+          cp LICENSE README.md package/
+          cp target/${{ matrix.target }}/release/syssim${{ runner.os == 'Windows' && '.exe' || '' }} package/
+          if [[ "$RUNNER_OS" == Windows ]]; then
+            package/syssim.exe --version
+            python -m zipfile -c ${{ matrix.asset }} package/syssim.exe package/LICENSE package/README.md
+          else
+            package/syssim --version
+            tar -czf ${{ matrix.asset }} -C package syssim LICENSE README.md
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: binary-${{ matrix.target }}
+          path: ${{ matrix.asset }}
+          if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: binary-*
+          merge-multiple: true
+          path: release
+      - name: Check complete set and hash archives
+        working-directory: release
+        run: |
+          sha256sum syssim-linux-x86_64.tar.gz syssim-windows-x86_64.zip syssim-macos-arm64.tar.gz syssim-macos-x86_64.tar.gz > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          tar -xzf syssim-linux-x86_64.tar.gz syssim
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            test "v$(./syssim --version | awk '{print $2}')" = "$GITHUB_REF_NAME"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-checksums
+          path: release/SHA256SUMS.txt
+      - uses: softprops/action-gh-release@v2
+        if: github.ref_type == 'tag'
+        with:
+          fail_on_unmatched_files: true
+          files: |
+            release/*.tar.gz
+            release/*.zip
+            release/SHA256SUMS.txt

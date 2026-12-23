@@ -1,0 +1,36 @@
+ SYSSIM v1.5.1    /    flash-sale    /    flash_sale                                                                    
+ [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map    
+                                                                                                                        
+ [ Logical Flow ]  [ Physical Machines ]  [ Protocols ]                                                                 
+                                                                                                                        
+ L0 EDGE / CLIENT                                                                + HOP INSPECTOR ---------------------+ 
+ L1 INGRESS / MESH [edge]                                                        | L1  edge                           | 
+ L2 SERVICES / AI  [orders]                                                      | Engine  gateway                    | 
+ L3 STREAMING      [events_queue]                                                | ubuntu / us-east-1                 | 
+ L4 DATA / CACHE   [cache] [db]                                                  | Mesh  none                         | 
+                                                                                 | Load 20%   Replicas 1              | 
+ WIRED HOPS   t=0s   [ ] replay   v view   arrows inspect                        | Pool 2%  Lag 0  VRAM 0GB           | 
+          edge --[>>>]--> orders         http          sync     +0.08ms          | Monthly USD 24.82                  | 
+        orders --[>>>]--> cache          redis         sync     +0.06ms          | In                                 | 
+        orders --[>>>]--> events_queue   queue         async    +1.00ms          | Out orders                         | 
+        orders --[>>>]--> db             postgres      onmiss   +0.10ms          | SYNC WATERFALL / model ms          | 
+                                                                                 | orders         +0.08  0.08         | 
+                                                                                 | cache          +0.06  0.14         | 
+                                                                                 | db             +0.10  0.24         | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 |                                    | 
+                                                                                 +------------------------------------+ 
+                                                                                                                        
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] [ Open ] [ Save Report ] [ Actions ] Ready                                     
+ Ctrl+P actions | 1-7 tabs | v view | arrows select | [ ] replay | ? Help | q Quit                                      

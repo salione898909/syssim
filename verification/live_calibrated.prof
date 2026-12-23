@@ -1,4 +1,4 @@
 profile calibrated {
-  usl orders { alpha: 0.000000000000 beta: 0.015753952315 r_squared: 0.99976719 }
+  usl orders { alpha: 0.000000000000 beta: 0.009870177140 r_squared: 0.99993309 }
   endpoint /api/order { cpu_cost: 350us ram_alloc: 65536B ram_leak_on_err: 0B payload_in: 512B payload_out: 256B redis_ops: 1 db_reads: 1 db_writes: 0 }
 }

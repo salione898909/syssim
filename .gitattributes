@@ -1,0 +1,11 @@
+# Do not convert byte commitments when a Windows host stages or checks out a run.
+/docker-evidence/** -text
+/docker-v15-*/** -text
+/docker-retrospective-v15/** -text
+/docs/SCORING_SPEC_*.md -text
+/docs/EXTERNAL_SCORING_PROTOCOL.md -text
+/dist/** -text
+/audit/** -text
+/verification/** -text
+/benchmarks/blind_test_stack/** -text
+/docker-v151-*/** -text

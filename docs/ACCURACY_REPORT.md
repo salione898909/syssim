@@ -1,6 +1,6 @@
-> **Early Access (`v1.4.1`).** SysSim is calibrated and verified on local test servers and is ready for early-access evaluation with platform teams—not yet claimed as validated across arbitrary production stacks. On our own v1.3 unseen server it underpredicted outage errors by about half (3.88% vs 8.575%), which drove the stricter v1.4 error gate and Redis offline-timeout physics documented below. Real Docker and third-party stack accuracy are measured and reported separately.
+> **Early Access (`v1.5.1`).** SysSim is calibrated and verified on local test servers and is ready for early-access evaluation with platform teams—not yet claimed as validated across arbitrary production stacks. On our own v1.3 unseen server it underpredicted outage errors by about half (3.88% vs 8.575%), which drove the stricter v1.4 error gate and Redis offline-timeout physics documented below. Real Docker and third-party stack accuracy are measured and reported separately.
 
-# SysSim 1.4.1 accuracy report
+# SysSim 1.5.1 accuracy report
 
 ## Historical evidence through v1.3
 
@@ -402,27 +402,155 @@ The saved A and B results above remain v14 evidence. Offline v14.1 comparisons a
 
 Publish `attempt_log.jsonl` verbatim with every report after posting the witness. Include crashes, aborted runs, timeouts, INVALID results, and reruns. A hard kill may leave just a start record. Retain it. The log is append-only by the harness, not externally immutable. Check the original host timestamp, revisions and digests independently.
 
-### Docker and external validation
+### Witnessed Docker test on v1.4.1
 
-DOCKER_DAEMON_UNAVAILABLE. No live Docker measurements were collected. Go vet, build, Compose configuration, CLI and model checks ran.
+**FAIL.** The [Issue #1 commitment](https://github.com/salione898909/syssim/issues/1) names [f01e38c](https://github.com/salione898909/syssim/commit/f01e38c86316c542544799497d1ff6ba40f60049). The [ten-trial evidence at a8ab8f6](https://github.com/salione898909/syssim/tree/a8ab8f6/docker-evidence) records lock time 2026-12-22T15:56:52Z and SHA-256 `eeb238282d5da74ad6b403200e5e44ea4de255ca64b47301ca878ee87c9a1a4d`. The source archive carries the original files under docker-evidence/. These are recorded measurements from the maintainer's Docker host.
 
-The Go API uses one DB connection, 35 ms acquisition, a 50 ms deadline and 10 ms Redis client timeouts by default. The harness calibrates online first. At 1 RPS it forces healthy misses and measures ten stopped-cache calls. It subtracts median Redis call durations, floors the difference at zero and rounds to microseconds. This excludes DB and application time. The harness writes the measured delay into the locked infrastructure copy. The report records supplied evidence links. It does not independently verify remote timestamps.
+| Metric | Locked | Measured median | Result |
+|---|---:|---:|---|
+| High p50 at 480 RPS | 12,783 us | 12,775 us | +0.063% |
+| High p99 | 18,287 us | 17,303 us | PASS +5.687% |
+| High error rate | 0% | 0% | PASS |
+| Capacity | 650 RPS | 650 RPS | PASS, zero spread |
+| Cache offline, overall p99 | 50,111 us | 51,759 us | CENSORED |
+| Cache offline, successful p99 | 49,695 us | 49,999 us | PASS -0.608% |
+| Cache offline, successful p50 | 49,279 us | 30,911 us | +59.422% |
+| Cache offline, errors | 74.44% | 62.185% | **FAIL +12.255 pp** |
 
-From a public checkout with a configured remote, use a fresh output directory.
+The ten outage error rates ranged from 6,159 to 6,298 bps. The worst miss was 12.850 pp. Successful responses numbered 534, 553, 546, 533, 537, 537, 548, 543, 553 and 547. The simulation predicted 368. The separate DB stress check passed. Four retries produced 99.91% collapse errors and the 10% retry budget restored 0.00% recovery errors.
 
-```sh
-runner=benchmarks/blind_test_stack/run_docker_blind_test.py
-python3 "$runner" --scoring-profile v14.1 --phase lock --out docker-evidence
-git add -- docker-evidence/
-git commit -m "Precommit Docker prediction" -- docker-evidence/
-git push
+Offline replay of the original lock reproduced all ten trials, scores and censoring decisions. The event trace in `verification/v15_fifo_trace.jsonl` accounts for 1,440 simulated outage requests. Of 1,072 failures, 266 expired in the queue and 806 held a connection at expiry. Those 806 had a median of only 2.083 ms left when admitted.
+
+The Go 1.24 API spends 12 ms in app work. The stopped Redis 7 probe measured 10.76 ms of additional delay, leaving about 27.2 ms for Postgres 16 under the 50 ms deadline. Both systems clamp a 35 ms acquisition wait to the remaining budget. FIFO admits old requests close to expiry. The simulation spent 1,801,029 of 3,014,605 busy DB microseconds (59.74%) on doomed requests. Its successful median was 49.28 ms versus 30.91 ms observed. Go [database/sql](https://github.com/golang/go/blob/go1.24.4/src/database/sql/sql.go) selects a waiter using TakeRandom(). The drift diagnostic identifies this scheduling mismatch. The comparison below tests how much it explains.
+
+## 7 — v1.5 pool_discipline & unseen Docker validation
+
+**RETROSPECTIVE — NOT A BLIND PASS.** The first three simulations vary only waiter selection. They use 1,440 offered requests in 3 seconds, seed 577, 480 RPS, one DB connection, 300 IOPS, measured offline delay, and the saved 12,509 us calibrated CPU cost and service-time variation. The original 40-worker approximation remains in place. The new optional admission cap is off. See verification/retrospective_v15.json in the source archive.
+
+| Discipline | Doomed / busy DB time (us) | Doomed share | Successful p50 | Successful p99 | Successes | Error rate |
+|---|---:|---:|---:|---:|---:|---:|
+| FIFO | 1,801,029 / 3,014,605 | 59.74% | 49.279 ms | 49.695 ms | 368 | 74.44% |
+| Random | 134,454 / 3,001,694 | 4.48% | 35.135 ms | 49.279 ms | 866 | 39.86% |
+| LIFO | 0 / 2,997,266 | 0.00% | 28.159 ms | 33.951 ms | 905 | 37.15% |
+| Random, 183 IOPS (retrospective) | 285,535 / 3,007,105 | 9.50% | 38.655 ms | 49.855 ms | 504 | 65.00% |
+| Go, observed median | unavailable | unavailable | 30.911 ms | 49.999 ms | 544.5 | 62.185% |
+
+**Random at 300 IOPS still fails the error gate.** It brings successful median latency closer, but underpredicts errors by 22.325 percentage points. That exceeds the frozen 10 pp limit. All four overall p99 predictions are CENSORED. The queue policy explains the simulated deadline pileup. The additional row below uses the healthy residual to investigate the throughput discrepancy. No parameter was fitted to outage results. A separate 12 ms CPU sensitivity test retains the calibrated dispersion. With exactly constant 12 ms service and zero dispersion, a diagnostic FIFO run produced only 24 successes and a 35.103 ms successful median, so the near-deadline median depends on variability.
+
+### v1.5.1 healthy DB timing
+
+**RETROSPECTIVE — NOT A BLIND PASS.** The original ten healthy misses have no SQL timer. Subtracting 12,000 us nominal application delay and 194.5 us median Redis time from 17,645.5 us median HTTP duration leaves 5,451 us. This residual includes HTTP, scheduling, connection acquisition and other overhead. It implies 183.45 IOPS, rounded to 183. The decision to revisit service time came after Issue #1. Only healthy pre-lock measurements supplied the numerical input.
+
+| Simulation | Predicted errors | Signed miss vs 62.185% | Error gate |
+|---|---:|---:|---|
+| v1.4.1 FIFO at 300 IOPS | 74.44% | +12.255 pp | FAIL |
+| v1.5.0 random at 300 IOPS | 39.86% | -22.325 pp | FAIL |
+| v1.5.1 random at 183 IOPS | 65.00% | +2.815 pp | Within band, retrospective |
+
+The new replay predicts 504 successes of 1,440. Successful p50 is 38,655 us and successful p99 is 49,855 us. Overall p99 remains CENSORED. The median success latency is about 25.1% high. See verification/retrospective_v151.json. The model engine and scoring thresholds are unchanged from v1.5.0.
+
+Each fresh lock uses ten healthy forced misses at 1 RPS. X-Db-Us measures QueryRowContext through Scan after acquiring the connection. The runner rounds the median to microseconds, divides 1,000,000 by that value and rounds to the nearest whole IOPS with a minimum of one. It records the measured value even with an explicit --max-iops override. A missing or nonpositive healthy timing stops the lock. The stopped Redis probe separately determines offline_latency. Both new configurations retain the legacy 40-worker approximation to isolate queue policy and query time.
+
+### Local audit repeatability
+
+The first v1.5.1 Gate 34 loopback run predicted 650 RPS and measured 550 RPS, outside the allowed 50 RPS step. It failed. A separate process with other work paused predicted and measured 650 RPS and passed under unchanged rules. The cause of the variation is unknown. The source archive includes the first commitment and report under verification/v151_gate34_attempt1/, the second under verification/, and both in verification/v151.log. These are local loopback observations, independent of Docker A and B.
+
+### Worldwide launch runbook
+
+The maintainer runs these commands on a dedicated Linux Docker host in a reviewed public checkout using Bash, Git, Docker Engine and an authenticated GitHub CLI. Keep the same shell for Steps 1 and 2. The container shares the host network and Docker socket, so only run trusted code. Confirm main is current and the release files are in the working tree. Review the staged diff before pushing.
+
+#### 1. Commit the audited candidate
+
+```bash
+set -euo pipefail
+git switch main
+git pull --ff-only origin main
+git diff --exit-code HEAD -- docker-evidence docs/SCORING_SPEC_V14_1.md
+git add -- .github .gitattributes Cargo.lock Cargo.toml crates scripts verification benchmarks/blind_test_stack docs README.md LICENSE CONTRIBUTING.md SECURITY.md install.sh install.ps1 editors studio verify_v*.py
+git add -f -- dist/syssim-v1.5.1
+git diff --cached --stat
+git commit -m "Prepare SysSim v1.5.1 with healthy DB timing and verified installers"
+git push origin main
+```
+
+#### 2. Lock both unseen configurations before either score
+
+Use empty output paths. Skip the old configuration entirely. The Docker CLI in the Ubuntu container controls the host daemon. The API binds to a random loopback port. The two parameter lists stay identical between phases.
+
+```bash
+repo=salione898909/syssim
+gh auth status
+test ! -e docker-v151-a
+test ! -e docker-v151-b
+docker build -t syssim-audit:151 - <<'DOCKERFILE'
+FROM ubuntu:24.04
+RUN apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends python3 docker.io docker-compose-v2 ca-certificates && rm -rf /var/lib/apt/lists/*
+DOCKERFILE
+runner() {
+  docker run --rm --network host --user "$(id -u):$(id -g)" \
+    --group-add "$(stat -c %g /var/run/docker.sock)" -e HOME=/tmp \
+    -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD:/work" -w /work \
+    syssim-audit:151 python3 benchmarks/blind_test_stack/run_docker_blind_test.py \
+    --scoring-profile v14.1 --high-rps 480 --pool-discipline random "$@"
+}
+test_a() { runner --out docker-v151-a --pool-max 2 --acquire-timeout-ms 35 --redis-timeout-ms 10 "$@"; }
+test_b() { runner --out docker-v151-b --pool-max 1 --acquire-timeout-ms 15 --redis-timeout-ms 15 "$@"; }
+test_a --phase lock
+test_b --phase lock
+git add -f -- docker-v151-a docker-v151-b
+git commit -m "Freeze both v1.5.1 Docker predictions before disclosure" -- docker-v151-a docker-v151-b
+git push origin main
 commit=$(git rev-parse HEAD)
+witness_a=$(gh issue create --repo "$repo" --title "SysSim v1.5.1 Docker A prediction" --body-file docker-v151-a/WITNESS_POST.md)
+witness_b=$(gh issue create --repo "$repo" --title "SysSim v1.5.1 Docker B prediction" --body-file docker-v151-b/WITNESS_POST.md)
+printf '%s\n' "$commit" "$witness_a" "$witness_b"
+gh issue view "$witness_a" --json body,createdAt,url
+gh issue view "$witness_b" --json body,createdAt,url
 ```
 
-Post docker-evidence/WITNESS_POST.md publicly as a GitHub issue comment or versioned Gist. Confirm the visible hashes, server time and edit history before measuring. Git author dates can be backdated and hosted text can be edited. Supply the actual permalink as WITNESS_URL.
+Issues #2 and #3 are expected. GitHub assigns the actual numbers. Use the returned permalinks. Before proceeding, check both public timestamps, unedited bodies and hashes against the pushed commit. If publication is interrupted, recover existing links instead of replacing locks or posts.
 
-```sh
-python3 "$runner" --scoring-profile v14.1 --phase score --out docker-evidence --commit-ref "$commit" --witness-url "${WITNESS_URL:?Set the published permalink}"
+```bash
+status_a=0
+status_b=0
+test_a --phase score --commit-ref "$commit" --witness-url "$witness_a" || status_a=$?
+test_b --phase score --commit-ref "$commit" --witness-url "$witness_b" || status_b=$?
+printf 'A exit %s, B exit %s\n' "$status_a" "$status_b"
+git add -f -- docker-v151-a docker-v151-b
+git commit -m "Preserve every v1.5.1 Docker attempt and result" -- docker-v151-a docker-v151-b
+git push origin main
+python3 scripts/publish_results151.py
+git diff -- docs/ACCURACY_REPORT.md
+git add -- docs/ACCURACY_REPORT.md
+git commit -m "Record both witnessed Docker outcomes" -- docs/ACCURACY_REPORT.md
+git push origin main
 ```
 
-DeathStarBench remains model-checked and simulated only. No independent production stack was measured. GC pauses, cold-cache warmup and kernel scheduler jitter remain unmodeled.
+Retain every attempt_log.jsonl entry, including interrupted runs. Inspect reports and companion checks separately. Investigate incomplete attempts before tagging. Review the README status against the published evidence.
+
+#### 3. Check Windows 10 in cmd.exe
+
+In the Windows checkout, verify checksums and confirm the title, printable borders, keyboard navigation and quit key. The bundled Windows GNU build and the native MSVC build produced by CI are separate binaries.
+
+```bat
+git switch main
+git pull --ff-only origin main
+powershell -NoProfile -Command "$d='dist/syssim-v1.5.1'; Get-Content ($d+'/SHA256SUMS.txt') | ForEach-Object { if ((Get-FileHash -Algorithm SHA256 -LiteralPath ($d+'/'+$_.Substring(66))).Hash -ne $_.Substring(0,64)) { throw 'Checksum mismatch' } }" && dist\syssim-v1.5.1\syssim.exe --version
+dist\syssim-v1.5.1\syssim.exe tui examples\api\cluster.infra --profile examples\api\api.prof examples\api\load.op
+```
+
+#### 4. Publish the verified tag
+
+After reviewing both public results, Windows verification and green CI, return to the main checkout. The tag workflow builds four native archives, checks SHA256SUMS.txt and publishes the assets. A manual workflow run from a branch builds artifacts without publishing.
+
+```bash
+git switch main
+git pull --ff-only origin main
+test -z "$(git status --porcelain)"
+git tag v1.5.1 && git push origin v1.5.1
+gh run list --workflow release.yml --limit 3
+```
+
+### Witnessed Docker results for v1.5.1
+
+Pending Issues #2 and #3. <!-- v151-results -->

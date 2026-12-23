@@ -90,6 +90,20 @@ pub fn explain(a: Args) -> ResultOf<bool> {
             .as_f64()
             .ok_or("missing error rate")?
             - median(phase, "error_bps")?;
+        let p = &predicted[phase];
+        if phase == "fault"
+            && excess > 500.
+            && p["db_busy_us"]
+                .as_f64()
+                .zip(p["db_zombie_slot_us"].as_f64())
+                .is_some_and(|(busy, lost)| busy > 0. && lost / busy >= 0.30)
+            && p["ok_p50_us"]
+                .as_f64()
+                .zip(median(phase, "ok_p50_us").ok())
+                .is_some_and(|(sim, obs)| obs > 0. && sim >= 1.25 * obs)
+        {
+            note(name,"POOL_DISCIPLINE_MISMATCH",format!("Excess {excess} bps, at least 30% doomed DB time and success median at least 25% too high."),"FIFO may admit requests near their deadlines. Check the runtime. Go database/sql uses TakeRandom() (pool_discipline: random). Use pool_discipline: lifo only for newest-first pools.");
+        }
         if acquire_drift(excess, zombie, censored) {
             note(name,"DB_POOL_ACQUIRE_TIMEOUT_DRIFT",format!("Excess {excess} bps, db_zombie_pct {}, p99 censored {censored}.",zombie.map_or("unavailable".into(),|z|z.to_string())),&format!("Inspect postgres {pool}. Match pool_acquire_timeout to the application's DB connection acquisition timeout."))
         }

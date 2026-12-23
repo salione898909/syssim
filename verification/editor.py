@@ -47,6 +47,12 @@ with tempfile.TemporaryDirectory(prefix='syssim editor ') as tmp:
         assert {'replicas','autoscale','api','linux','kafka','vllm','rust_axum'} <= {c['label'] for c in query('completion',2,35)}
         formatted=query('formatting',0,0)[0]['newText']
         assert '  node api service on linux {' in formatted and formatted.endswith('\n')
+        configured=src.replace('min_replicas:2','min_replicas:2 max_in_flight:40').replace('route /buy: api','node db postgres on linux { pool_discipline: random }\nroute /buy: api')
+        assert not edit('didChange',uri,configured)
+        for row,field,expected in [(2,'max_in_flight','Per-replica'),(3,'pool_discipline','Go database/sql')]:
+            pos=configured.splitlines()[row].index(field)+2
+            assert expected in query('hover',row,pos)['contents']['value']
+            assert field in {c['label'] for c in query('completion',row,pos)}
         bad=src.replace('replicas:3','replicas:1')
         diag=edit('didChange',uri,bad)[0]
         assert diag['code']=='E011' and diag['range']['start']=={'line':2,'character':bad.splitlines()[2].index('1')},diag

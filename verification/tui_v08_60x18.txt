@@ -1,9 +1,9 @@
- SYSSIM v1.4.1    /    storefront    /    exampl[ESTIMATE]/ 
+ SYSSIM v1.5.1    /    storefront    /    exampl[ESTIMATE]/ 
  [1] Run [2] Blast [3] HA [4] Policy [5] IDE [6] IaC [7] Map
  + Verdict --+ + Latency ---+ + Traffic --+ + Cost -------+ 
  | PASS      | | 3.00 ms    | | 1000 RPS  | | $550.91     | 
  +-----------+ +------------+ +-----------+ +-------------+ 
- + CLUSTER TOPOLOGY --------+ + LIVE TELEMETRY -----------+ 
+ + CLUSTER TOPOLOGY   doomed+ + LIVE TELEMETRY -----------+ 
  | edge         x1  25% OK  | | Latency p99 3.0/3.0ms     | 
  +--------------------------+ | Error Rate 0.0/0.0%       | 
  + SLA ASSERTIONS & POLICY -+ | Host RAM 1.2/1.2GiB       | 

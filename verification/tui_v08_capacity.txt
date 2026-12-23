@@ -1,4 +1,4 @@
- SYSSIM v1.4.1    /    flash-sale    /    test                                                                          
+ SYSSIM v1.5.1    /    flash-sale    /    test                                                                          
  [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map    
  [ Metastable ] [ Capacity Curve ] [ Scan Blast ] [ Compound Search ] [ Replay Fault ]                                  
  CAPACITY CURVE   /   b returns to Blast Radius  ---------------------------------------------------------------------- 

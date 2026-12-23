@@ -1,9 +1,9 @@
- SYSSIM v1.4.1    /    flash-sale    /    flash_[ESTIMATE]  
+ SYSSIM v1.5.1    /    flash-sale    /    flash_[ESTIMATE]  
  [1] Run [2] Blast [3] HA [4] Policy [5] IDE [6] IaC [7] Map
  + Verdict --+ + Latency ---+ + Traffic --+ + Cost -------+ 
  | FAIL P004 | | 0.71 ms    | | 10000 RPS | | $8,856.86   | 
  +-----------+ +------------+ +-----------+ +-------------+ 
- + CLUSTER TOPOLOGY --------+ + LIVE TELEMETRY -----------+ 
+ + CLUSTER TOPOLOGY   doomed+ + LIVE TELEMETRY -----------+ 
  | edge         x1  20% OK  | | Latency p99 0.7/41.1ms    | 
  +--------------------------+ | Error Rate 0.0/100.0%     | 
  + SLA ASSERTIONS & POLICY -+ | Host RAM 101.0/101.1GiB   | 

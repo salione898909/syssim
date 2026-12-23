@@ -1,0 +1,59 @@
+name: SysSim verification
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  workspace:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: '1.88.0'
+          components: rustfmt,clippy
+      - name: Check printable TUI and frozen SHA-256
+        run: python scripts/audit151.py --check
+      - run: cargo test --workspace --locked
+      - run: cargo build --release -p syssim-cli --locked
+      - uses: actions/setup-go@v5
+        if: runner.os == 'Linux'
+        with:
+          go-version: '1.24.4'
+          cache-dependency-path: benchmarks/blind_test_stack/go_api/go.sum
+      - uses: hashicorp/setup-terraform@v3
+        if: runner.os == 'Linux'
+        with:
+          terraform_version: '1.11.4'
+          terraform_wrapper: false
+      - name: Prepare Linux audit tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-mingw-w64-x86-64-posix
+          rustup target add wasm32-unknown-unknown x86_64-pc-windows-gnu
+          cargo fetch --locked
+          cargo install --locked wasm-bindgen-cli --version 0.2.105
+          go -C benchmarks/blind_test_stack/go_api mod download
+          python -m pip install pyyaml playwright tree-sitter tree-sitter-powershell
+          python -m playwright install --with-deps chromium
+      - name: Run all 64 gates
+        if: runner.os == 'Linux'
+        run: python scripts/audit151.py
+      - uses: actions/upload-artifact@v4
+        if: always() && runner.os == 'Linux'
+        with:
+          name: verification-log
+          path: verification/v151.log

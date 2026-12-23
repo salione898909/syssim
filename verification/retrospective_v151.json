@@ -1,0 +1,25 @@
+{
+  "label": "RETROSPECTIVE \u2014 NOT A BLIND PASS",
+  "original_lock": "eeb238282d5da74ad6b403200e5e44ea4de255ca64b47301ca878ee87c9a1a4d",
+  "healthy_probe_sha256": "915022f79363178f174e800a72b1ffbdcd3f27d851c43e7102e8811dd9948e5e",
+  "healthy_residual_us": 5451.0,
+  "max_iops": 183,
+  "pool_discipline": "random",
+  "seed": 577,
+  "prediction": {
+    "total_requests": 1440,
+    "error_count": 936,
+    "error_bps": 6500,
+    "ok_count": 504,
+    "p50_us": 50111,
+    "p95_us": 50111,
+    "p99_us": 50111,
+    "p99_censored": true,
+    "ok_p50_us": 38655,
+    "ok_p99_us": 49855,
+    "recovered": null,
+    "db_busy_us": 3007105,
+    "db_zombie_slot_us": 285535
+  },
+  "median_error_delta_pp": 2.815
+}

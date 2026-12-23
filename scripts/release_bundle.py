@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parents[1]
 os.chdir(root)
 subprocess.run(['cargo','build','--release','--locked','-p','syssim-cli'],check=True)
 name = 'syssim.exe' if os.name=='nt' else 'syssim'
-dest = root/'dist/syssim-v1.4.1'
+dest = root/'dist/syssim-v1.5.1'
 dest.parent.mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
     stage = Path(tmp)/dest.name
@@ -19,7 +19,7 @@ with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         shutil.copy2(win,stage/'syssim.exe')
     for src in ('examples','action','editors/vscode','benchmarks/blind_test_stack','benchmarks/third_party'):
         shutil.copytree(src,stage/src,ignore=shutil.ignore_patterns('node_modules','__pycache__','.git','results-*'))
-    for src in ('docs/SCORING_SPEC_V14_1.md','docs/EXTERNAL_BLIND_TEST_TEMPLATE.md','docs/SCORING_SPEC_V14.md','docs/ACCURACY_REPORT.md','README.md','studio/index.html','install.sh','install.ps1'):
+    for src in ('LICENSE','SECURITY.md','CONTRIBUTING.md','docs/EXTERNAL_TRIALS_LEDGER.md','docs/EXTERNAL_SCORING_PROTOCOL.md','docs/SCORING_SPEC_V14_1.md','docs/EXTERNAL_BLIND_TEST_TEMPLATE.md','docs/SCORING_SPEC_V14.md','docs/ACCURACY_REPORT.md','README.md','studio/index.html','install.sh','install.ps1'):
         (stage/src).parent.mkdir(exist_ok=True)
         shutil.copy2(src, stage/src)
     lines=[]

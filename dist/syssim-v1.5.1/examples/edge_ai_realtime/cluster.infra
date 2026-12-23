@@ -1,0 +1,31 @@
+cluster edge_ai_realtime {
+  cloud: "aws"
+  region: "us-east-1"
+  host ingress { cpu_cores: 16 ram: 64GB }
+  host compute { cpu_cores: 16 ram: 64GB }
+  host data { cpu_cores: 16 ram: 64GB }
+  node edge_worker edge on ingress { engine: "cloudflare_workers"  hit_rate: 0% edge_latency: 1ms }
+  node sockets realtime on ingress { engine: "websocket_gw" timeout: 5s }
+  node orchestrator service on compute { engine: "rust_axum"  replicas: 2 timeout: 5s }
+  node gpu ai_inference on compute { engine: "vllm" ttft_ms: 80 tokens_per_sec: 200 vram_gb: 24 max_batch_size: 16 cost_per_1m_tokens: 2 timeout: 5s }
+  node semantic cache on data { engine: "redis"  }
+  node models object_store on data { engine: "cloudflare_r2" storage_gb: 800 }
+  node events broker on data { engine: "kafka" partitions: 12 }
+  node audit service on compute { engine: "go_nethttp"  replicas: 2 timeout: 5s }
+  link hop0 edge_worker -> sockets { latency: 150us bandwidth: 10Gbps }
+  link hop1 sockets -> orchestrator { latency: 150us bandwidth: 10Gbps }
+  link hop2 orchestrator -> semantic { latency: 150us bandwidth: 10Gbps }
+  link hop3 orchestrator -> gpu { latency: 150us bandwidth: 10Gbps }
+  link hop4 gpu -> models { latency: 150us bandwidth: 10Gbps }
+  link hop5 orchestrator -> events { latency: 150us bandwidth: 10Gbps }
+  link hop6 events -> audit { latency: 150us bandwidth: 10Gbps }
+  route /api/order {
+    edge_worker -> sockets
+    sockets -> orchestrator
+    orchestrator -> semantic
+    orchestrator -> gpu
+    gpu -> models
+    orchestrator -> events
+    shadow events -> audit
+  }
+}

@@ -444,6 +444,7 @@ mod tests {
 }
 
 pub mod blind;
+pub mod external;
 pub mod recovery;
 fn cancel(client: &Client) -> Result<()> {
     #[cfg(unix)]

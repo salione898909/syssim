@@ -305,6 +305,17 @@ pub fn format_source(src: &str) -> R<String> {
         let quoted = src[t.pos..].starts_with('"');
         end = t.pos + t.v.len() + if quoted { 2 } else { 0 };
         if !quoted
+            && tokens.get(i + 1).is_some_and(|x| x.v == ":")
+            && tokens.get(i + 2).is_some_and(|x| {
+                matches!(
+                    (t.v, x.v),
+                    ("pool_discipline", "fifo") | ("max_in_flight", "0")
+                )
+            })
+        {
+            skip = 3;
+        }
+        if !quoted
             && matches!(
                 t.v,
                 "pool_acquire_timeout" | "offline_latency" | "client_timeout"

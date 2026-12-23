@@ -42,10 +42,10 @@ class AuditTest(unittest.TestCase):
     def rows(self):
         return [json.loads(line) for line in self.log.read_text().splitlines()]
 
-    def invoke(self,phase='score'):
+    def invoke(self,phase='score',*extra):
         self.phase=phase
         self.output=io.StringIO()
-        argv=['runner','--phase',phase,'--out',str(self.out),'--commit-ref','test-only','--witness-url','https://example.invalid/test']
+        argv=['runner','--phase',phase,'--out',str(self.out),'--commit-ref','test-only','--witness-url','https://example.invalid/test',*extra]
         with patch.object(sys,'argv',argv),contextlib.redirect_stdout(self.output),contextlib.redirect_stderr(self.output):
             return harness.main()
 
@@ -56,10 +56,11 @@ class AuditTest(unittest.TestCase):
         res=MagicMock()
         resp=res.__enter__.return_value
         if isinstance(url,str) and url.endswith('/config'):
-            resp.read.return_value=json.dumps(dict(redis_client_timeout_ms=10,pool_max=1,acquire_timeout_ms=35,request_timeout_ms=50,max_retries=0,retry_budget_pct=100)).encode()
+            resp.read.return_value=json.dumps(dict(redis_client_timeout_ms=getattr(self,"delay",10),pool_max=getattr(self,"pool",1),acquire_timeout_ms=getattr(self,"acq",35),request_timeout_ms=50,workers=8,max_in_flight=40,max_retries=0,retry_budget_pct=100)).encode()
         else:
             resp.read.return_value=b'ready'
             resp.headers={'X-Cache-State':'offline' if self.offline else 'miss','X-Redis-Us':'10200' if self.offline else '200'}
+            resp.headers['X-Db-Us']='9000' if self.offline else '5451'
         return res
 
     def command(self,cmd,**kwargs):
@@ -77,6 +78,7 @@ class AuditTest(unittest.TestCase):
             arg('--calibrated-prof').write_text('mock')
         elif '--lock-only' in cmd:
             self.assertIn('offline_latency: 10000us',(self.out/'stack.infra').read_text())
+            self.assertIn('max_iops: '+str(getattr(self,'override',183)),(self.out/'stack.infra').read_text())
             self.lock.write_text(json.dumps(dict(target=arg('--target-url'),created_utc='mock',profile_sha256=harness.digest(arg('--calibrated-prof')),scoring_policy={'spec_sha256':harness.digest(harness.ROOT/'docs/SCORING_SPEC_V14_1.md')})))
             Path(str(self.lock)+'.sha256').write_text(harness.digest(self.lock))
         else:
@@ -134,5 +136,59 @@ class AuditTest(unittest.TestCase):
             self.assertEqual((self.out/f'docker_blind_report.{ext}').read_text(),'original')
             self.assertTrue((self.out/f'docker_blind_report_attempt_2.{ext}').exists())
 
+
+    def test_healthy_db_only(self):
+        probe=self.out/'docker_prelock_probe.json'
+        data=json.loads(probe.read_bytes())
+        self.assertEqual((data['measured_db_query_ms'],data['measured_max_iops']),(5.451,183))
+        self.assertTrue(all(r['db_us']==5451 for r in data['healthy_miss']))
+        self.assertTrue(all('db_us' not in r for r in data['stopped']))
+        self.assertEqual(harness.db_measurement([{'db_us':x} for x in [1]*5+[7999]*5])['measured_max_iops'],250)
+        with self.assertRaises(ValueError):harness.db_measurement([{'db_us':0}]*10)
+        for path in [probe,self.out/'stack_config.json',self.out/'stack.infra']:
+            self.assertIn(harness.digest(path),(self.out/'WITNESS_POST.md').read_text())
+        probe.write_bytes(probe.read_bytes()+b' ')
+        with self.assertRaises(SystemExit):self.invoke()
+        self.out=self.out/'override'
+        self.lock=self.out/self.lock.name
+        self.log=self.out/'attempt_log.jsonl'
+        self.override=222
+        with self.assertRaises(SystemExit):self.invoke('lock','--max-iops','0')
+        self.assertEqual(self.invoke('lock','--max-iops','222'),0)
+        cfg=json.loads((self.out/'stack_config.json').read_bytes())
+        self.assertEqual((cfg['measured_max_iops'],cfg['max_iops']),(183,222))
+        with self.assertRaises(SystemExit):self.invoke('score')
+        self.assertEqual(self.invoke('score','--max-iops','222'),0)
+
+    def test_v15_parameters(self):
+        for name,value in [('pool-max','0'),('pool-max','65'),('acquire-timeout-ms','-1'),('redis-timeout-ms','0'),('pool-discipline','bogus'),('high-rps','900')]:
+            with self.assertRaises(SystemExit) as err:self.invoke('lock','--'+name,value)
+            self.assertEqual(err.exception.code,2)
+        self.assertEqual(json.loads((self.out/'stack_config.json').read_bytes())['run_kind'],'retrospective')
+        self.out=self.out/'synthetic'
+        self.log=self.out/'attempt_log.jsonl'
+        self.lock=self.out/self.lock.name
+        self.pool,self.delay,self.acq=4,17,22
+        flags=['--pool-max','4','--redis-timeout-ms','17','--acquire-timeout-ms','22','--high-rps','500','--model-in-flight','--pool-discipline','lifo']
+        self.assertEqual(self.invoke('lock',*flags),0)
+        infra=self.out/'stack.infra'
+        for expected in ['pool_max: 4','pool_acquire_timeout: 22ms','pool_discipline: lifo','workers_per_replica: 8 max_in_flight: 40']:
+            self.assertIn(expected,infra.read_text())
+        manifest=self.out/'stack_config.json'
+        data=json.loads(manifest.read_bytes())
+        self.assertEqual(data['infra_sha256'],harness.digest(infra))
+        self.assertEqual(data['high_rps'],500)
+        witness=self.out/'WITNESS_POST.md'
+        self.assertIn(harness.digest(manifest),witness.read_text())
+        self.assertEqual(self.invoke('score',*flags),0)
+        self.pool=5
+        self.assertEqual(self.invoke('score',*flags),1)
+        self.pool=4
+        with self.assertRaises(SystemExit):self.invoke('score')
+        for path in [manifest,witness]:
+            original=path.read_bytes()
+            path.write_bytes(original+b' ')
+            with self.assertRaises(SystemExit):self.invoke('score',*flags)
+            path.write_bytes(original)
 
 if __name__=='__main__':unittest.main()

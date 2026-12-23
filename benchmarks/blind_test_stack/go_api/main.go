@@ -32,7 +32,11 @@ func main() {
 		log.Fatal(err)
 	}
 	acqMs := setting("DB_POOL_ACQUIRE_TIMEOUT_MS", 35, 60000)
-	db.SetMaxOpenConns(1)
+	poolMax := setting("DB_POOL_MAX", 1, 64)
+	if poolMax == 0 {
+		log.Fatal("DB_POOL_MAX must be positive")
+	}
+	db.SetMaxOpenConns(poolMax)
 	if _, err = db.Exec("CREATE TABLE IF NOT EXISTS orders(id integer PRIMARY KEY, price integer); INSERT INTO orders VALUES(1,99) ON CONFLICT DO NOTHING"); err != nil {
 		log.Fatal(err)
 	}
@@ -96,7 +100,14 @@ func main() {
 				return
 			}
 			defer conn.Close()
+			var dbStart time.Time
+			if probe {
+				dbStart = time.Now()
+			}
 			err = conn.QueryRowContext(ctx, "SELECT price FROM orders, pg_sleep(0.003) WHERE id=1").Scan(&value)
+			if probe && err == nil {
+				w.Header().Set("X-Db-Us", strconv.FormatInt(time.Since(dbStart).Microseconds(), 10))
+			}
 			if err != nil {
 				w.WriteHeader(503)
 				return
@@ -109,7 +120,7 @@ func main() {
 	pct := setting("RETRY_BUDGET_PCT", 100, 100)
 	http.HandleFunc("/config", func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
-		_ = json.NewEncoder(w).Encode(map[string]int{"redis_client_timeout_ms": redisMs, "pool_max": db.Stats().MaxOpenConnections, "acquire_timeout_ms": acqMs, "request_timeout_ms": 50, "max_retries": maxRetries, "retry_budget_pct": pct})
+		_ = json.NewEncoder(w).Encode(map[string]int{"workers": cap(workers), "max_in_flight": cap(queue), "redis_client_timeout_ms": redisMs, "pool_max": db.Stats().MaxOpenConnections, "acquire_timeout_ms": acqMs, "request_timeout_ms": 50, "max_retries": maxRetries, "retry_budget_pct": pct})
 	})
 	var mu sync.Mutex
 	var primaries, retries []time.Time

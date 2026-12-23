@@ -1,0 +1,7 @@
+cluster storm {
+ host app { cpu_cores: 8 ram: 8GB }
+ node entry gateway on app { max_rps: 5000rps timeout: 1s }
+ node orders service on app { replicas: 1 workers_per_replica: 24 timeout: 22ms max_retries: 4 }
+ link request entry -> orders { latency: 100us bandwidth: 10Gbps }
+ route /api/order { entry -> orders }
+}

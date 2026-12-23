@@ -86,6 +86,7 @@ def audited(args, run):
     finally:
         result['finished_utc']=timestamp()
         append_record(log,result)
+        print('RETROSPECTIVE - NOT A BLIND PASS' if (args.pool_max,args.acquire_timeout_ms,args.redis_timeout_ms,args.high_rps)==(1,35,10,480) else 'Check public timestamp before claiming blind validation.')
         print('OFFICIAL BLIND-TEST VERDICT:',result['blind_test_verdict'] or 'NOT_AVAILABLE')
         print('COMPANION DB-STRESS CHECK (non-verdict):',{True:'OK',False:'NOT_STRESSED',None:'NOT_RUN'}[result['db_stress_ok']])
         print('COMPANION RETRY-STORM CHECK (non-verdict):',{True:'OK',False:'FAILED',None:'NOT_RUN'}[result['retry_storm_ok']])
@@ -125,16 +126,48 @@ def companions(report,binary,url,folder,result):
     if problems:result['error_summary']=', '.join(problems)
 
 
+def db_measurement(healthy):
+    samples=[row['db_us'] for row in healthy]
+    if len(samples)!=10 or any(type(x) is not int or x<=0 for x in samples):
+        raise ValueError('Expected ten positive healthy X-Db-Us readings')
+    micros=round(statistics.median(samples))
+    return dict(measured_db_query_us=micros,measured_db_query_ms=micros/1000,
+                measured_max_iops=max(1,round(1_000_000/micros)))
+
+
+def render_stack(args,delay,iops=None):
+    text=(HERE/'stack.infra').read_text()
+    for field,value in [
+        ('max_iops: 300',f'max_iops: {args.max_iops or iops or 300}'),
+        ('node hot redis on storage {','node hot redis on storage { offline_latency: '+str(delay)+'us'),
+        ('pool_max: 1 pool_acquire_timeout: 35ms',f'pool_max: {args.pool_max} pool_acquire_timeout: {args.acquire_timeout_ms}ms pool_discipline: {args.pool_discipline}'),
+        ('workers_per_replica: 40','workers_per_replica: 8 max_in_flight: 40' if args.model_in_flight else 'workers_per_replica: 40')]:
+        if text.count(field)!=1:raise RuntimeError('Unexpected template for '+field)
+        text=text.replace(field,value)
+    return text
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__,allow_abbrev=False)
     parser.add_argument('--phase',choices=['lock','score','all'],default='all')
-    parser.add_argument('--out',type=Path,default=Path('docker-evidence'))
+    parser.add_argument('--out',type=Path,default=Path('docker-retrospective-v15'))
     parser.add_argument('--keep-up',action='store_true')
     parser.add_argument('--commit-ref')
     parser.add_argument('--witness-url')
     parser.add_argument('--scoring-profile',default='v14.1')
+    parser.add_argument('--max-iops',type=int,help='Override healthy query throughput in the locked model. Repeat the override at score time.')
+    parser.add_argument('--pool-max',type=int,default=1)
+    parser.add_argument('--acquire-timeout-ms',type=int,default=35)
+    parser.add_argument('--redis-timeout-ms',type=int,default=10)
+    parser.add_argument('--high-rps',type=int,default=480)
+    parser.add_argument('--pool-discipline',default='random')
+    parser.add_argument('--model-in-flight',action='store_true',help='Use 8 workers and a 40-request admission cap. Default uses 40 legacy workers.')
     args,extra=parser.parse_known_args()
     def run(args,folder=None,stem=None,result=None,fingerprint=None):
+        if not (1<=args.pool_max<=64 and 1<=args.acquire_timeout_ms<=60000 and 1<=args.redis_timeout_ms<=60000 and 160<args.high_rps<900 and args.pool_discipline in ('fifo','random','lifo')):
+            parser.error('Expected pool 1..64, positive timeouts <=60000 ms, 161..899 high RPS and fifo, random or lifo')
+        if args.max_iops is not None and not 1<=args.max_iops<=4294967295:
+            parser.error('Expected --max-iops in 1..4294967295')
         if extra:parser.error('Unexpected arguments')
         if args.scoring_profile not in ('v14.1','v14'):parser.error('Unsupported scoring profile')
         return execute(parser,args,folder,stem,result,fingerprint)
@@ -165,7 +198,7 @@ def execute(parser,args,folder,stem,result,fingerprint):
     low=out/'low_cohorts.json'
     witness=out/'WITNESS_POST.md'
     def witness_text():
-        lines=[f'# SysSim {args.scoring_profile} prediction witness','',f'- scoring_spec_sha256 `{digest(spec)}`',
+        lines=[f'# SysSim {args.scoring_profile} prediction witness',f'- Run kind {kind}','',f'- scoring_spec_sha256 `{digest(spec)}`',
                '','All `--phase score` attempts after this timestamp—including crashes, `INVALID`, and reruns—will be published in `attempt_log.jsonl`.','']
         for key,path in [('lock',lock),('infra',infra),('calibration',prof),('prelock_probe',probe),('low_cohorts',low),('stack_config',manifest)]:
             lines.append(f'- {key}_sha256 `{digest(path)}`')
@@ -173,7 +206,14 @@ def execute(parser,args,folder,stem,result,fingerprint):
         lines.extend(['', "Git commit dates can be backdated locally. Post `WITNESS_POST.md` as a GitHub Issue comment or public Gist so GitHub's server records an immutable timestamp, then pass `--witness-url <url>` to `--phase score`.",'','Check publication time and edit history independently. Comments can be edited or deleted. Archive a permalink to the original revision.'])
         return '\n'.join(lines)+'\n'
     spec=ROOT/'docs'/('SCORING_SPEC_V14_1.md' if args.scoring_profile=='v14.1' else 'SCORING_SPEC_V14.md')
-    cfg=dict(redis_client_timeout_ms=10,pool_max=1,acquire_timeout_ms=35,request_timeout_ms=50,max_retries=0,retry_budget_pct=100)
+    if args.scoring_profile=='v14.1' and digest(spec)!='bf42916ac0ead0a674ffc11c60a191e2303b69ef5e4a0f41e80860f42fbbd103':
+        raise SystemExit('Scoring specification changed')
+    kind='retrospective' if (args.pool_max,args.acquire_timeout_ms,args.redis_timeout_ms,args.high_rps)==(1,35,10,480) else 'blind'
+    cfg=dict(redis_client_timeout_ms=args.redis_timeout_ms,pool_max=args.pool_max,acquire_timeout_ms=args.acquire_timeout_ms,request_timeout_ms=50,workers=8,max_in_flight=40,max_retries=0,retry_budget_pct=100)
+    def settings(delay,iops):
+        return dict(files=files,config=cfg,max_iops_override=args.max_iops,measured_max_iops=iops,max_iops=args.max_iops or iops,prelock_probe_sha256=digest(probe),high_rps=args.high_rps,pool_discipline=args.pool_discipline,
+                    model_in_flight=args.model_in_flight,offline_latency_us=delay,run_kind=kind,
+                    scoring_profile=args.scoring_profile,scoring_spec_sha256=digest(spec),infra_sha256=digest(infra))
     files={f:digest(HERE/f) for f in ['stack.infra','stack.prof','blind.op','go_api/main.go','go_api/go.mod','go_api/go.sum','go_api/Dockerfile','docker-compose.yml']}
     if args.phase=='score':
         if digest(lock)!=fingerprint or fingerprint!=side.read_text().strip():raise SystemExit('SHA-256 mismatch before launch')
@@ -182,7 +222,12 @@ def execute(parser,args,folder,stem,result,fingerprint):
         pred=json.loads(lock.read_bytes())
         if pred['scoring_policy']['spec_sha256']!=digest(spec):raise SystemExit('Scoring specification changed')
         if pred['profile_sha256']!=digest(prof):raise SystemExit('Profile differs from lock')
-        if json.loads(manifest.read_bytes())!={'files':files,'config':cfg}:raise SystemExit('Stack changed')
+        saved=json.loads(probe.read_bytes())
+        measured=db_measurement(saved['healthy_miss'])
+        if any(saved[k]!=v for k,v in measured.items()):raise SystemExit('DB measurement changed')
+        iops=measured['measured_max_iops']
+        delay=round(saved['measured_redis_offline_overhead_ms']*1000)
+        if json.loads(manifest.read_bytes())!=settings(delay,iops) or infra.read_text()!=render_stack(args,delay,iops):raise SystemExit('Stack changed')
         target=urlsplit(pred['target'])
         if target.hostname!='127.0.0.1' or not target.port or target.path!='/api/order':raise SystemExit('Unexpected target')
         port=target.port
@@ -191,10 +236,10 @@ def execute(parser,args,folder,stem,result,fingerprint):
         with socket.socket() as sock:
             sock.bind(('127.0.0.1',0))
             port=sock.getsockname()[1]
-    binary=next((p for p in (ROOT/EXE,ROOT/'target/release'/EXE,ROOT/'dist/syssim-v1.4.1'/EXE) if p.is_file()),shutil.which('syssim'))
+    binary=next((p for p in (ROOT/'dist/syssim-v1.5.1'/EXE,ROOT/EXE,ROOT/'target/release'/EXE,ROOT/'dist/syssim-v1.5.0'/EXE,ROOT/'dist/syssim-v1.4.1'/EXE) if p.is_file()),shutil.which('syssim'))
     if not binary or not shutil.which('docker'):raise SystemExit('Install SysSim and Docker Compose v2')
     project='syssimblind'+hashlib.sha256(str(out).encode()).hexdigest()[:12]
-    env={**os.environ,'REDIS_CLIENT_TIMEOUT_MS':'10','MAX_RETRIES':'0','RETRY_BUDGET_PCT':'100','DB_POOL_ACQUIRE_TIMEOUT_MS':'35','BLIND_DB_PASSWORD':secrets.token_hex(20)}
+    env={**os.environ,'DB_POOL_MAX':str(args.pool_max),'REDIS_CLIENT_TIMEOUT_MS':str(args.redis_timeout_ms),'MAX_RETRIES':'0','RETRY_BUDGET_PCT':'100','DB_POOL_ACQUIRE_TIMEOUT_MS':str(args.acquire_timeout_ms),'BLIND_DB_PASSWORD':secrets.token_hex(20)}
     url=f'http://127.0.0.1:{port}'
     def compose(*cmd):
         subprocess.run(['docker','compose','--project-directory',str(HERE),'-p',project,'-f','-',*cmd],
@@ -229,20 +274,24 @@ def execute(parser,args,folder,stem,result,fingerprint):
             with urllib.request.urlopen(request,timeout=2) as response:
                 response.read()
                 if response.headers['X-Cache-State']!=state:raise RuntimeError('unexpected cache state')
-                rows.append(dict(redis_us=int(response.headers['X-Redis-Us']),http_us=round((time.monotonic()-start)*1e6)))
+                row=dict(redis_us=int(response.headers['X-Redis-Us']),http_us=round((time.monotonic()-start)*1e6))
+                if state=='miss':
+                    row['db_us']=int(response.headers['X-Db-Us'])
+                rows.append(row)
             time.sleep(max(0,1-(time.monotonic()-start)))
         return rows
-    cmd=[binary,'blind-test','--scoring-profile',args.scoring_profile,infra,'--target-url',url+'/api/order','--step-rps','25']
+    cmd=[binary,'blind-test','--run-kind',kind,'--scoring-profile',args.scoring_profile,infra,'--target-url',url+'/api/order','--step-rps','25']
     try:
         compose('up','-d','--build','--no-recreate')
         ready()
         with urllib.request.urlopen(url+'/config',timeout=3) as response:actual=json.load(response)
         if actual!=cfg:raise RuntimeError(f'Active config mismatch {actual}')
         if args.phase!='score':
-            manifest.write_text(json.dumps(dict(files=files,config=actual),indent=2))
-            infra.write_bytes((HERE/'stack.infra').read_bytes())
-            subprocess.run([*cmd,'--profile',HERE/'stack.prof',HERE/'blind.op','--low-rps','80,120,160','--high-rps','480','--calibration-only',low,'--calibrated-prof',prof],check=True)
+            infra.write_text(render_stack(args,0))
+            subprocess.run([*cmd,'--profile',HERE/'stack.prof',HERE/'blind.op','--low-rps','80,120,160','--high-rps',str(args.high_rps),'--calibration-only',low,'--calibrated-prof',prof],check=True)
             healthy=samples('miss')
+            measured=db_measurement(healthy)
+            iops=measured['measured_max_iops']
             try:
                 compose('stop','-t','1','redis')
                 stopped=samples('offline')
@@ -251,13 +300,11 @@ def execute(parser,args,folder,stem,result,fingerprint):
                 ready()
             def median(rows):return statistics.median(x['redis_us'] for x in rows)
             delay=max(0,round(median(stopped)-median(healthy)))
-            probe.write_text(json.dumps(dict(healthy_miss=healthy,stopped=stopped,measured_redis_offline_overhead_ms=delay/1000),indent=2))
-            marker='node hot redis on storage {'
-            template=(HERE/'stack.infra').read_text()
-            if template.count(marker)!=1:raise RuntimeError('Expected one cache node')
-            infra.write_text(template.replace(marker,marker+f' offline_latency: {delay}us'))
+            probe.write_text(json.dumps(dict(healthy_miss=healthy,stopped=stopped,measured_redis_offline_overhead_ms=delay/1000,**measured),indent=2))
+            infra.write_text(render_stack(args,delay,iops))
+            manifest.write_text(json.dumps(settings(delay,iops),indent=2))
             subprocess.run([*cmd,'--from-low',low,'--profile',HERE/'stack.prof',HERE/'blind.op','--low-rps','80,120,160',
-                            '--high-rps','480','--max-rps','900','--lock-only','--lock-out',lock,'--calibrated-prof',prof],check=True)
+                            '--high-rps',str(args.high_rps),'--max-rps','900','--lock-only','--lock-out',lock,'--calibrated-prof',prof],check=True)
             if digest(lock)!=side.read_text().strip():raise RuntimeError('Commitment mismatch')
             if json.loads(lock.read_bytes())['scoring_policy']['spec_sha256']!=digest(spec):raise RuntimeError('Scorer does not match specification')
             witness.write_text(witness_text(),encoding='utf8')

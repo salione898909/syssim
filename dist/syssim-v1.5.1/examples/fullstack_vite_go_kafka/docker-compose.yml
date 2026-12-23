@@ -1,0 +1,31 @@
+services:
+  hot:
+    image: redis:7
+  sales:
+    image: postgres:16
+    environment:
+      POSTGRES_HOST_AUTH_METHOD: trust
+  events:
+    image: apache/kafka:3.9.0
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://events:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@events:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_NUM_PARTITIONS: 12
+  orders:
+    image: golang:1.24
+    volumes: ["./main.go:/src/main.go:ro"]
+    working_dir: /src
+    command: ["sh","-ec","go mod init demo && go get github.com/gofiber/fiber/v2@v2.52.6 github.com/lib/pq@v1.10.9 github.com/redis/go-redis/v9@v9.7.0 github.com/segmentio/kafka-go@v0.4.48 && go run main.go"]
+    depends_on: [hot, sales, events]
+  web:
+    image: node:22-alpine
+    volumes: ["./vite.config.js:/web/vite.config.js:ro"]
+    working_dir: /web
+    command: ["sh","-ec","npx -y vite@6 --host 0.0.0.0"]
+    ports: ["127.0.0.1:5173:5173"]
+    depends_on: [orders]

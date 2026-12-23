@@ -81,7 +81,7 @@ def bundle(tmp):
     parser=Parser(Language(tree_sitter_powershell.language()))
     assert not parser.parse(Path('install.ps1').read_bytes()).root_node.has_error
     g.say('PowerShell grammar passed. Windows runtime and macOS not exercised.')
-    dest=Path('dist/syssim-v1.4.1')
+    dest=Path('dist/syssim-v1.5.1')
     for n in range(2):
         g.run(sys.executable,'scripts/release_bundle.py')
         checks=(dest/'SHA256SUMS.txt').read_text()
@@ -92,8 +92,8 @@ def bundle(tmp):
     if os.environ.get('SYSSIM_WINDOWS_EXE'):
         assert 'syssim.exe' in actual
         assert 'pei-x86-64' in g.run('objdump','-f',dest/'syssim.exe')
-    g.run('bash','install.sh',env={'HOME':str(tmp)})
-    assert '1.4.1' in g.run(tmp/'.local/bin/syssim','--version')
+    g.run('bash','install.sh',env={'HOME':str(tmp),'SYSSIM_LOCAL_DIR':str(dest.resolve())})
+    assert '1.5.1' in g.run(tmp/'.local/bin/syssim','--version')
     g.say('Verified all',len(actual),'bundle checksums twice and installed into a temporary home.')
 
 def release():

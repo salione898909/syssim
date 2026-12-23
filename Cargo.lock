@@ -905,7 +905,7 @@ dependencies = [
 
 [[package]]
 name = "syssim-cal"
-version = "1.4.1"
+version = "1.5.1"
 dependencies = [
  "csv",
  "serde",
@@ -914,7 +914,7 @@ dependencies = [
 
 [[package]]
 name = "syssim-catalog"
-version = "1.4.1"
+version = "1.5.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -922,7 +922,7 @@ dependencies = [
 
 [[package]]
 name = "syssim-cli"
-version = "1.4.1"
+version = "1.5.1"
 dependencies = [
  "clap",
  "rayon",
@@ -945,13 +945,14 @@ dependencies = [
 
 [[package]]
 name = "syssim-core"
-version = "1.4.1"
+version = "1.5.1"
 dependencies = [
  "hdrhistogram",
  "libm",
  "rand_core",
  "rand_pcg",
  "serde",
+ "serde_json",
  "syssim-catalog",
  "syssim-cost",
  "syssim-ir",
@@ -960,7 +961,7 @@ dependencies = [
 
 [[package]]
 name = "syssim-cost"
-version = "1.4.1"
+version = "1.5.1"
 dependencies = [
  "serde",
  "syssim-ir",
@@ -968,7 +969,7 @@ dependencies = [
 
 [[package]]
 name = "syssim-emit"
-version = "1.4.1"
+version = "1.5.1"
 dependencies = [
  "hcl-rs",
  "serde_json",
@@ -980,7 +981,7 @@ dependencies = [
 
 [[package]]
 name = "syssim-hunt"
-version = "1.4.1"
+version = "1.5.1"
 dependencies = [
  "rayon",
  "serde",
@@ -992,7 +993,7 @@ dependencies = [
 
 [[package]]
 name = "syssim-import"
-version = "1.4.1"
+version = "1.5.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -1003,7 +1004,7 @@ dependencies = [
 
 [[package]]
 name = "syssim-ingest"
-version = "1.4.1"
+version = "1.5.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -1014,7 +1015,7 @@ dependencies = [
 
 [[package]]
 name = "syssim-ir"
-version = "1.4.1"
+version = "1.5.1"
 dependencies = [
  "bincode",
  "serde",
@@ -1024,7 +1025,7 @@ dependencies = [
 
 [[package]]
 name = "syssim-lang"
-version = "1.4.1"
+version = "1.5.1"
 dependencies = [
  "syssim-catalog",
  "syssim-ir",
@@ -1032,7 +1033,7 @@ dependencies = [
 
 [[package]]
 name = "syssim-live"
-version = "1.4.1"
+version = "1.5.1"
 dependencies = [
  "clap",
  "hdrhistogram",
@@ -1048,7 +1049,7 @@ dependencies = [
 
 [[package]]
 name = "syssim-lsp"
-version = "1.4.1"
+version = "1.5.1"
 dependencies = [
  "serde_json",
  "syssim-catalog",
@@ -1059,7 +1060,7 @@ dependencies = [
 
 [[package]]
 name = "syssim-tui"
-version = "1.4.1"
+version = "1.5.1"
 dependencies = [
  "clap",
  "crossterm",
@@ -1076,7 +1077,7 @@ dependencies = [
 
 [[package]]
 name = "syssim-wasm"
-version = "1.4.1"
+version = "1.5.1"
 dependencies = [
  "js-sys",
  "serde",

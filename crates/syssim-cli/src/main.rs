@@ -28,6 +28,10 @@ enum Catalog {
 )]
 enum Cli {
     ExplainDrift(diagnosis::Args),
+    ExternalTest {
+        #[command(subcommand)]
+        cmd: syssim_live::external::Command,
+    },
     BlindTest(syssim_live::blind::Options),
     Live(syssim_live::Live),
     Catalog {
@@ -202,6 +206,7 @@ enum Cli {
         op: Option<String>,
     },
     /// Run all scenarios and evaluate SLA assertions.
+    #[command(visible_alias = "sim")]
     Run {
         infra: String,
         #[arg(long)]
@@ -284,6 +289,14 @@ fn execute() -> ResultOf<bool> {
     }
     match Cli::parse_from(args) {
         Cli::ExplainDrift(a) => return diagnosis::explain(a),
+        Cli::ExternalTest { cmd } => {
+            return Ok(syssim_live::external::run(cmd).unwrap_or_else(|e| {
+                eprintln!(
+                    "INVALID {e} (n = 1 external incident; not a multi-trial statistical bound)"
+                );
+                false
+            }))
+        }
         Cli::BlindTest(args) => {
             let ir = load(
                 args.infra.clone(),

@@ -1,0 +1,5 @@
+profile storefront {
+  endpoint /orders {
+    cpu_cost: 2ms
+  }
+}

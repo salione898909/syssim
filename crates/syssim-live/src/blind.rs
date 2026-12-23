@@ -298,7 +298,7 @@ fn fit_low(ir: &mut SysSimIr, low: &[Probe]) -> Result<String> {
         endpoint.db_writes
     ))
 }
-fn hash(data: &[u8]) -> String {
+pub(super) fn hash(data: &[u8]) -> String {
     format!("{:x}", Sha256::digest(data))
 }
 fn write(path: &str, data: &[u8]) -> io::Result<()> {
@@ -941,7 +941,7 @@ pub fn run(mut ir: SysSimIr, mut o: Options) -> Result<bool> {
     println!("4/4 {md}");
     Ok(pass)
 }
-fn utc() -> Result<String> {
+pub(super) fn utc() -> Result<String> {
     let t = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)?
         .as_secs();

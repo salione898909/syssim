@@ -90,7 +90,7 @@ impl Canvas<'_> {
         }
     }
     fn rule(&mut self, y: usize, label: &str) {
-        let ch = if self.ascii { "-" } else { "─" };
+        let ch = "-";
         self.line(y, ACC, format!("{label}  {}", ch.repeat(self.w)))
     }
     fn button(&mut self, x: usize, y: usize, label: &str, key: K) -> usize {
@@ -361,7 +361,13 @@ fn overview(v: &mut Canvas, s: &AppState, a: &Simulation) {
             )
         }
     }
-    v.card(1, split, left, upper, "CLUSTER TOPOLOGY");
+    v.card(
+        1,
+        split,
+        left,
+        upper,
+        &format!("CLUSTER TOPOLOGY   doomed_db_pct={:.2}", r.db_zombie_pct),
+    );
     let mut rows = vec![];
     let regional = i.hosts.iter().any(|h| h.region != i.hosts[0].region);
     let mut ordered: Vec<_> = i.nodes.iter().enumerate().collect();
@@ -439,6 +445,22 @@ fn overview(v: &mut Canvas, s: &AppState, a: &Simulation) {
         if regional {
             let h = &i.hosts[n.host_id as usize];
             route = format!("{} / {} / {}", h.region, h.name, n.name)
+        }
+        match n.kind {
+            Service {
+                max_in_flight: cap @ 1..,
+                ..
+            } => route = format!("{} max_in_flight={cap}", n.name),
+            PostgresCluster {
+                pool_discipline, ..
+            } => {
+                route = format!(
+                    "{} pool_discipline={}",
+                    n.name,
+                    format!("{pool_discipline:?}").to_ascii_lowercase()
+                )
+            }
+            _ => {}
         }
         let detail = format!("x{count} {usage:>3}% {state}");
         let len = (left - 6).saturating_sub(detail.len());
@@ -1468,7 +1490,7 @@ pub fn render(frame: &mut Frame, s: &AppState) {
         h,
         theme: s.theme,
         mono: s.mono || s.theme == 4,
-        ascii: s.ascii,
+        ascii: true,
     };
     v.hits.0.clear();
     if w < 60 || h < 18 {

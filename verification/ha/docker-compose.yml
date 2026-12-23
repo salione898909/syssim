@@ -61,6 +61,7 @@ services:
       INIT
       exec docker-entrypoint.sh postgres -c wal_level=replica -c max_wal_senders="$$WAL_SENDERS" -c max_connections="$$POOL_MAX"
     environment:
+      POOL_DISCIPLINE: fifo
       POOL_MAX: '80'
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-test-only}
       WAL_SENDERS: '10'
@@ -88,6 +89,7 @@ services:
       fi
       exec docker-entrypoint.sh postgres -c hot_standby=on -c max_wal_senders="$$WAL_SENDERS" -c max_connections="$$POOL_MAX"
     environment:
+      POOL_DISCIPLINE: fifo
       POOL_MAX: '80'
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local-test-only}
       PRIMARY_HOST: postgres-primary

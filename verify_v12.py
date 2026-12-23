@@ -120,9 +120,9 @@ def finish(tmp):
         if tab=='blast': assert '[ Metastable ]' in frame
         (v/('tui_v12_'+tab+'.txt')).write_text(frame)
         g.say(tab,'non_ascii == 0')
-    assert '1.4.1' in g.cli('--version')
+    assert '1.5.1' in g.cli('--version')
     g.run('python3','scripts/release_bundle.py')
-    dest=Path('dist/syssim-v1.4.1')
+    dest=Path('dist/syssim-v1.5.1')
     assert (dest/f/'social.infra').is_file()
     for line in (dest/'SHA256SUMS.txt').read_text().splitlines():
         sha,file=line.split('  ',1)

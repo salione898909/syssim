@@ -205,6 +205,7 @@ spec:
 ---
 apiVersion: v1
 data:
+  POOL_DISCIPLINE: fifo
   POOL_MAX: '80'
   WAL_SENDERS: '10'
 kind: ConfigMap
@@ -268,6 +269,7 @@ spec:
 ---
 apiVersion: v1
 data:
+  POOL_DISCIPLINE: fifo
   POOL_MAX: '80'
   PRIMARY_HOST: postgres-primary
   WAL_SENDERS: '10'

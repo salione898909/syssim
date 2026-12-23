@@ -1,0 +1,53 @@
+{
+  "label": "RETROSPECTIVE - NOT A BLIND PASS",
+  "original_lock": "eeb238282d5da74ad6b403200e5e44ea4de255ca64b47301ca878ee87c9a1a4d",
+  "report_sha256": "196df8a60f71e110034f7b9ea32318dcc2c73d2280d00bf3d258a61b109c196a",
+  "seed": 577,
+  "simulations": {
+    "fifo": {
+      "total_requests": 1440,
+      "error_count": 1072,
+      "error_bps": 7444,
+      "ok_count": 368,
+      "p50_us": 50111,
+      "p95_us": 50111,
+      "p99_us": 50111,
+      "p99_censored": true,
+      "ok_p50_us": 49279,
+      "ok_p99_us": 49695,
+      "recovered": null,
+      "db_busy_us": 3014605,
+      "db_zombie_slot_us": 1801029
+    },
+    "random": {
+      "total_requests": 1440,
+      "error_count": 574,
+      "error_bps": 3986,
+      "ok_count": 866,
+      "p50_us": 43871,
+      "p95_us": 50111,
+      "p99_us": 50111,
+      "p99_censored": true,
+      "ok_p50_us": 35135,
+      "ok_p99_us": 49279,
+      "recovered": null,
+      "db_busy_us": 3001694,
+      "db_zombie_slot_us": 134454
+    },
+    "lifo": {
+      "total_requests": 1440,
+      "error_count": 535,
+      "error_bps": 3715,
+      "ok_count": 905,
+      "p50_us": 29967,
+      "p95_us": 50111,
+      "p99_us": 50111,
+      "p99_censored": true,
+      "ok_p50_us": 28159,
+      "ok_p99_us": 33951,
+      "recovered": null,
+      "db_busy_us": 2997266,
+      "db_zombie_slot_us": 0
+    }
+  }
+}

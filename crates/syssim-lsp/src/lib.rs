@@ -238,9 +238,9 @@ impl Server {
  Some("op")=>"scenario seed duration workload constant ramp spike chaos at kill delay kill_host kill_region for assert error_rate p99",
  Some("prof")=>"profile endpoint usl cpu_cost ram_alloc db_reads alpha beta",
  _ if context.contains("redis")=>"offline_latency client_timeout hit_rate base_latency maxmemory max_clients eviction_lru",
- _ if context.contains("postgres")=>"pool_max pool_acquire_timeout max_iops primary_count replica_count lock_contention",
+ _ if context.contains("postgres")=>"pool_max pool_discipline pool_acquire_timeout max_iops primary_count replica_count lock_contention",
  _ if context.contains("gateway")=>"circuit_breaker max_rps timeout cb_open_duration cb_err_threshold",
- _ if context.contains("service")=>"replicas min_replicas autoscale workers_per_replica base_mem timeout max_retries retry_budget",
+ _ if context.contains("service")=>"replicas min_replicas autoscale workers_per_replica max_in_flight base_mem timeout max_retries retry_budget",
  _ if context.contains("route")=>"failover async on_miss",
  _=>"cluster host node link route service gateway replicas min_replicas autoscale circuit_breaker failover kill_region"
  };
@@ -301,6 +301,12 @@ impl Server {
         }
         if matches!(key, "offline_latency" | "client_timeout") {
             return json!({"contents":{"kind":"plaintext","value":"Redis offline failure delay before fallback, e.g. 10ms. Defaults to zero."}});
+        }
+        if key == "pool_discipline" {
+            return json!({"contents":{"kind":"plaintext","value":"Go database/sql uses random. Model HikariCP / sqlx / PgBouncer with fifo (default), CoDel / load-shedding pools with lifo. Check actual runtime behavior."}});
+        }
+        if key == "max_in_flight" {
+            return json!({"contents":{"kind":"plaintext","value":"Per-replica cap across workers and downstream calls. Zero disables admission shedding."}});
         }
         if key == "pool_acquire_timeout" {
             return json!({"contents":{"kind":"plaintext","value":"Postgres connection wait limit, e.g. 34ms. Zero uses the request deadline."}});

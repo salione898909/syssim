@@ -1,0 +1,20 @@
+[
+  {
+    "code": "POOL_DISCIPLINE_MISMATCH",
+    "phase": "Cache offline",
+    "reason": "Excess 1225.5 bps, at least 30% doomed DB time and success median at least 25% too high.",
+    "recommendation": "FIFO may admit requests near their deadlines. Check the runtime. Go database/sql uses TakeRandom() (pool_discipline: random). Use pool_discipline: lifo only for newest-first pools."
+  },
+  {
+    "code": "DB_POOL_ACQUIRE_TIMEOUT_DRIFT",
+    "phase": "Cache offline",
+    "reason": "Excess 1225.5 bps, db_zombie_pct 59.74344897590232, p99 censored true.",
+    "recommendation": "Inspect postgres db pool_max 1. Match pool_acquire_timeout to the application's DB connection acquisition timeout."
+  },
+  {
+    "code": "WITHIN_GRID_RESOLUTION",
+    "phase": "Capacity",
+    "reason": "Absolute difference 0 RPS at ±25 RPS.",
+    "recommendation": "Use a finer grid before changing the model."
+  }
+]

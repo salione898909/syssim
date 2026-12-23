@@ -1,0 +1,3006 @@
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "edge"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "syssim.fixture"
+          },
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000000001",
+              "spanId": "0000000000000065",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600000000000",
+              "endTimeUnixNano": "1735689600002100000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                },
+                {
+                  "key": "http.request.body.size",
+                  "value": {
+                    "intValue": "1024"
+                  }
+                },
+                {
+                  "key": "http.response.body.size",
+                  "value": {
+                    "intValue": "2048"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "00000000000000000000000000000001",
+              "spanId": "0000000000000066",
+              "name": "POST orders",
+              "startTimeUnixNano": "1735689600000100000",
+              "endTimeUnixNano": "1735689600001950000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "orders"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000065"
+            },
+            {
+              "traceId": "00000000000000000000000000000002",
+              "spanId": "00000000000000c9",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600008000000",
+              "endTimeUnixNano": "1735689600010105000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                },
+                {
+                  "key": "http.request.body.size",
+                  "value": {
+                    "intValue": "1024"
+                  }
+                },
+                {
+                  "key": "http.response.body.size",
+                  "value": {
+                    "intValue": "2048"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "00000000000000000000000000000002",
+              "spanId": "00000000000000ca",
+              "name": "POST orders",
+              "startTimeUnixNano": "1735689600008100000",
+              "endTimeUnixNano": "1735689600009950000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "orders"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000000c9"
+            },
+            {
+              "traceId": "00000000000000000000000000000003",
+              "spanId": "000000000000012d",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600016000000",
+              "endTimeUnixNano": "1735689600018110000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                },
+                {
+                  "key": "http.request.body.size",
+                  "value": {
+                    "intValue": "1024"
+                  }
+                },
+                {
+                  "key": "http.response.body.size",
+                  "value": {
+                    "intValue": "2048"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "00000000000000000000000000000003",
+              "spanId": "000000000000012e",
+              "name": "POST orders",
+              "startTimeUnixNano": "1735689600016100000",
+              "endTimeUnixNano": "1735689600017950000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "orders"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000012d"
+            },
+            {
+              "traceId": "00000000000000000000000000000004",
+              "spanId": "0000000000000191",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600024000000",
+              "endTimeUnixNano": "1735689600026115000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                },
+                {
+                  "key": "http.request.body.size",
+                  "value": {
+                    "intValue": "1024"
+                  }
+                },
+                {
+                  "key": "http.response.body.size",
+                  "value": {
+                    "intValue": "2048"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "00000000000000000000000000000004",
+              "spanId": "0000000000000192",
+              "name": "POST orders",
+              "startTimeUnixNano": "1735689600024100000",
+              "endTimeUnixNano": "1735689600025950000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "orders"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000191"
+            },
+            {
+              "traceId": "00000000000000000000000000000005",
+              "spanId": "00000000000001f5",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600032000000",
+              "endTimeUnixNano": "1735689600034120000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                },
+                {
+                  "key": "http.request.body.size",
+                  "value": {
+                    "intValue": "1024"
+                  }
+                },
+                {
+                  "key": "http.response.body.size",
+                  "value": {
+                    "intValue": "2048"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "00000000000000000000000000000005",
+              "spanId": "00000000000001f6",
+              "name": "POST orders",
+              "startTimeUnixNano": "1735689600032100000",
+              "endTimeUnixNano": "1735689600033950000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "orders"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000001f5"
+            },
+            {
+              "traceId": "00000000000000000000000000000006",
+              "spanId": "0000000000000259",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600040000000",
+              "endTimeUnixNano": "1735689600042125000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                },
+                {
+                  "key": "http.request.body.size",
+                  "value": {
+                    "intValue": "1024"
+                  }
+                },
+                {
+                  "key": "http.response.body.size",
+                  "value": {
+                    "intValue": "2048"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "00000000000000000000000000000006",
+              "spanId": "000000000000025a",
+              "name": "POST orders",
+              "startTimeUnixNano": "1735689600040100000",
+              "endTimeUnixNano": "1735689600041950000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "orders"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000259"
+            },
+            {
+              "traceId": "00000000000000000000000000000007",
+              "spanId": "00000000000002bd",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600048000000",
+              "endTimeUnixNano": "1735689600050130000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                },
+                {
+                  "key": "http.request.body.size",
+                  "value": {
+                    "intValue": "1024"
+                  }
+                },
+                {
+                  "key": "http.response.body.size",
+                  "value": {
+                    "intValue": "2048"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "00000000000000000000000000000007",
+              "spanId": "00000000000002be",
+              "name": "POST orders",
+              "startTimeUnixNano": "1735689600048100000",
+              "endTimeUnixNano": "1735689600049950000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "orders"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000002bd"
+            },
+            {
+              "traceId": "00000000000000000000000000000008",
+              "spanId": "0000000000000321",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600056000000",
+              "endTimeUnixNano": "1735689600058135000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                },
+                {
+                  "key": "http.request.body.size",
+                  "value": {
+                    "intValue": "1024"
+                  }
+                },
+                {
+                  "key": "http.response.body.size",
+                  "value": {
+                    "intValue": "2048"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "00000000000000000000000000000008",
+              "spanId": "0000000000000322",
+              "name": "POST orders",
+              "startTimeUnixNano": "1735689600056100000",
+              "endTimeUnixNano": "1735689600057950000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "orders"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000321"
+            },
+            {
+              "traceId": "00000000000000000000000000000009",
+              "spanId": "0000000000000385",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600064000000",
+              "endTimeUnixNano": "1735689600066140000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                },
+                {
+                  "key": "http.request.body.size",
+                  "value": {
+                    "intValue": "1024"
+                  }
+                },
+                {
+                  "key": "http.response.body.size",
+                  "value": {
+                    "intValue": "2048"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "00000000000000000000000000000009",
+              "spanId": "0000000000000386",
+              "name": "POST orders",
+              "startTimeUnixNano": "1735689600064100000",
+              "endTimeUnixNano": "1735689600065950000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "orders"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000385"
+            },
+            {
+              "traceId": "0000000000000000000000000000000a",
+              "spanId": "00000000000003e9",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600072000000",
+              "endTimeUnixNano": "1735689600074145000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                },
+                {
+                  "key": "http.request.body.size",
+                  "value": {
+                    "intValue": "1024"
+                  }
+                },
+                {
+                  "key": "http.response.body.size",
+                  "value": {
+                    "intValue": "2048"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "0000000000000000000000000000000a",
+              "spanId": "00000000000003ea",
+              "name": "POST orders",
+              "startTimeUnixNano": "1735689600072100000",
+              "endTimeUnixNano": "1735689600073950000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "orders"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000003e9"
+            },
+            {
+              "traceId": "0000000000000000000000000000000b",
+              "spanId": "000000000000044d",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600080000000",
+              "endTimeUnixNano": "1735689600082150000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                },
+                {
+                  "key": "http.request.body.size",
+                  "value": {
+                    "intValue": "1024"
+                  }
+                },
+                {
+                  "key": "http.response.body.size",
+                  "value": {
+                    "intValue": "2048"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "0000000000000000000000000000000b",
+              "spanId": "000000000000044e",
+              "name": "POST orders",
+              "startTimeUnixNano": "1735689600080100000",
+              "endTimeUnixNano": "1735689600081950000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "orders"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000044d"
+            },
+            {
+              "traceId": "0000000000000000000000000000000c",
+              "spanId": "00000000000004b1",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600088000000",
+              "endTimeUnixNano": "1735689600090155000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                },
+                {
+                  "key": "http.request.body.size",
+                  "value": {
+                    "intValue": "1024"
+                  }
+                },
+                {
+                  "key": "http.response.body.size",
+                  "value": {
+                    "intValue": "2048"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "0000000000000000000000000000000c",
+              "spanId": "00000000000004b2",
+              "name": "POST orders",
+              "startTimeUnixNano": "1735689600088100000",
+              "endTimeUnixNano": "1735689600089950000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "orders"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000004b1"
+            },
+            {
+              "traceId": "0000000000000000000000000000000d",
+              "spanId": "0000000000000515",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600096000000",
+              "endTimeUnixNano": "1735689600098160000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                },
+                {
+                  "key": "http.request.body.size",
+                  "value": {
+                    "intValue": "1024"
+                  }
+                },
+                {
+                  "key": "http.response.body.size",
+                  "value": {
+                    "intValue": "2048"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "0000000000000000000000000000000d",
+              "spanId": "0000000000000516",
+              "name": "POST orders",
+              "startTimeUnixNano": "1735689600096100000",
+              "endTimeUnixNano": "1735689600097950000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "orders"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000515"
+            },
+            {
+              "traceId": "0000000000000000000000000000000e",
+              "spanId": "0000000000000579",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600104000000",
+              "endTimeUnixNano": "1735689600106165000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                },
+                {
+                  "key": "http.request.body.size",
+                  "value": {
+                    "intValue": "1024"
+                  }
+                },
+                {
+                  "key": "http.response.body.size",
+                  "value": {
+                    "intValue": "2048"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "0000000000000000000000000000000e",
+              "spanId": "000000000000057a",
+              "name": "POST orders",
+              "startTimeUnixNano": "1735689600104100000",
+              "endTimeUnixNano": "1735689600105950000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "orders"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000579"
+            },
+            {
+              "traceId": "0000000000000000000000000000000f",
+              "spanId": "00000000000005dd",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600112000000",
+              "endTimeUnixNano": "1735689600114170000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                },
+                {
+                  "key": "http.request.body.size",
+                  "value": {
+                    "intValue": "1024"
+                  }
+                },
+                {
+                  "key": "http.response.body.size",
+                  "value": {
+                    "intValue": "2048"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "0000000000000000000000000000000f",
+              "spanId": "00000000000005de",
+              "name": "POST orders",
+              "startTimeUnixNano": "1735689600112100000",
+              "endTimeUnixNano": "1735689600113950000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "orders"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000005dd"
+            },
+            {
+              "traceId": "00000000000000000000000000000010",
+              "spanId": "0000000000000641",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600120000000",
+              "endTimeUnixNano": "1735689600122175000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                },
+                {
+                  "key": "http.request.body.size",
+                  "value": {
+                    "intValue": "1024"
+                  }
+                },
+                {
+                  "key": "http.response.body.size",
+                  "value": {
+                    "intValue": "2048"
+                  }
+                },
+                {
+                  "key": "http.request.method",
+                  "value": {
+                    "stringValue": "POST"
+                  }
+                }
+              ]
+            },
+            {
+              "traceId": "00000000000000000000000000000010",
+              "spanId": "0000000000000642",
+              "name": "POST orders",
+              "startTimeUnixNano": "1735689600120100000",
+              "endTimeUnixNano": "1735689600121950000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "orders"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000641"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "resource": {
+        "attributes": [
+          {
+            "key": "service.name",
+            "value": {
+              "stringValue": "orders"
+            }
+          }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": {
+            "name": "syssim.fixture"
+          },
+          "spans": [
+            {
+              "traceId": "00000000000000000000000000000001",
+              "spanId": "0000000000000067",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600000150000",
+              "endTimeUnixNano": "1735689600001890000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000066"
+            },
+            {
+              "traceId": "00000000000000000000000000000001",
+              "spanId": "0000000000000068",
+              "name": "GET",
+              "startTimeUnixNano": "1735689600000300000",
+              "endTimeUnixNano": "1735689600000580000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "cache"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "redis"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000067"
+            },
+            {
+              "traceId": "00000000000000000000000000000001",
+              "spanId": "000000000000006a",
+              "name": "INSERT orders",
+              "startTimeUnixNano": "1735689600001150000",
+              "endTimeUnixNano": "1735689600001750000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "INSERT"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000067"
+            },
+            {
+              "traceId": "00000000000000000000000000000001",
+              "spanId": "000000000000006b",
+              "name": "publish",
+              "startTimeUnixNano": "1735689600001600000",
+              "endTimeUnixNano": "1735689600002010000",
+              "kind": 4,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "events_queue"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000067"
+            },
+            {
+              "traceId": "00000000000000000000000000000002",
+              "spanId": "00000000000000cb",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600008150000",
+              "endTimeUnixNano": "1735689600009890000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000000ca"
+            },
+            {
+              "traceId": "00000000000000000000000000000002",
+              "spanId": "00000000000000cc",
+              "name": "GET",
+              "startTimeUnixNano": "1735689600008300000",
+              "endTimeUnixNano": "1735689600008580000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "cache"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "redis"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000000cb"
+            },
+            {
+              "traceId": "00000000000000000000000000000002",
+              "spanId": "00000000000000cd",
+              "name": "SELECT orders",
+              "startTimeUnixNano": "1735689600008600000",
+              "endTimeUnixNano": "1735689600009100000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "SELECT"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000000cb"
+            },
+            {
+              "traceId": "00000000000000000000000000000002",
+              "spanId": "00000000000000ce",
+              "name": "INSERT orders",
+              "startTimeUnixNano": "1735689600009150000",
+              "endTimeUnixNano": "1735689600009750000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "INSERT"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000000cb"
+            },
+            {
+              "traceId": "00000000000000000000000000000002",
+              "spanId": "00000000000000cf",
+              "name": "publish",
+              "startTimeUnixNano": "1735689600009600000",
+              "endTimeUnixNano": "1735689600010010000",
+              "kind": 4,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "events_queue"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000000cb"
+            },
+            {
+              "traceId": "00000000000000000000000000000003",
+              "spanId": "000000000000012f",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600016150000",
+              "endTimeUnixNano": "1735689600017890000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000012e"
+            },
+            {
+              "traceId": "00000000000000000000000000000003",
+              "spanId": "0000000000000130",
+              "name": "GET",
+              "startTimeUnixNano": "1735689600016300000",
+              "endTimeUnixNano": "1735689600016580000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "cache"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "redis"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000012f"
+            },
+            {
+              "traceId": "00000000000000000000000000000003",
+              "spanId": "0000000000000131",
+              "name": "SELECT orders",
+              "startTimeUnixNano": "1735689600016600000",
+              "endTimeUnixNano": "1735689600017100000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "SELECT"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000012f"
+            },
+            {
+              "traceId": "00000000000000000000000000000003",
+              "spanId": "0000000000000132",
+              "name": "INSERT orders",
+              "startTimeUnixNano": "1735689600017150000",
+              "endTimeUnixNano": "1735689600017750000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "INSERT"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000012f"
+            },
+            {
+              "traceId": "00000000000000000000000000000003",
+              "spanId": "0000000000000133",
+              "name": "publish",
+              "startTimeUnixNano": "1735689600017600000",
+              "endTimeUnixNano": "1735689600018010000",
+              "kind": 4,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "events_queue"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000012f"
+            },
+            {
+              "traceId": "00000000000000000000000000000004",
+              "spanId": "0000000000000193",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600024150000",
+              "endTimeUnixNano": "1735689600025890000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000192"
+            },
+            {
+              "traceId": "00000000000000000000000000000004",
+              "spanId": "0000000000000194",
+              "name": "GET",
+              "startTimeUnixNano": "1735689600024300000",
+              "endTimeUnixNano": "1735689600024580000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "cache"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "redis"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000193"
+            },
+            {
+              "traceId": "00000000000000000000000000000004",
+              "spanId": "0000000000000195",
+              "name": "SELECT orders",
+              "startTimeUnixNano": "1735689600024600000",
+              "endTimeUnixNano": "1735689600025100000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "SELECT"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000193"
+            },
+            {
+              "traceId": "00000000000000000000000000000004",
+              "spanId": "0000000000000196",
+              "name": "INSERT orders",
+              "startTimeUnixNano": "1735689600025150000",
+              "endTimeUnixNano": "1735689600025750000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "INSERT"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000193"
+            },
+            {
+              "traceId": "00000000000000000000000000000004",
+              "spanId": "0000000000000197",
+              "name": "publish",
+              "startTimeUnixNano": "1735689600025600000",
+              "endTimeUnixNano": "1735689600026010000",
+              "kind": 4,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "events_queue"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000193"
+            },
+            {
+              "traceId": "00000000000000000000000000000005",
+              "spanId": "00000000000001f7",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600032150000",
+              "endTimeUnixNano": "1735689600033890000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000001f6"
+            },
+            {
+              "traceId": "00000000000000000000000000000005",
+              "spanId": "00000000000001f8",
+              "name": "GET",
+              "startTimeUnixNano": "1735689600032300000",
+              "endTimeUnixNano": "1735689600032580000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "cache"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "redis"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000001f7"
+            },
+            {
+              "traceId": "00000000000000000000000000000005",
+              "spanId": "00000000000001fa",
+              "name": "INSERT orders",
+              "startTimeUnixNano": "1735689600033150000",
+              "endTimeUnixNano": "1735689600033750000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "INSERT"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000001f7"
+            },
+            {
+              "traceId": "00000000000000000000000000000005",
+              "spanId": "00000000000001fb",
+              "name": "publish",
+              "startTimeUnixNano": "1735689600033600000",
+              "endTimeUnixNano": "1735689600034010000",
+              "kind": 4,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "events_queue"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000001f7"
+            },
+            {
+              "traceId": "00000000000000000000000000000006",
+              "spanId": "000000000000025b",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600040150000",
+              "endTimeUnixNano": "1735689600041890000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000025a"
+            },
+            {
+              "traceId": "00000000000000000000000000000006",
+              "spanId": "000000000000025c",
+              "name": "GET",
+              "startTimeUnixNano": "1735689600040300000",
+              "endTimeUnixNano": "1735689600040580000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "cache"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "redis"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000025b"
+            },
+            {
+              "traceId": "00000000000000000000000000000006",
+              "spanId": "000000000000025d",
+              "name": "SELECT orders",
+              "startTimeUnixNano": "1735689600040600000",
+              "endTimeUnixNano": "1735689600041100000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "SELECT"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000025b"
+            },
+            {
+              "traceId": "00000000000000000000000000000006",
+              "spanId": "000000000000025e",
+              "name": "INSERT orders",
+              "startTimeUnixNano": "1735689600041150000",
+              "endTimeUnixNano": "1735689600041750000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "INSERT"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000025b"
+            },
+            {
+              "traceId": "00000000000000000000000000000006",
+              "spanId": "000000000000025f",
+              "name": "publish",
+              "startTimeUnixNano": "1735689600041600000",
+              "endTimeUnixNano": "1735689600042010000",
+              "kind": 4,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "events_queue"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000025b"
+            },
+            {
+              "traceId": "00000000000000000000000000000007",
+              "spanId": "00000000000002bf",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600048150000",
+              "endTimeUnixNano": "1735689600049890000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000002be"
+            },
+            {
+              "traceId": "00000000000000000000000000000007",
+              "spanId": "00000000000002c0",
+              "name": "GET",
+              "startTimeUnixNano": "1735689600048300000",
+              "endTimeUnixNano": "1735689600048580000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "cache"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "redis"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000002bf"
+            },
+            {
+              "traceId": "00000000000000000000000000000007",
+              "spanId": "00000000000002c1",
+              "name": "SELECT orders",
+              "startTimeUnixNano": "1735689600048600000",
+              "endTimeUnixNano": "1735689600049100000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "SELECT"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000002bf"
+            },
+            {
+              "traceId": "00000000000000000000000000000007",
+              "spanId": "00000000000002c2",
+              "name": "INSERT orders",
+              "startTimeUnixNano": "1735689600049150000",
+              "endTimeUnixNano": "1735689600049750000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "INSERT"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000002bf"
+            },
+            {
+              "traceId": "00000000000000000000000000000007",
+              "spanId": "00000000000002c3",
+              "name": "publish",
+              "startTimeUnixNano": "1735689600049600000",
+              "endTimeUnixNano": "1735689600050010000",
+              "kind": 4,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "events_queue"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000002bf"
+            },
+            {
+              "traceId": "00000000000000000000000000000008",
+              "spanId": "0000000000000323",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600056150000",
+              "endTimeUnixNano": "1735689600057890000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000322"
+            },
+            {
+              "traceId": "00000000000000000000000000000008",
+              "spanId": "0000000000000324",
+              "name": "GET",
+              "startTimeUnixNano": "1735689600056300000",
+              "endTimeUnixNano": "1735689600056580000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "cache"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "redis"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000323"
+            },
+            {
+              "traceId": "00000000000000000000000000000008",
+              "spanId": "0000000000000325",
+              "name": "SELECT orders",
+              "startTimeUnixNano": "1735689600056600000",
+              "endTimeUnixNano": "1735689600057100000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "SELECT"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000323"
+            },
+            {
+              "traceId": "00000000000000000000000000000008",
+              "spanId": "0000000000000326",
+              "name": "INSERT orders",
+              "startTimeUnixNano": "1735689600057150000",
+              "endTimeUnixNano": "1735689600057750000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "INSERT"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000323"
+            },
+            {
+              "traceId": "00000000000000000000000000000008",
+              "spanId": "0000000000000327",
+              "name": "publish",
+              "startTimeUnixNano": "1735689600057600000",
+              "endTimeUnixNano": "1735689600058010000",
+              "kind": 4,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "events_queue"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000323"
+            },
+            {
+              "traceId": "00000000000000000000000000000009",
+              "spanId": "0000000000000387",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600064150000",
+              "endTimeUnixNano": "1735689600065890000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000386"
+            },
+            {
+              "traceId": "00000000000000000000000000000009",
+              "spanId": "0000000000000388",
+              "name": "GET",
+              "startTimeUnixNano": "1735689600064300000",
+              "endTimeUnixNano": "1735689600064580000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "cache"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "redis"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000387"
+            },
+            {
+              "traceId": "00000000000000000000000000000009",
+              "spanId": "000000000000038a",
+              "name": "INSERT orders",
+              "startTimeUnixNano": "1735689600065150000",
+              "endTimeUnixNano": "1735689600065750000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "INSERT"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000387"
+            },
+            {
+              "traceId": "00000000000000000000000000000009",
+              "spanId": "000000000000038b",
+              "name": "publish",
+              "startTimeUnixNano": "1735689600065600000",
+              "endTimeUnixNano": "1735689600066010000",
+              "kind": 4,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "events_queue"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000387"
+            },
+            {
+              "traceId": "0000000000000000000000000000000a",
+              "spanId": "00000000000003eb",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600072150000",
+              "endTimeUnixNano": "1735689600073890000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000003ea"
+            },
+            {
+              "traceId": "0000000000000000000000000000000a",
+              "spanId": "00000000000003ec",
+              "name": "GET",
+              "startTimeUnixNano": "1735689600072300000",
+              "endTimeUnixNano": "1735689600072580000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "cache"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "redis"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000003eb"
+            },
+            {
+              "traceId": "0000000000000000000000000000000a",
+              "spanId": "00000000000003ed",
+              "name": "SELECT orders",
+              "startTimeUnixNano": "1735689600072600000",
+              "endTimeUnixNano": "1735689600073100000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "SELECT"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000003eb"
+            },
+            {
+              "traceId": "0000000000000000000000000000000a",
+              "spanId": "00000000000003ee",
+              "name": "INSERT orders",
+              "startTimeUnixNano": "1735689600073150000",
+              "endTimeUnixNano": "1735689600073750000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "INSERT"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000003eb"
+            },
+            {
+              "traceId": "0000000000000000000000000000000a",
+              "spanId": "00000000000003ef",
+              "name": "publish",
+              "startTimeUnixNano": "1735689600073600000",
+              "endTimeUnixNano": "1735689600074010000",
+              "kind": 4,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "events_queue"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000003eb"
+            },
+            {
+              "traceId": "0000000000000000000000000000000b",
+              "spanId": "000000000000044f",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600080150000",
+              "endTimeUnixNano": "1735689600081890000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000044e"
+            },
+            {
+              "traceId": "0000000000000000000000000000000b",
+              "spanId": "0000000000000450",
+              "name": "GET",
+              "startTimeUnixNano": "1735689600080300000",
+              "endTimeUnixNano": "1735689600080580000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "cache"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "redis"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000044f"
+            },
+            {
+              "traceId": "0000000000000000000000000000000b",
+              "spanId": "0000000000000451",
+              "name": "SELECT orders",
+              "startTimeUnixNano": "1735689600080600000",
+              "endTimeUnixNano": "1735689600081100000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "SELECT"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000044f"
+            },
+            {
+              "traceId": "0000000000000000000000000000000b",
+              "spanId": "0000000000000452",
+              "name": "INSERT orders",
+              "startTimeUnixNano": "1735689600081150000",
+              "endTimeUnixNano": "1735689600081750000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "INSERT"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000044f"
+            },
+            {
+              "traceId": "0000000000000000000000000000000b",
+              "spanId": "0000000000000453",
+              "name": "publish",
+              "startTimeUnixNano": "1735689600081600000",
+              "endTimeUnixNano": "1735689600082010000",
+              "kind": 4,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "events_queue"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000044f"
+            },
+            {
+              "traceId": "0000000000000000000000000000000c",
+              "spanId": "00000000000004b3",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600088150000",
+              "endTimeUnixNano": "1735689600089890000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000004b2"
+            },
+            {
+              "traceId": "0000000000000000000000000000000c",
+              "spanId": "00000000000004b4",
+              "name": "GET",
+              "startTimeUnixNano": "1735689600088300000",
+              "endTimeUnixNano": "1735689600088580000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "cache"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "redis"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000004b3"
+            },
+            {
+              "traceId": "0000000000000000000000000000000c",
+              "spanId": "00000000000004b5",
+              "name": "SELECT orders",
+              "startTimeUnixNano": "1735689600088600000",
+              "endTimeUnixNano": "1735689600089100000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "SELECT"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000004b3"
+            },
+            {
+              "traceId": "0000000000000000000000000000000c",
+              "spanId": "00000000000004b6",
+              "name": "INSERT orders",
+              "startTimeUnixNano": "1735689600089150000",
+              "endTimeUnixNano": "1735689600089750000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "INSERT"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000004b3"
+            },
+            {
+              "traceId": "0000000000000000000000000000000c",
+              "spanId": "00000000000004b7",
+              "name": "publish",
+              "startTimeUnixNano": "1735689600089600000",
+              "endTimeUnixNano": "1735689600090010000",
+              "kind": 4,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "events_queue"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000004b3"
+            },
+            {
+              "traceId": "0000000000000000000000000000000d",
+              "spanId": "0000000000000517",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600096150000",
+              "endTimeUnixNano": "1735689600097890000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000516"
+            },
+            {
+              "traceId": "0000000000000000000000000000000d",
+              "spanId": "0000000000000518",
+              "name": "GET",
+              "startTimeUnixNano": "1735689600096300000",
+              "endTimeUnixNano": "1735689600096580000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "cache"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "redis"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000517"
+            },
+            {
+              "traceId": "0000000000000000000000000000000d",
+              "spanId": "000000000000051a",
+              "name": "INSERT orders",
+              "startTimeUnixNano": "1735689600097150000",
+              "endTimeUnixNano": "1735689600097750000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "INSERT"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000517"
+            },
+            {
+              "traceId": "0000000000000000000000000000000d",
+              "spanId": "000000000000051b",
+              "name": "publish",
+              "startTimeUnixNano": "1735689600097600000",
+              "endTimeUnixNano": "1735689600098010000",
+              "kind": 4,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "events_queue"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000517"
+            },
+            {
+              "traceId": "0000000000000000000000000000000e",
+              "spanId": "000000000000057b",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600104150000",
+              "endTimeUnixNano": "1735689600105890000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000057a"
+            },
+            {
+              "traceId": "0000000000000000000000000000000e",
+              "spanId": "000000000000057c",
+              "name": "GET",
+              "startTimeUnixNano": "1735689600104300000",
+              "endTimeUnixNano": "1735689600104580000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "cache"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "redis"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000057b"
+            },
+            {
+              "traceId": "0000000000000000000000000000000e",
+              "spanId": "000000000000057d",
+              "name": "SELECT orders",
+              "startTimeUnixNano": "1735689600104600000",
+              "endTimeUnixNano": "1735689600105100000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "SELECT"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000057b"
+            },
+            {
+              "traceId": "0000000000000000000000000000000e",
+              "spanId": "000000000000057e",
+              "name": "INSERT orders",
+              "startTimeUnixNano": "1735689600105150000",
+              "endTimeUnixNano": "1735689600105750000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "INSERT"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000057b"
+            },
+            {
+              "traceId": "0000000000000000000000000000000e",
+              "spanId": "000000000000057f",
+              "name": "publish",
+              "startTimeUnixNano": "1735689600105600000",
+              "endTimeUnixNano": "1735689600106010000",
+              "kind": 4,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "events_queue"
+                  }
+                }
+              ],
+              "parentSpanId": "000000000000057b"
+            },
+            {
+              "traceId": "0000000000000000000000000000000f",
+              "spanId": "00000000000005df",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600112150000",
+              "endTimeUnixNano": "1735689600113890000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000005de"
+            },
+            {
+              "traceId": "0000000000000000000000000000000f",
+              "spanId": "00000000000005e0",
+              "name": "GET",
+              "startTimeUnixNano": "1735689600112300000",
+              "endTimeUnixNano": "1735689600112580000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "cache"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "redis"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000005df"
+            },
+            {
+              "traceId": "0000000000000000000000000000000f",
+              "spanId": "00000000000005e1",
+              "name": "SELECT orders",
+              "startTimeUnixNano": "1735689600112600000",
+              "endTimeUnixNano": "1735689600113100000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "SELECT"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000005df"
+            },
+            {
+              "traceId": "0000000000000000000000000000000f",
+              "spanId": "00000000000005e2",
+              "name": "INSERT orders",
+              "startTimeUnixNano": "1735689600113150000",
+              "endTimeUnixNano": "1735689600113750000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "INSERT"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000005df"
+            },
+            {
+              "traceId": "0000000000000000000000000000000f",
+              "spanId": "00000000000005e3",
+              "name": "publish",
+              "startTimeUnixNano": "1735689600113600000",
+              "endTimeUnixNano": "1735689600114010000",
+              "kind": 4,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "events_queue"
+                  }
+                }
+              ],
+              "parentSpanId": "00000000000005df"
+            },
+            {
+              "traceId": "00000000000000000000000000000010",
+              "spanId": "0000000000000643",
+              "name": "POST /order",
+              "startTimeUnixNano": "1735689600120150000",
+              "endTimeUnixNano": "1735689600121890000",
+              "kind": 2,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "http.route",
+                  "value": {
+                    "stringValue": "/order"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000642"
+            },
+            {
+              "traceId": "00000000000000000000000000000010",
+              "spanId": "0000000000000644",
+              "name": "GET",
+              "startTimeUnixNano": "1735689600120300000",
+              "endTimeUnixNano": "1735689600120580000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "cache"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "redis"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "GET"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000643"
+            },
+            {
+              "traceId": "00000000000000000000000000000010",
+              "spanId": "0000000000000645",
+              "name": "SELECT orders",
+              "startTimeUnixNano": "1735689600120600000",
+              "endTimeUnixNano": "1735689600121100000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "server.address",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "SELECT"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000643"
+            },
+            {
+              "traceId": "00000000000000000000000000000010",
+              "spanId": "0000000000000646",
+              "name": "INSERT orders",
+              "startTimeUnixNano": "1735689600121150000",
+              "endTimeUnixNano": "1735689600121750000",
+              "kind": 3,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "peer.service",
+                  "value": {
+                    "stringValue": "db"
+                  }
+                },
+                {
+                  "key": "db.system",
+                  "value": {
+                    "stringValue": "postgresql"
+                  }
+                },
+                {
+                  "key": "db.operation",
+                  "value": {
+                    "stringValue": "INSERT"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000643"
+            },
+            {
+              "traceId": "00000000000000000000000000000010",
+              "spanId": "0000000000000647",
+              "name": "publish",
+              "startTimeUnixNano": "1735689600121600000",
+              "endTimeUnixNano": "1735689600122010000",
+              "kind": 4,
+              "status": {
+                "code": 1
+              },
+              "attributes": [
+                {
+                  "key": "messaging.destination.name",
+                  "value": {
+                    "stringValue": "events_queue"
+                  }
+                }
+              ],
+              "parentSpanId": "0000000000000643"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

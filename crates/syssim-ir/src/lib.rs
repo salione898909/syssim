@@ -1,3 +1,10 @@
+use bincode::Options;
+fn bounded<T: serde::de::DeserializeOwned>(b: &mut &[u8]) -> bincode::Result<T> {
+    bincode::DefaultOptions::new()
+        .with_fixint_encoding()
+        .with_limit(b.len() as u64)
+        .deserialize_from(b)
+}
 use serde::{Deserialize, Serialize};
 pub type SimTimeUs = u64;
 pub type HostId = u32;
@@ -65,9 +72,19 @@ record!(AutoscaleIr {
     scale_up_delay_us: u64,
     scale_down_delay_us: u64
 });
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PoolDiscipline {
+    #[default]
+    Fifo,
+    Random,
+    Lifo,
+}
+// Bincode is positional. Decode untagged historical nodes without the appended fields.
+macro_rules! kinds { ($kind:ident $(,$attr:meta)*) => {
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 #[serde(deny_unknown_fields)]
-pub enum NodeKindIr {
+pub enum $kind {
     Cdn {
         hit_rate_bps: u32,
         edge_latency_us: u64,
@@ -109,6 +126,7 @@ pub enum NodeKindIr {
         exponential_backoff: bool,
         base_mem_bytes: u64,
         oom_score_adj: i32,
+ $(#[$attr])* #[serde(default)] max_in_flight:u32,
     },
     Redis {
         maxmemory_bytes: u64,
@@ -129,6 +147,7 @@ pub enum NodeKindIr {
         read_from_replicas: bool,
         #[serde(default)]
         pool_acquire_timeout_us: u64,
+ $(#[$attr])* #[serde(default)] pool_discipline:PoolDiscipline,
     },
     Queue {
         max_depth: u32,
@@ -136,6 +155,9 @@ pub enum NodeKindIr {
         ack_latency_us: u64,
     },
 }
+}}
+kinds!(NodeKindIr);
+kinds!(OldKind, serde(skip));
 impl Default for NodeKindIr {
     fn default() -> Self {
         Self::Service {
@@ -149,6 +171,7 @@ impl Default for NodeKindIr {
             exponential_backoff: false,
             base_mem_bytes: 0,
             oom_score_adj: 0,
+            max_in_flight: 0,
         }
     }
 }
@@ -247,10 +270,98 @@ record!(AssertionIr {
 });
 impl SysSimIr {
     pub fn binary(&self) -> bincode::Result<Vec<u8>> {
-        bincode::serialize(self)
+        if self.nodes.iter().any(|n| match n.kind {
+            NodeKindIr::Service { max_in_flight, .. } => max_in_flight != 0,
+            NodeKindIr::PostgresCluster {
+                pool_discipline, ..
+            } => pool_discipline != PoolDiscipline::Fifo,
+            _ => false,
+        }) {
+            let mut bytes = b"SS15".to_vec();
+            bincode::serialize_into(&mut bytes, self)?;
+            Ok(bytes)
+        } else {
+            self.historical(14)
+        }
     }
     pub fn from_binary(b: &[u8]) -> bincode::Result<Self> {
-        bincode::deserialize(b)
+        if let Some(data) = b.strip_prefix(b"SS15") {
+            return bincode::deserialize(data);
+        }
+        for version in [14, 13, 12] {
+            if let Ok(ir) = Self::read_old(b, version) {
+                return Ok(ir);
+            }
+        }
+        Err(Box::new(bincode::ErrorKind::Custom(
+            "invalid historical model".into(),
+        )))
+    }
+    fn read_old(mut b: &[u8], version: u8) -> bincode::Result<Self> {
+        let (provenance, cluster_name, hosts, count): (String, String, Vec<HostIr>, u64) =
+            bounded(&mut b)?;
+        let mut nodes = Vec::new();
+        for _ in 0..count {
+            let (engine, id, name, host_id) = bounded(&mut b)?;
+            let mut kind_bytes = Vec::new();
+            let mut tag = [0; 4];
+            std::io::Read::read_exact(&mut b, &mut tag)?;
+            kind_bytes.extend(tag);
+            let extra = match u32::from_le_bytes(tag) {
+                5 if version < 14 => 8,
+                6 if version == 12 => 8,
+                _ => 0,
+            };
+            // Redis and Postgres each gained a trailing u64 in earlier releases.
+            if extra > 0 {
+                let len = if tag[0] == 5 {
+                    8 + 4 + 8 + 4 + 1
+                } else {
+                    4 * 4 + 8 + 4 + 1
+                };
+                if b.len() < len {
+                    return Err(Box::new(bincode::ErrorKind::Custom("short node".into())));
+                }
+                kind_bytes.extend(&b[..len]);
+                kind_bytes.extend([0; 8]);
+                b = &b[len..];
+            } else {
+                let mut input = std::io::Read::chain(&tag[..], &mut b);
+                let old: OldKind = bincode::deserialize_from(&mut input)?;
+                kind_bytes = bincode::serialize(&old)?;
+            }
+            if matches!(tag[0], 4 | 6) {
+                kind_bytes.extend([0; 4]);
+            }
+            let kind = bincode::deserialize(&kind_bytes)?;
+            let (image, max_requests, usl_alpha, usl_beta) = bounded(&mut b)?;
+            nodes.push(NodeIr {
+                engine,
+                id,
+                name,
+                host_id,
+                kind,
+                image,
+                max_requests,
+                usl_alpha,
+                usl_beta,
+            });
+        }
+        let (links, endpoints, scenarios) = bounded(&mut b)?;
+        if !b.is_empty() {
+            return Err(Box::new(bincode::ErrorKind::Custom(
+                "trailing bytes".into(),
+            )));
+        }
+        Ok(Self {
+            provenance,
+            cluster_name,
+            hosts,
+            nodes,
+            links,
+            endpoints,
+            scenarios,
+        })
     }
     pub fn json(&self) -> serde_json::Result<String> {
         serde_json::to_string_pretty(self)
@@ -331,6 +442,9 @@ pub fn default_retry_budget_bps() -> u32 {
 }
 impl SysSimIr {
     pub fn audit_binary(&self, v12: bool) -> bincode::Result<Vec<u8>> {
+        self.historical(if v12 { 12 } else { 13 })
+    }
+    fn historical(&self, version: u8) -> bincode::Result<Vec<u8>> {
         let mut bytes = bincode::serialize(&(
             &self.provenance,
             &self.cluster_name,
@@ -339,6 +453,30 @@ impl SysSimIr {
         ))?;
         for n in &self.nodes {
             let mut node = bincode::serialize(n)?;
+            match n.kind {
+                NodeKindIr::Service {
+                    max_in_flight: 0, ..
+                }
+                | NodeKindIr::PostgresCluster {
+                    pool_discipline: PoolDiscipline::Fifo,
+                    ..
+                } => {
+                    let end =
+                        bincode::serialized_size(&(&n.engine, n.id, &n.name, n.host_id, &n.kind))?
+                            as usize;
+                    node.drain(end - 4..end);
+                }
+                NodeKindIr::Service { .. } | NodeKindIr::PostgresCluster { .. } => {
+                    return Err(Box::new(bincode::ErrorKind::Custom(
+                        "legacy model lacks admission or discipline".into(),
+                    )))
+                }
+                _ => {}
+            }
+            if version == 14 {
+                bytes.extend(node);
+                continue;
+            }
             if let NodeKindIr::Redis {
                 offline_latency_us, ..
             } = n.kind
@@ -357,7 +495,7 @@ impl SysSimIr {
                 ..
             } = n.kind
             {
-                if !v12 {
+                if version != 12 {
                     bytes.extend(node);
                     continue;
                 }
@@ -368,7 +506,7 @@ impl SysSimIr {
                 }
                 let end = bincode::serialized_size(&(&n.engine, n.id, &n.name, n.host_id, &n.kind))?
                     as usize;
-                node.drain(end - 8..end);
+                node.drain(end - 12..end - 4);
             }
             bytes.extend(node);
         }

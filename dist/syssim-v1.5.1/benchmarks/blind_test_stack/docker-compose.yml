@@ -1,0 +1,32 @@
+services:
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 1s
+      timeout: 2s
+      retries: 30
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_PASSWORD: ${BLIND_DB_PASSWORD:?set by run_docker_blind_test.py}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 1s
+      timeout: 2s
+      retries: 40
+  api:
+    build: ./go_api
+    ports: ["127.0.0.1::8080"]
+    environment:
+      REDIS_CLIENT_TIMEOUT_MS: ${REDIS_CLIENT_TIMEOUT_MS:-10}
+      DB_POOL_MAX: ${DB_POOL_MAX:-1}
+      DB_POOL_ACQUIRE_TIMEOUT_MS: ${DB_POOL_ACQUIRE_TIMEOUT_MS:-35}
+      PGPASSWORD: ${BLIND_DB_PASSWORD:?set by run_docker_blind_test.py}
+      MAX_RETRIES: ${MAX_RETRIES:-0}
+      RETRY_BUDGET_PCT: ${RETRY_BUDGET_PCT:-100}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy

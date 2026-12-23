@@ -1,11 +1,11 @@
- SYSSIM v1.4.1    /    shop    /    examples/multi_region/global_shop.infra                                             
+ SYSSIM v1.5.1    /    shop    /    examples/multi_region/global_shop.infra                                             
  [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map    
  + VERDICT & POLICY --------+ + LATENCY & ERRORS ---------+ + THROUGHPUT & HEALTH -----+ + MONTHLY COST --------------+ 
  | SLA: PASS     [ESTIMATE] | | p99: 28.02 ms             | | 1,000 RPS                | | $1,446.74                  | 
  | Policy: PASS             | | p50: 4.00 ms              | | OOM 0  SPOF 0            | | $0.4129 / 1M req           | 
  | All checks passed        | | Err 4 / 0 bps             | | Limit: checkout_west     | | Seed 42                    | 
  +--------------------------+ +---------------------------+ +--------------------------+ +----------------------------+ 
- + CLUSTER TOPOLOGY --------------------------------------+ + LIVE TELEMETRY  /  now & peak --------------------------+ 
+ + CLUSTER TOPOLOGY   doomed_db_pct=0.00 -----------------+ + LIVE TELEMETRY  /  now & peak --------------------------+ 
  | eu-west-1 / host_west / checkout_west      x2   0% OK  | | Latency p99      4.00 ms     peak   28.02 ms            | 
  | us-east-1 / host_east / checkout           x2  37% OK  | | ..................###################.................. | 
  | us-west-2 / ingress_host / edge            x1  41% OK  | | Error Rate       0.00 %      peak    0.20 %             | 

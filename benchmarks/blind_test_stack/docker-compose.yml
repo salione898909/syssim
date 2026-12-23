@@ -20,6 +20,7 @@ services:
     ports: ["127.0.0.1::8080"]
     environment:
       REDIS_CLIENT_TIMEOUT_MS: ${REDIS_CLIENT_TIMEOUT_MS:-10}
+      DB_POOL_MAX: ${DB_POOL_MAX:-1}
       DB_POOL_ACQUIRE_TIMEOUT_MS: ${DB_POOL_ACQUIRE_TIMEOUT_MS:-35}
       PGPASSWORD: ${BLIND_DB_PASSWORD:?set by run_docker_blind_test.py}
       MAX_RETRIES: ${MAX_RETRIES:-0}

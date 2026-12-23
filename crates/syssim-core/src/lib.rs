@@ -40,6 +40,59 @@ const VISIT: u8 = 1;
 const SEND: u8 = 2;
 const FAIL: u8 = 3;
 const RETRY: u8 = 4;
+// Arrivals, visits and completions often form ordered streams. Merge their
+// heads with the heap of out-of-order events, using the same (time, seq)
+// order as a single heap. No assumptions about the workload or delays.
+struct Calendar {
+    streams: [VecDeque<Event>; 3],
+    heap: BinaryHeap<Reverse<Event>>,
+    count: usize,
+}
+impl Calendar {
+    fn new(cap: usize) -> Self {
+        Self {
+            streams: std::array::from_fn(|_| VecDeque::with_capacity(cap)),
+            heap: BinaryHeap::with_capacity(cap),
+            count: 0,
+        }
+    }
+    #[inline]
+    fn push(&mut self, event: Event) {
+        self.count += 1;
+        if let Some(q) = self.streams.get_mut(event.action as usize) {
+            if q.back().is_none_or(|last| last.at <= event.at) {
+                q.push_back(event);
+                return;
+            }
+        }
+        self.heap.push(Reverse(event))
+    }
+    #[inline]
+    fn pop(&mut self) -> Option<Event> {
+        if self.count == 0 {
+            return None;
+        }
+        self.count -= 1;
+        let mut min = self
+            .heap
+            .peek()
+            .map_or((u64::MAX, u64::MAX), |e| (e.0.at, e.0.seq));
+        let mut best = 3;
+        for (k, q) in self.streams.iter().enumerate() {
+            if let Some(e) = q.front() {
+                if (e.at, e.seq) < min {
+                    best = k;
+                    min = (e.at, e.seq)
+                }
+            }
+        }
+        if best == 3 {
+            self.heap.pop().map(|e| e.0)
+        } else {
+            self.streams[best].pop_front()
+        }
+    }
+}
 #[derive(Default, Serialize, Debug)]
 pub struct Bucket {
     pub consumer_lag: Vec<u64>,
@@ -73,6 +126,8 @@ pub struct Report {
     pub timeseries: Vec<Bucket>,
     pub async_accepted: u64,
     pub async_dropped: u64,
+    #[serde(skip_serializing_if = "zero")]
+    pub admission_rejects: u64,
     pub pool_waits: u64,
     #[serde(skip_serializing_if = "zero")]
     pub cache_offline_overhead_us: u64,
@@ -126,6 +181,7 @@ struct Node {
     leak: u64,
     generation: u64,
     down: u64,
+    in_flight: u32,
     workers: u32,
     keys: u64,
     second: u64,
@@ -191,6 +247,9 @@ fn service_time(rng: &mut Pcg64, median: u64, sigma: f32) -> u64 {
     libm::round(median as f64 * libm::exp(z * sigma as f64)) as u64
 }
 fn scaled(node: &Node, n: u64, t: u64) -> u64 {
+    if node.alpha == 0 && node.beta == 0 {
+        return t;
+    }
     let k = n.saturating_sub(1);
     t.saturating_add(fraction(
         t,
@@ -390,6 +449,7 @@ fn memory(ir: &SysSimIr, h: usize, m: &mut Memory, nodes: &mut [Node], t: u64) -
             m.leaked_bytes = m.leaked_bytes.saturating_sub(v.leak);
             v.leak = 0;
             v.base = 0;
+            v.in_flight = 0;
             v.workers = 0;
             v.keys = 0;
             v.wal = 0;
@@ -430,7 +490,14 @@ fn release(
         let h = ir.nodes[i].host_id as usize;
         let m = &mut out.hosts[h];
         let e = &ir.endpoints[r.ep as usize];
-        n.workers = n.workers.saturating_sub(1);
+        if let Service {
+            max_in_flight: 1.., ..
+        } = ir.nodes[i].kind
+        {
+            n.in_flight -= 1;
+        } else {
+            n.workers = n.workers.saturating_sub(1);
+        }
         n.rss = n.rss.saturating_sub(e.ram_alloc_bytes);
         m.anon_pages_bytes = m.anon_pages_bytes.saturating_sub(e.ram_alloc_bytes);
         if failed {
@@ -634,20 +701,20 @@ pub fn run_observed(
         .iter()
         .map(|h| vec![0u64; h.cpu_cores as usize])
         .collect();
-    let mut queue = BinaryHeap::with_capacity(initial + s.workloads.len());
+    let mut queue = Calendar::new(initial + s.workloads.len());
     let mut seq = 0u64;
     macro_rules! schedule {
         ($time:expr,$id:expr,$action:expr) => {{
             seq = seq.checked_add(1).ok_or("event sequence overflow")?;
-            if queue.len() > 2_000_000 {
+            if queue.count > 2_000_000 {
                 return Err("E013 pending event budget exceeded".into());
             }
-            queue.push(Reverse(Event {
+            queue.push(Event {
                 at: $time,
                 id: $id,
                 seq,
                 action: $action,
-            }));
+            });
         }};
     }
     for i in 0..ir.nodes.len() {
@@ -701,12 +768,12 @@ pub fn run_observed(
     let mut edges = edges.into_iter().peekable();
     let mut enabled = std::collections::BTreeSet::new();
     let mut next_edge = 0;
-    'events: while let Some(Reverse(Event {
+    'events: while let Some(Event {
         at: t,
         mut id,
         mut action,
         seq: ticket,
-    })) = queue.pop()
+    }) = queue.pop()
     {
         // A slot may be reused before an old pool deadline fires.
         if action == EXPIRE && arena[id as usize].waiting != Some(ticket) {
@@ -819,14 +886,26 @@ pub fn run_observed(
         }
         if action == WAKE {
             let n = &mut nodes[id as usize];
-            if let PostgresCluster { pool_max, .. } = ir.nodes[id as usize].kind {
-                if n.workers >= pool_max {
-                    continue;
-                }
-            }
-            let Some(front) = n.waiters.pop_front() else {
+            let PostgresCluster {
+                pool_max,
+                pool_discipline,
+                ..
+            } = ir.nodes[id as usize].kind
+            else {
                 continue;
             };
+            if n.workers >= pool_max || n.waiters.is_empty() {
+                continue;
+            }
+            let front = match pool_discipline {
+                PoolDiscipline::Fifo => n.waiters.pop_front(),
+                PoolDiscipline::Lifo => n.waiters.pop_back(),
+                PoolDiscipline::Random => {
+                    let idx = (rng.next_u64() % n.waiters.len() as u64) as usize;
+                    n.waiters.swap_remove_back(idx)
+                }
+            }
+            .expect("nonempty pool queue");
             if arena[front as usize].expiry() <= t && !n.waiters.is_empty() {
                 schedule!(t, id, WAKE)
             }
@@ -1219,6 +1298,7 @@ pub fn run_observed(
                     }
                     Service {
                         workers_per_replica,
+                        max_in_flight,
                         timeout_us,
                         retry_budget_bps,
                         ..
@@ -1226,17 +1306,34 @@ pub fn run_observed(
                         if retry_budget_bps < 10000 && r.retries == 0 {
                             n.budget.primary(t)
                         }
-                        if n.workers
-                            >= workers_per_replica.saturating_mul(live(&active, t, key, n.replicas))
-                            || r.held == r.leases.len()
-                        {
+                        let replicas = live(&active, t, key, n.replicas);
+                        let slots = workers_per_replica.saturating_mul(replicas);
+                        let capped = max_in_flight != 0;
+                        if capped && n.in_flight >= max_in_flight.saturating_mul(replicas) {
+                            failed = true;
+                            shed = true;
+                            add!(out.admission_rejects, 1);
+                        } else if (!capped && n.workers >= slots) || r.held == r.leases.len() {
                             failed = true
                         } else {
                             if timeout_us > 0 {
                                 r.deadline = r.deadline.min(t.saturating_add(timeout_us))
                             }
                             let m = &mut out.hosts[h];
-                            add!(n.workers, 1);
+                            // The lease lasts through downstream work. Only CPU work reserves a worker.
+                            let ready = if capped {
+                                n.in_flight += 1;
+                                let ready = if n.busy.len() >= slots as usize {
+                                    n.busy.pop().unwrap().0
+                                } else {
+                                    t
+                                };
+                                n.workers = n.busy.len() as u32 + 1;
+                                ready
+                            } else {
+                                add!(n.workers, 1);
+                                t
+                            };
                             let generation = n.generation;
                             r.leases[r.held] = (key, generation);
                             add!(r.held, 1);
@@ -1284,9 +1381,21 @@ pub fn run_observed(
                                 (10000 - throttle).max(1),
                             );
                             let cost = service_time(&mut rng, cost, e.service_sigma);
-                            let lane = cpu[h].iter_mut().min().unwrap();
+                            // All lanes free at the current event time are equivalent.
+                            let lanes = &mut cpu[h];
+                            let idx =
+                                lanes
+                                    .iter()
+                                    .position(|&until| until <= t)
+                                    .unwrap_or_else(|| {
+                                        lanes.iter().enumerate().min_by_key(|(_, v)| *v).unwrap().0
+                                    });
+                            let lane = &mut lanes[idx];
                             add!(bucket.host_cpu_us[h], cost);
-                            let finish = (*lane).max(t).saturating_add(cost);
+                            let finish = (*lane).max(ready).saturating_add(cost);
+                            if capped {
+                                n.busy.push(Reverse(ready.max(finish.min(r.deadline))))
+                            }
                             *lane = (*lane).max(finish.min(r.deadline));
                             delay = (finish - t).saturating_add(memory(ir, h, m, &mut nodes, t));
                             failed = nodes[i].generation != generation;
@@ -1356,6 +1465,7 @@ pub fn run_observed(
                         wal_bytes_per_sec,
                         lock_contention_bps,
                         read_from_replicas,
+                        ..
                     } => {
                         let reads = if r.hit { 0 } else { e.db_reads as u64 };
                         let writes = e.db_writes as u64;
@@ -1651,6 +1761,7 @@ pub fn run_observed(
         )
     }
     out.victims = nodes.iter().map(|n| n.oom).collect();
+    debug_assert!(nodes.iter().all(|n| n.in_flight == 0));
     if out.db_busy_us > 0 {
         out.db_zombie_pct = 100. * out.db_zombie_slot_us as f64 / out.db_busy_us as f64;
     }
@@ -1808,4 +1919,28 @@ mod tail_tests {
         assert!((2200..2350).contains(&v[95000]));
         assert!((3050..3350).contains(&v[99000]));
     }
+}
+
+#[test]
+fn mixed_calendar_matches_heap() {
+    let mut queue = Calendar::new(32);
+    let mut reference = BinaryHeap::new();
+    let mut rng = Pcg64::seed_from_u64(1515);
+    for seq in 1..5000 {
+        let event = Event {
+            seq,
+            at: rng.next_u64() % 32,
+            id: seq as u32,
+            action: (rng.next_u32() % 10) as u8,
+        };
+        reference.push(Reverse(event));
+        queue.push(event);
+        if seq % 3 != 0 {
+            assert_eq!(queue.pop(), reference.pop().map(|e| e.0));
+        }
+    }
+    while let Some(Reverse(e)) = reference.pop() {
+        assert_eq!(queue.pop(), Some(e))
+    }
+    assert_eq!(queue.pop(), None);
 }

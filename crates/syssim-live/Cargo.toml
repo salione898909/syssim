@@ -1,6 +1,9 @@
 [package]
+license = "MIT"
+repository = "https://github.com/salione898909/syssim"
+homepage = "https://github.com/salione898909/syssim"
 name="syssim-live"
-version="1.4.1"
+version="1.5.1"
 edition="2021"
 [dependencies]
 serde={version="1",features=["derive"]}

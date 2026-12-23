@@ -590,17 +590,22 @@ pub fn compile(
                         } else {
                             None
                         };
+                        let workers_per_replica =
+                            f.count("workers_per_replica", workers, 1, 65535)?;
+                        let max_in_flight = f.count("max_in_flight", 0, 0, u32::MAX)?;
+                        if max_in_flight != 0 && max_in_flight < workers_per_replica {
+                            return Err(name.err(
+                                "E003",
+                                "max_in_flight must be zero or at least workers_per_replica",
+                            ));
+                        }
                         Service {
                             autoscale,
                             min_replicas,
                             replicas,
                             base_mem_bytes,
-                            workers_per_replica: f.count(
-                                "workers_per_replica",
-                                workers,
-                                1,
-                                65535,
-                            )?,
+                            workers_per_replica,
+                            max_in_flight,
                             timeout_us: f.num("timeout", "us", 1000000)?,
                             max_retries: f.count("max_retries", 0, 0, 100)?,
                             retry_budget_bps: f.num("retry_budget", "pct", 10000)? as u32,
@@ -641,6 +646,20 @@ pub fn compile(
                         PostgresCluster {
                             primary_count: f.count("primary_count", 1, 1, 10000)?,
                             replica_count: f.count("replica_count", 1, 0, 10000)?,
+                            pool_discipline: match f.0.remove("pool_discipline") {
+                                None => PoolDiscipline::Fifo,
+                                Some(t) => match t.v {
+                                    "fifo" => PoolDiscipline::Fifo,
+                                    "random" => PoolDiscipline::Random,
+                                    "lifo" => PoolDiscipline::Lifo,
+                                    _ => {
+                                        return Err(t.err(
+                                            "E003",
+                                            "pool_discipline expects fifo, random, lifo",
+                                        ))
+                                    }
+                                },
+                            },
                             pool_acquire_timeout_us: f.num("pool_acquire_timeout", "us", 0)?,
                             pool_max: f.count("pool_max", 100, 1, 1000000)?,
                             max_iops: f.count("max_iops", 10000, 1, u32::MAX)?,

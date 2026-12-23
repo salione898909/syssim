@@ -1,15 +1,15 @@
- SYSSIM v1.4.1    /    blind_shop    /    benchmarks/blind_test_stack/legacy.infra                                      
+ SYSSIM v1.5.1    /    blind_shop    /    benchmarks/blind_test_stack/legacy.infra                                      
  [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map    
  + VERDICT & POLICY --------+ + LATENCY & ERRORS ---------+ + THROUGHPUT & HEALTH -----+ + MONTHLY COST --------------+ 
  | SLA: PASS   [CALIBRATED] | | p99: 8.69 ms              | | 450 RPS                  | | $944.03                    | 
  | Policy: FAIL P003        | | p50: 5.25 ms              | | OOM 0  SPOF 1            | | $0.7983 / 1M req           | 
  | gateway circuit_breaker  | | Err 0 / 0 bps             | | Limit: orders            | | Seed 577                   | 
  +--------------------------+ +---------------------------+ +--------------------------+ +----------------------------+ 
- + CLUSTER TOPOLOGY --------------------------------------+ + LIVE TELEMETRY  /  now & peak --------------------------+ 
+ + CLUSTER TOPOLOGY   doomed_db_pct=0.00 -----------------+ + LIVE TELEMETRY  /  now & peak --------------------------+ 
  | gateway                                    x1   9% OK  | | Latency p99      8.69 ms     peak    8.69 ms            | 
  | gateway --[ > ]--> orders                  x1  25% OK  | | ##########################################============= | 
  | orders --[ > ]--> hot                      x1   0% OK  | | Error Rate       0.00 %      peak    0.00 %             | 
- | orders --[>>>]--> db                       x4  66% OK  | | ....................................................... | 
+ | db pool_discipline=fifo                    x4  66% OK  | | ....................................................... | 
  |                                                        | | ....................................................... | 
  |                                                        | | Host RAM         1.69 GiB    peak    1.69 GiB           | 
  |                                                        | | ####################################################### | 

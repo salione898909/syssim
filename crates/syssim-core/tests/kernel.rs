@@ -28,6 +28,7 @@ fn fixture() -> (SysSimIr, ScenarioIr) {
             exponential_backoff: true,
             base_mem_bytes: 100,
             oom_score_adj: 0,
+            max_in_flight: 0,
         },
         Redis {
             maxmemory_bytes: 1 << 30,
@@ -42,6 +43,7 @@ fn fixture() -> (SysSimIr, ScenarioIr) {
             replica_count: 1,
             pool_max: 3,
             pool_acquire_timeout_us: 0,
+            pool_discipline: Default::default(),
             max_iops: 10000,
             wal_bytes_per_sec: 100000,
             lock_contention_bps: 0,

@@ -1,11 +1,11 @@
- SYSSIM v1.4.1    /    storefront    /    examples/modular/cluster.infra                                                                                        
+ SYSSIM v1.5.1    /    storefront    /    examples/modular/cluster.infra                                                                                        
  [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map                                            
  + VERDICT & POLICY ------------------+ + LATENCY & ERRORS -------------------+ + THROUGHPUT & HEALTH ---------------+ + MONTHLY COST ------------------------+ 
  | SLA: PASS               [ESTIMATE] | | p99: 3.00 ms                        | | 1,000 RPS                          | | $550.91                              | 
  | Policy: PASS                       | | p50: 3.00 ms                        | | OOM 0  SPOF 0                      | | $0.2096 / 1M req                     | 
  | All checks passed                  | | Err 0 / 0 bps                       | | Limit: orders                      | | Seed 42                              | 
  +------------------------------------+ +-------------------------------------+ +------------------------------------+ +--------------------------------------+ 
- + CLUSTER TOPOLOGY ----------------------------------------------------------+ + LIVE TELEMETRY  /  now & peak ----------------------------------------------+ 
+ + CLUSTER TOPOLOGY   doomed_db_pct=0.00 -------------------------------------+ + LIVE TELEMETRY  /  now & peak ----------------------------------------------+ 
  | edge                                                           x1  25% OK  | | Latency p99      3.00 ms     peak    3.00 ms                                | 
  | edge --[ > ]--> orders                                         x3   2% OK  | | ########################################################################### | 
  |                                                                            | | =========================================================================== | 

@@ -65,15 +65,15 @@ def audit(tmp):
     for name,expected in ARCHIVE.items():score(name,expected)
     for tab in ['overview','blast','optimize','policy','source','export','map']:
         frame=g.cli('tui','--tab',tab,'--snapshot','120x36')
-        assert 'SYSSIM v1.4.1' in frame and 'v1.3' not in frame.splitlines()[0]
+        assert 'SYSSIM v1.5.1' in frame and 'v1.3' not in frame.splitlines()[0]
         assert all(c=='\n' or 32<=ord(c)<127 for c in frame)
-        (v/f'tui_v14_1_{tab}.txt').write_text(frame)
-    g.say('Seven TUI snapshots | SYSSIM v1.4.1 | non_ascii == 0')
+        (v/f'tui_v15_{tab}.txt').write_text(frame)
+    g.say('Seven TUI snapshots | SYSSIM v1.5.1 | non_ascii == 0')
     g.say('Gate 48 | Mocked Docker audit lifecycle, publication commitments and release integrity')
     g.run(sys.executable,'verification/test_docker_audit.py','-v')
     g.run(sys.executable,'scripts/release_bundle.py')
-    dist=Path('dist/syssim-v1.4.1')
-    assert g.run(dist/'syssim','--version').strip()=='syssim-cli 1.4.1'
+    dist=Path('dist/syssim-v1.5.1')
+    assert g.run(dist/'syssim','--version').strip()=='syssim-cli 1.5.1'
     assert 'pei-x86-64' in g.run('objdump','-f',dist/'syssim.exe')
     hashes={line[66:]:line[:64] for line in (dist/'SHA256SUMS.txt').read_text().splitlines()}
     assert hashes=={f.relative_to(dist).as_posix():sha(f) for f in dist.rglob('*') if f.is_file() and f.name!='SHA256SUMS.txt'}
@@ -87,4 +87,3 @@ def audit(tmp):
     assert int(re.findall(r'^(\d+) tests passed',log,re.M)[-1])>=105
     assert '303 language, 105 YAML, 102 telemetry rejection cases' in log
     g.say(len(hashes),'verified release files. Docker lifecycle tests are mocked.')
-    g.package(g.root.parent/'syssim-v1.4.1.zip','SysSim v1.4.1 gates 1-48 passed (historical v1.2 FAIL and v1.3 Gate 40 INCONCLUSIVE preserved)',15)

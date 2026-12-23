@@ -1,0 +1,44 @@
+cluster polyglot_microservices {
+  cloud: "aws"
+  region: "us-east-1"
+  mesh: "istio"
+  host ingress { cpu_cores: 16 ram: 64GB }
+  host compute { cpu_cores: 16 ram: 64GB }
+  host data { cpu_cores: 16 ram: 64GB }
+  node web frontend on ingress { engine: "nextjs" ssr: true }
+  node entry gateway on ingress { engine: "kong"  circuit_breaker: true timeout: 5s }
+  node bff service on compute { engine: "node_fastify"  replicas: 2 timeout: 5s }
+  node orders service on compute { engine: "go_gin"  replicas: 2 timeout: 5s }
+  node recommender service on compute { engine: "python_fastapi"  replicas: 2 timeout: 5s }
+  node billing service on compute { engine: "java_spring_boot"  replicas: 2 timeout: 5s }
+  node sales database on data { engine: "mysql"  }
+  node docs database on data { engine: "mongodb" shards: 4 consistency: "eventual" }
+  node analytics database on data { engine: "clickhouse" scan_cost_us: 800 }
+  node vectors database on data { engine: "qdrant"  }
+  node hot cache on data { engine: "valkey"  }
+  node events broker on data { engine: "rabbitmq"  }
+  link hop0 web -> entry { latency: 150us bandwidth: 10Gbps }
+  link hop1 entry -> bff { latency: 150us bandwidth: 10Gbps }
+  link hop2 bff -> orders { latency: 150us bandwidth: 10Gbps }
+  link hop3 bff -> recommender { latency: 150us bandwidth: 10Gbps }
+  link hop4 orders -> billing { latency: 150us bandwidth: 10Gbps }
+  link hop5 orders -> sales { latency: 150us bandwidth: 10Gbps }
+  link hop6 orders -> hot { latency: 150us bandwidth: 10Gbps }
+  link hop7 recommender -> docs { latency: 150us bandwidth: 10Gbps }
+  link hop8 recommender -> vectors { latency: 150us bandwidth: 10Gbps }
+  link hop9 billing -> analytics { latency: 150us bandwidth: 10Gbps }
+  link hop10 billing -> events { latency: 150us bandwidth: 10Gbps }
+  route /api/order {
+    web -> entry
+    entry -> bff
+    bff -> orders
+    bff -> recommender
+    orders -> billing
+    orders -> sales
+    orders -> hot
+    recommender -> docs
+    recommender -> vectors
+    billing -> analytics
+    billing -> events
+  }
+}
