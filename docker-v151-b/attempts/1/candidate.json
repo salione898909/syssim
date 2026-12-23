@@ -1,0 +1,258 @@
+{
+  "base": null,
+  "headline": "METASTABLE FAILURE: This retry change means a 5s spike never recovers (recovery p99 183.76 ms, error 99.91%, retries 18000). Fix: add retry_budget: 10% or lower max_retries.",
+  "pass": false,
+  "plan": {
+    "backoff": false,
+    "base": 450,
+    "bound": 24,
+    "budget": 10000,
+    "error_limit": 100,
+    "p99_limit": 50000,
+    "peak": 1125,
+    "slots": 8,
+    "timeout": 22000,
+    "tries": 4,
+    "trigger": 5,
+    "window": 20,
+    "work": 12000
+  },
+  "result": {
+    "baseline": {
+      "error_bps": 0,
+      "p99_us": 12954,
+      "requests": 2250,
+      "retries": 0,
+      "retries_suppressed_by_budget": 0
+    },
+    "baseline_ok": true,
+    "pass": false,
+    "recovery": {
+      "error_bps": 9991,
+      "p99_us": 183761,
+      "requests": 4500,
+      "retries": 18000,
+      "retries_suppressed_by_budget": 0
+    },
+    "spike": {
+      "error_bps": 9971,
+      "p99_us": 663090,
+      "requests": 5625,
+      "retries": 22436,
+      "retries_suppressed_by_budget": 0
+    },
+    "timeline": [
+      {
+        "error_bps": 0,
+        "p99_us": 13166,
+        "requests": 450,
+        "retries": 0,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 0,
+        "p99_us": 13002,
+        "requests": 450,
+        "retries": 0,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 0,
+        "p99_us": 12898,
+        "requests": 450,
+        "retries": 0,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 0,
+        "p99_us": 12935,
+        "requests": 450,
+        "retries": 0,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 0,
+        "p99_us": 12945,
+        "requests": 450,
+        "retries": 0,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 9857,
+        "p99_us": 238343,
+        "requests": 1125,
+        "retries": 4436,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 352067,
+        "requests": 1125,
+        "retries": 4500,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 459962,
+        "requests": 1125,
+        "retries": 4500,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 575399,
+        "requests": 1125,
+        "retries": 4500,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 691285,
+        "requests": 1125,
+        "retries": 4500,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 667826,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 183950,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 183847,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 183786,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 183780,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 183845,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 183696,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 183818,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 183690,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 183790,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 183723,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 183802,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 183728,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 183763,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 183751,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 183744,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 183719,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 183702,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 10000,
+        "p99_us": 183781,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      },
+      {
+        "error_bps": 9911,
+        "p99_us": 183871,
+        "requests": 450,
+        "retries": 1800,
+        "retries_suppressed_by_budget": 0
+      }
+    ]
+  },
+  "source": "HTTP client observations"
+}
