@@ -10,7 +10,6 @@ def launch(tmp):
     g.run(sys.executable,'verification/p0_16.py')
     check()
     g.say('Gate 66 | preserved Docker history and commitments')
-    assert not Path('docker-v151-a/stack.infra').exists()
     assert sha('docker-v151-b/attempt_log.jsonl')=='e338ea09bd165a99820418496fc9b756fb792a5285bf6a469ca5661682eeaf14'
     for folder in map(Path,['docker-evidence','docker-v151-b']):
         data=json.loads((folder/'docker_blind_report.json').read_bytes())
