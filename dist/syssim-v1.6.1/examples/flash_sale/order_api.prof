@@ -1,0 +1,8 @@
+profile order_api {
+  endpoint /order {
+    cpu_cost: 250us ram_alloc: 64KB ram_leak_on_err: 2KB
+    payload_in: 1KB payload_out: 2KB redis_ops: 1 db_reads: 3 db_writes: 1
+  }
+  usl orders { alpha: 0.0001 beta: 0.0000001 r_squared: 0.98 }
+  usl db { alpha: 0.0002 beta: 0.000001 r_squared: 0.97 }
+}

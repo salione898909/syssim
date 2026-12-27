@@ -1,0 +1,28 @@
+cluster ecommerce_payments {
+ cloud: "aws" region: "us-east-1"
+ host app { ram: 32GB cpu_cores: 16 }
+node edge gateway on app { timeout: 3s circuit_breaker: true }
+node cdn_edge cdn on app { hit_rate: 85% edge_latency: 15ms bandwidth: 100Gbps }
+node checkout service on app { replicas: 3 timeout: 2s }
+node checkout_v2 service on app { replicas: 2 timeout: 2s }
+node cache redis on app {}
+node orders postgres on app {}
+node stripe_api external_api on app { rate_limit: 500rps error_rate: 0.2% tail_latency: 800ms }
+node receipts queue on app {}
+ link hop0 cdn_edge -> edge { latency: 1ms bandwidth: 10Gbps }
+ link hop1 edge -> checkout { latency: 1ms bandwidth: 10Gbps }
+ link hop2 edge -> checkout_v2 { latency: 1ms bandwidth: 10Gbps }
+ link hop3 checkout -> cache { latency: 1ms bandwidth: 10Gbps }
+ link hop4 checkout -> orders { latency: 1ms bandwidth: 10Gbps }
+ link hop5 checkout -> stripe_api { latency: 1ms bandwidth: 10Gbps }
+ link hop6 checkout -> receipts { latency: 1ms bandwidth: 10Gbps }
+ route /api {
+cdn_edge -> edge
+edge -> checkout
+canary 10% edge -> checkout_v2
+checkout -> cache
+checkout -> orders
+checkout -> stripe_api
+async checkout -> receipts
+ }
+}

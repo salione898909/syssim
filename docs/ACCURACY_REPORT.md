@@ -1,6 +1,6 @@
-> **Early Access (`v1.6.0 candidate`).** SysSim is calibrated and verified on local test servers and is ready for early-access evaluation with platform teams—not yet claimed as validated across arbitrary production stacks. On our own v1.3 unseen server it underpredicted outage errors by about half (3.88% vs 8.575%), which drove the stricter v1.4 error gate and Redis offline-timeout physics documented below. Real Docker and third-party stack accuracy are measured and reported separately.
+> **Early Access (`v1.6.1 candidate`).** SysSim is calibrated and verified on local test servers and is ready for early-access evaluation with platform teams—not yet claimed as validated across arbitrary production stacks. On our own v1.3 unseen server it underpredicted outage errors by about half (3.88% vs 8.575%), which drove the stricter v1.4 error gate and Redis offline-timeout physics documented below. Real Docker and third-party stack accuracy are measured and reported separately.
 
-# SysSim 1.6.0 accuracy report
+# SysSim 1.6.1 accuracy report
 
 ## Historical evidence through v1.3
 
@@ -573,4 +573,34 @@ Go 1.24.4, database/sql, lib/pq v1.10.9 and PostgreSQL 16.4 on loopback, trust a
 
 The waiting call returned context deadline exceeded. Mid-query cancellation returned a PostgreSQL cancellation error and left zero open connections. lib/pq conn_go18.go watchCancel (lines 102–139) sets cn.err to the context error, sends a separate cancel request and closes the original socket. The caller need not see literal driver.ErrBadConn. The next lookup includes reconnection, scheduling and query time. Its median exceeded the control by 2,677 µs. This experiment did not wait for normal sleep completion.
 
-Postgres nodes accept optional `pool_reconnect: 2677us` as an illustrative, environment-specific cost. Default zero preserves old results. A cancelled in-flight DB request discards one connection. Healthy idle slots are reused first. Replacing a discarded slot occupies it before SQL service. Queue expiry alone never discards. This approximation excludes cancel acknowledgement latency and detailed handshake scheduling. Neither prospective trial uses this measured value. Kutt and Go C remain unrun.
+Postgres nodes accept optional `pool_reconnect: 2677us` as an illustrative, environment-specific cost. Default zero preserves old results. A cancelled in-flight DB request discards one connection. Healthy idle slots are reused first. Replacing a discarded slot occupies it before SQL service. Queue expiry alone never discards. This approximation excludes cancel acknowledgement latency and detailed handshake scheduling. Neither prospective trial uses this measured value. See section 9 for the subsequent attempts.
+
+## 9 — v1.6.1 parallel database execution
+
+| Public witness | Outcome | Evidence |
+|---|---|---|
+| [#1 FIFO, v1.4.1](https://github.com/salione898909/syssim/issues/1) | FAIL | Outage error +12.255 pp |
+| [#2 Random, v1.5.1](https://github.com/salione898909/syssim/issues/2) | FAIL | Error -4.405 pp passed. Success p99 +15.512 ms failed |
+| [#3 Kutt attempt 1](https://github.com/salione898909/syssim/issues/3) | CRASHED | The operator reported a stale Git index.lock before outage traffic. The [attempt log](../third-party-bench/evidence/attempt_log.jsonl) records START and CRASHED, without a measured verdict |
+| [#4 Go C, v1.6.0](https://github.com/salione898909/syssim/issues/4) | FAIL | Outage error +38.750 pp and success p99 +163.172% |
+
+The original Go C high-load p99 passed at +14.588%. Both healthy error rates were zero. Capacity passed at 625 versus 650 RPS. Overall outage p99 passed at -10.787%. During the outage, three connections accumulated 9,020,628 µs of busy time, including the drain after the three-second arrival window. The original implementation scheduled each database instance on one serial lane. Go C reads from the only replica. The same bottleneck affected single-primary writes. A single healthy query calibrated the rate at 220 IOPS, so three occupied connections still serviced only one query at a time.
+
+Version 1.6.1 separates connection admission from SQL execution. With multiple connections, the host shares an execution budget across PostgreSQL primaries and replicas. One pool can use at most min(pool_max, storage cpu_cores) concurrent slots. Existing contention, service scaling and request deadlines still apply. A waiting connection occupies the pool even when all execution slots are busy. Busy and doomed time are summed over acquired slots until release, including waits for an execution slot. A queue expiration before acquisition adds neither. Single-connection models retain the prior scheduling path. The SQL budget is separate from application CPU. This approximation does not model shared CPU pressure from other processes.
+
+### Retrospective only — RETROSPECTIVE — NOT A BLIND PASS
+
+Run `python scripts/replay161.py` after a release build. [Machine-readable comparison](../verification/retro161.json). The replay validates the original locks, saved low-load cohorts, profile bytes, request and model digests, seed and timing. It sends no HTTP traffic. No fitting to outage observations or added contention constant was used.
+
+| Go C, 480 RPS | Original lock | Parallel replay | Observed median |
+|---|---:|---:|---:|
+| Outage errors | 53.61% | 0.00% | 14.86% |
+| Successes | 668 | 1,440 | 1,226 |
+| Success p99 | 47.263 ms | 22.415 ms | 17.959 ms |
+| Overall p99 | 45.919 ms | 22.415 ms | 51.471 ms |
+| Busy connection time | 9,020,628 µs | 6,528,056 µs | Unmeasured |
+| Capacity | 625 RPS | 625 RPS | 650 RPS |
+
+**The replay still misses the outage.** The signed error difference reverses to -14.860 pp. Allowing parallel execution explains the previous simulated bottleneck but leaves an unexplained gap in real throughput and errors. The single-connection predictions for #1 and #2, including complete sweep rows, remain identical. New locks commit the execution mode. Old locks use serial behavior only for offline rescoring or explicit archival reconstruction from healthy cohorts.
+
+The controlled integration test uses 1,000 offered RPS, 220 IOPS per backend and counts successes inside three seconds. Single and triple connection pools achieved 219.7 and 659 RPS on eight cores. Ten connections reached 878.7 RPS on four cores and 998.7 RPS on eight cores, where arrivals limited throughput. Both primary and replica reads were exercised. These are synthetic checks.

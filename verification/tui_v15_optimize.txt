@@ -1,4 +1,4 @@
- SYSSIM v1.6.0    /    flash-sale    /    flash_sale                                                                    
+ SYSSIM v1.6.1    /    flash-sale    /    flash_sale                                                                    
  [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map    
  [ HA: ON ] [ Floor ] [ Run ] [ Apply ] [ Save ]                                                                        
  COST OPTIMIZER  ------------------------------------------------------------------------------------------------------ 
@@ -7,9 +7,9 @@
  8 trials   1 Pareto points   N-1 verified: true                                                                        
                                                                                                                         
      Recommendation          USD / month       Savings       p99 us     Error bps                                       
-  >  Cheapest passing           8805.57         +51.29          712          528                                        
-     Balanced                   8805.57         +51.29          712          528                                        
-     Highest safety             8805.57         +51.29          712          528                                        
+  >  Cheapest passing           8805.57         +51.29          718          528                                        
+     Balanced                   8805.57         +51.29          718          528                                        
+     Highest safety             8805.57         +51.29          718          528                                        
                                                                                                                         
  UNIFIED DIFF  -------------------------------------------------------------------------------------------------------- 
  --- original.infra                                                                                                     

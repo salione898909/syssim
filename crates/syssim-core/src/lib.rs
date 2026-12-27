@@ -535,11 +535,29 @@ pub struct Observation {
     pub required_us: Option<u64>,
 }
 
+/// Archived locks predating v1.6.1 used one SQL lane per database instance.
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum DbExecution {
+    Parallel,
+    ArchivedSerial,
+}
+
 pub fn run_observed(
     ir: &SysSimIr,
     s: &ScenarioIr,
     seed: u64,
     limit: usize,
+    observe: impl FnMut(Observation),
+) -> Result<Report, String> {
+    run_with_db_execution(ir, s, seed, limit, DbExecution::Parallel, observe)
+}
+
+pub fn run_with_db_execution(
+    ir: &SysSimIr,
+    s: &ScenarioIr,
+    seed: u64,
+    limit: usize,
+    execution: DbExecution,
     mut observe: impl FnMut(Observation),
 ) -> Result<Report, String> {
     macro_rules! emit {
@@ -703,6 +721,10 @@ pub fn run_observed(
         .iter()
         .map(|h| vec![0u64; h.cpu_cores as usize])
         .collect();
+    // One SQL execution budget per storage host, shared by primaries and replicas.
+    // Connection admission is independent. Only reserved slots occupy heap entries.
+    let mut sql: Vec<BinaryHeap<Reverse<u64>>> =
+        ir.hosts.iter().map(|_| BinaryHeap::new()).collect();
     let mut queue = Calendar::new(initial + s.workloads.len());
     let mut seq = 0u64;
     macro_rules! schedule {
@@ -1541,16 +1563,45 @@ pub fn run_observed(
                                     if ops == 0 {
                                         continue;
                                     }
-                                    let lane =
-                                        range.min_by_key(|&j| n.lanes[j]).ok_or("no live lane")?;
                                     let work =
                                         scaled(n, n.workers as u64, transfer(ops, max_iops as u64))
                                             .saturating_mul(
                                                 1 + chance(&mut rng, lock_contention_bps) as u64,
                                             );
-                                    let finish = n.lanes[lane].max(ready).saturating_add(work);
-                                    n.lanes[lane] = n.lanes[lane].max(finish.min(r.deadline));
-                                    end = end.max(finish)
+                                    if execution == DbExecution::ArchivedSerial || pool_max == 1 {
+                                        let lane = range
+                                            .min_by_key(|&j| n.lanes[j])
+                                            .ok_or("no live lane")?;
+                                        let finish = n.lanes[lane].max(ready).saturating_add(work);
+                                        n.lanes[lane] = n.lanes[lane].max(finish.min(r.deadline));
+                                        end = end.max(finish);
+                                    } else {
+                                        if range.is_empty() {
+                                            return Err("no live lane".into());
+                                        }
+                                        // n.workers limits occupied connections to pool_max. Work on
+                                        // one connection runs sequentially, even on a mixed read/write.
+                                        let slots = &mut sql[h];
+                                        while slots.peek().is_some_and(|v| v.0 <= t) {
+                                            slots.pop();
+                                        }
+                                        let cores = ir.hosts[h].cpu_cores as usize;
+                                        let free = if slots.len() >= cores {
+                                            slots.peek().ok_or("no DB cores")?.0
+                                        } else {
+                                            t
+                                        };
+                                        let start = end.max(free);
+                                        end = start.saturating_add(work);
+                                        // An already-doomed reservation consumes connection time,
+                                        // but cannot push the SQL scheduler past its deadline.
+                                        if start < r.deadline {
+                                            if slots.len() >= cores {
+                                                slots.pop();
+                                            }
+                                            slots.push(Reverse(end.min(r.deadline)));
+                                        }
+                                    }
                                 }
                                 if writes > 0 && replica_count > 0 && end <= r.deadline {
                                     n.wal = n

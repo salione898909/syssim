@@ -18,7 +18,7 @@
   {
     "error_bps": 0,
     "monthly_usd": 1486.31,
-    "p99_us": 28207,
+    "p99_us": 28319,
     "pass": true,
     "policy": true,
     "scenario": "fintech_ledger"

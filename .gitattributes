@@ -1,14 +1,18 @@
 # Do not convert byte commitments when a Windows host stages or checks out a run.
-/docker-evidence/** -text
+/docker-evidence/** text eol=lf
 /docker-v15-*/** -text
 /docker-retrospective-v15/** -text
-/docs/SCORING_SPEC_*.md -text
-/docs/EXTERNAL_SCORING_PROTOCOL.md -text
+/docs/SCORING_SPEC_*.md text eol=lf
+/docs/EXTERNAL_SCORING_PROTOCOL.md text eol=lf
 /dist/** -text
 /audit/** -text
 /verification/** -text
 /benchmarks/blind_test_stack/** -text
 /docker-v151-*/** -text
-/docker-v151-b/** -text
-/docker-v160-c/** -text
+/docker-v151-b/** text eol=lf
+/docker-v160-c/** text eol=lf
 /third-party-bench/** -text
+/third-party-bench/evidence/** text eol=lf
+/third-party-bench/evidence-v161/** -text
+/docker-v161-d/** -text
+/scripts/witness16.* text eol=lf

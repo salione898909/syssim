@@ -1,0 +1,1 @@
+profile social { endpoint /wrk2-api/post/compose { cpu_cost: 1ms redis_ops: 1 db_reads: 0 db_writes: 1 payload_in: 256B payload_out: 32B } }

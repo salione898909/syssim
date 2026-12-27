@@ -36,11 +36,11 @@ def launch(tmp):
     g.run(*cmd,'-f','third-party-bench/compose.yml','config','-q',env=dict(BENCH_DB_PASSWORD='test',BENCH_JWT='test'))
     g.say('Gate 71 | offline VSIX and Studio')
     from xml.etree import ElementTree as ET
-    d=Path('dist/syssim-v1.6.0')
+    d=Path('dist/syssim-v1.6.1')
     with ZipFile(d/'syssim.vsix') as z:
         assert z.testzip() is None
         for xml in ['extension.vsixmanifest','[Content_Types].xml']:ET.fromstring(z.read(xml))
-        assert json.loads(z.read('extension/package.json'))['version']=='1.6.0'
+        assert json.loads(z.read('extension/package.json'))['version']=='1.6.1'
         assert z.read('extension/extension.js')==Path('editors/vscode/extension.js').read_bytes()
     assert (d/'studio/index.html').stat().st_size>1000000
     g.say('Gate 72 | installer, platforms, workflow and release assets')
@@ -56,8 +56,8 @@ def launch(tmp):
     for doc in ['docs/WITNESS_16.md','docs/LAUNCH_POSTS.md','docs/ACCURACY_REPORT.md','docs/EXTERNAL_SCORING_PROTOCOL.md']:assert hashes[doc]==sha(doc)
     g.say('Verified',len(hashes),'of',len(hashes),'SHA256SUMS entries')
     g.say('Gate 74 | ZIP CRC, source, both native binaries and history')
-    dest=g.root.parent/'syssim-v1.6.0.zip'
-    g.package(dest,'SysSim 1.6.0 candidate | archive staged | public trials pending',15)
+    dest=g.root.parent/'syssim-v1.6.1.zip'
+    g.package(dest,'SysSim 1.6.1 candidate | archive staged | public trials pending',15)
     with ZipFile(dest) as z:
         for f,h in hashes.items():assert hashlib.sha256(z.read('syssim/'+d.as_posix()+'/'+f)).hexdigest()==h
         for f in ['verify_v16.py','third-party-bench/run.py','docker-v151-b/attempt_log.jsonl','docker-evidence/attempt_log.jsonl']:assert z.read('syssim/'+f)==Path(f).read_bytes()

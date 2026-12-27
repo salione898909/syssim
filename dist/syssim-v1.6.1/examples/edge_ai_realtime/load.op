@@ -1,0 +1,1 @@
+scenario edge_ai_realtime { duration: 5s seed: 42 workload /api/order constant 20rps assert error_rate < 1% assert p99 < 4s assert events.max_lag < 5000 }

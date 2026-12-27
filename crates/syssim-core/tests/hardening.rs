@@ -88,7 +88,33 @@ fn parallel_replicas_and_partial_db_kill() {
         READ,
         &two.replace("1ms", "1ms chaos at 0us kill db count 1"),
     );
-    assert_eq!((a.p99_us, b.p99_us), (1000, 2000));
+    // The original assertion describes the one-lane-per-replica archive.
+    let old = |op: &str| {
+        let i = compile(("i", PG), Some(("p", READ)), Some(("s", op))).unwrap();
+        run_with_db_execution(
+            &i,
+            &i.scenarios[0],
+            42,
+            DEFAULT_MAX_INFLIGHT,
+            DbExecution::ArchivedSerial,
+            |_| {},
+        )
+        .unwrap()
+        .p99_us
+    };
+    assert_eq!(
+        (
+            old(two),
+            old(&two.replace("1ms", "1ms chaos at 0us kill db count 1"))
+        ),
+        (1000, 2000)
+    );
+    // A surviving replica can execute both reads on a multicore host.
+    assert_eq!((a.p99_us, b.p99_us), (1000, 1000));
+    let dead = sim(PG, READ, &two.replace("1ms", "1ms chaos at 0us kill db"));
+    assert_eq!(dead.errors, 2);
+    let one = sim(&PG.replace("host h {}", "host h {cpu_cores:1}"), READ, two);
+    assert_eq!(one.p99_us, 2000);
     assert_eq!(b.errors, 0);
 }
 #[test]

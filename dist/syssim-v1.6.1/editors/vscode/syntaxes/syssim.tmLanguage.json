@@ -1,0 +1,14 @@
+{
+  "name":"SysSim","scopeName":"source.syssim","fileTypes":["infra","prof","op"],
+  "patterns":[
+    {"name":"comment.line.syssim","match":"(//|#).*$"},
+    {"name":"comment.block.syssim","begin":"/\\*","end":"\\*/"},
+    {"name":"string.quoted.double.syssim","begin":"\"","end":"\""},
+    {"name":"keyword.control.syssim","match":"\\b(import|cluster|host|node|link|route|failover|async|on_miss|on|profile|endpoint|usl|autoscale|scenario|workload|window|chaos|at|for|assert|kill|kill_region|kill_host|loss|delay|partition|leak|cpu_throttle|constant|ramp|spike|poisson)\\b"},
+    {"name":"storage.type.syssim","match":"\\b(service|gateway|redis|postgres|queue)\\b"},
+    {"name":"variable.other.property.syssim","match":"[A-Za-z_][A-Za-z0-9_]*(?=\\s*:)"},
+    {"name":"constant.language.syssim","match":"\\b(true|false)\\b"},
+    {"name":"constant.numeric.syssim","match":"\\b[0-9][0-9_]*(?:\\.[0-9]+)?(us|ms|s|m|h|B|KB|MB|GB|TB|Kbps|Mbps|Gbps|rps|%)?","captures":{"1":{"name":"keyword.other.unit.syssim"}}},
+    {"name":"keyword.operator.syssim","match":"->|\\.\\.|[<>=!]=?"}
+  ]
+}

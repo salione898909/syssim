@@ -1,0 +1,13 @@
+scenario black_friday {
+  seed: 42 duration: 100s
+  workload /order window 0s..100s constant 10_000rps
+  chaos at 20s kill cache for 5s
+  chaos at 50s delay query 60ms for 5s
+  assert p99 < 100ms
+  assert monthly_cost < 10000
+  assert error_rate < 6%
+  assert ubuntu.max_ram < 500GB
+  assert p99 != 0us
+  assert ubuntu.oom_kills == 0
+  assert db.max_repl_lag < 1s
+}

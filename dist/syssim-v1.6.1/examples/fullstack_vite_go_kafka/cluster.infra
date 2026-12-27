@@ -1,0 +1,31 @@
+cluster fullstack_vite_go_kafka {
+  cloud: "aws"
+  region: "us-east-1"
+  host ingress { cpu_cores: 16 ram: 64GB }
+  host compute { cpu_cores: 16 ram: 64GB }
+  host data { cpu_cores: 16 ram: 64GB }
+  node workers edge on ingress { engine: "cloudflare_workers"  hit_rate: 0% edge_latency: 1ms }
+  node web frontend on ingress { engine: "vite" bundle_kb: 320 api_calls_per_visit: 3 }
+  node entry gateway on ingress { engine: "envoy"  circuit_breaker: true timeout: 5s }
+  node orders service on compute { engine: "go_fiber"  replicas: 2 timeout: 5s }
+  node hot cache on data { engine: "custom_redis"  }
+  node sales database on data { engine: "postgres" primary_count: 1 replica_count: 2 }
+  node events broker on data { engine: "kafka" partitions: 12 topics: 1 replication_factor: 3 consumer_groups: 1 }
+  node consumer service on compute { engine: "go_nethttp"  replicas: 2 timeout: 5s }
+  link hop0 workers -> web { latency: 150us bandwidth: 10Gbps }
+  link hop1 web -> entry { latency: 150us bandwidth: 10Gbps }
+  link hop2 entry -> orders { latency: 150us bandwidth: 10Gbps }
+  link hop3 orders -> hot { latency: 150us bandwidth: 10Gbps }
+  link hop4 orders -> sales { latency: 150us bandwidth: 10Gbps }
+  link hop5 orders -> events { latency: 150us bandwidth: 10Gbps }
+  link hop6 events -> consumer { latency: 150us bandwidth: 10Gbps }
+  route /api/order {
+    workers -> web
+    web -> entry
+    entry -> orders
+    orders -> hot
+    orders -> sales
+    orders -> events
+    events -> consumer
+  }
+}

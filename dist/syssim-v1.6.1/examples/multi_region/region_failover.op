@@ -1,0 +1,10 @@
+scenario recovery {
+ seed: 42 duration: 60s
+ workload /buy window 0s..60s constant 1000rps
+ workload /buy window 20s..40s constant 1000rps
+ chaos at 20s kill_region "us-east-1" for 20s
+ assert p99 < 60ms
+ assert error_rate < 1%
+ assert checkout_west.max_replicas <= 12
+ assert checkout_west.max_replicas > 2
+}

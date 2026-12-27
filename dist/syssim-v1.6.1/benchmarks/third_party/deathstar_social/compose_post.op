@@ -1,0 +1,7 @@
+scenario blind {
+  seed: 577
+  duration: 3s
+  workload /wrk2-api/post/compose constant 100rps
+  assert error_rate <= 1%
+  assert p99 <= 50ms
+}

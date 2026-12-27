@@ -2,7 +2,7 @@
 class Syssim < Formula
   desc "Deterministic service outage simulator"
   homepage "https://github.com/salione898909/syssim"
-  version "1.6.0"
+  version "1.6.1"
   license "MIT"
   on_macos do
     on_arm do

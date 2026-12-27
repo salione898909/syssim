@@ -1,4 +1,4 @@
- SYSSIM v1.6.0    /    flash-sale    /    flash_sale                                                                    
+ SYSSIM v1.6.1    /    flash-sale    /    flash_sale                                                                    
  [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map    
  [ Metastable ] [ Capacity Curve ] [ Scan Blast ] [ Compound Search ] [ Replay Fault ]                                  
  BLAST RADIUS   /   p99 ms  +  error %  ------------------------------------------------------------------------------- 
@@ -9,9 +9,9 @@
                 40.00% err                                                                                              
  orders         LOW  0.71            WARN 50.69           WARN  0.71           LOW  0.92            LOW  0.71           
                  0.00% err            0.00% err            2.01% err            0.00% err            0.00% err          
- cache          LOW  0.72            FAIL  0.70           WARN  2.01             --                   --                
+ cache          LOW  0.77            FAIL  0.70           WARN  2.00             --                   --                
                  0.00% err           40.05% err            0.00% err                                                    
- db             LOW  0.71            FAIL  0.70           WARN  2.21             --                   --                
+ db             LOW  0.71            FAIL  0.70           WARN  2.17             --                   --                
                  0.00% err           40.05% err            0.00% err                                                    
  events_queue   LOW  0.71            LOW  0.71            LOW  0.71              --                   --                
                  0.00% err            0.00% err            0.00% err                                                    

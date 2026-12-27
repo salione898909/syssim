@@ -93,7 +93,7 @@ def ablate(data,infra,prof,options,tmp):
     save(low,pred['low'])
     fit=tmp/'ablation14.prof'
     lock=tmp/'ablation14_model.json'
-    g.cli('blind-test',zero,'--profile',stack/'stack.prof',op,*options,'--target-url',pred['target'],'--from-low',low,'--calibrated-prof',fit,'--lock-only','--run-kind','retrospective','--lock-out',lock)
+    g.cli('blind-test',zero,'--profile',stack/'stack.prof',op,*options,'--target-url',pred['target'],'--legacy-serial-db','--from-low',low,'--calibrated-prof',fit,'--lock-only','--run-kind','retrospective','--lock-out',lock)
     assert sha(fit)==sha(prof)
     simulated=read(lock)
     observed=statistics.median(t['fault']['error_bps'] for t in data['trials'])

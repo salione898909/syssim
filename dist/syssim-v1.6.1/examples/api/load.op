@@ -1,0 +1,3 @@
+scenario normal {
+  duration: 5s workload /api constant 500rps assert p99 < 30ms assert error_rate == 0%
+}

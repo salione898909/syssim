@@ -3,6 +3,7 @@ use super::*;
 use serde::Serialize;
 use sha2::{Digest, Sha256};
 use syssim_cal::{calibrate, Probe};
+use syssim_core::DbExecution;
 use NodeKindIr::*;
 
 #[derive(clap::Args)]
@@ -23,6 +24,9 @@ pub struct Options {
     calibration_only: Option<String>,
     #[arg(long, requires = "lock_only")]
     from_low: Option<String>,
+    /// Reconstruct pre-1.6.1 retrospective locks from archived healthy cohorts only.
+    #[arg(long, requires = "from_low")]
+    legacy_serial_db: bool,
     #[arg(long, requires = "score_from_lock")]
     commit_ref: Option<String>,
     /// Re-evaluate saved trials against their lock without contacting any server.
@@ -164,10 +168,17 @@ fn probe(c: &Client, rate: u32, seconds: u32, batch: u32) -> Result<Reading> {
         completed_rps: h.len() as f64 / elapsed.max(seconds as f64),
     })
 }
-fn predict(i: &SysSimIr, rate: u32, seconds: u32, outage: bool) -> Result<Reading> {
-    predict_observed(i, rate, seconds, outage, |_| {})
+fn predict(
+    execution: DbExecution,
+    i: &SysSimIr,
+    rate: u32,
+    seconds: u32,
+    outage: bool,
+) -> Result<Reading> {
+    predict_observed(execution, i, rate, seconds, outage, |_| {})
 }
 fn predict_observed(
+    execution: DbExecution,
     i: &SysSimIr,
     rate: u32,
     seconds: u32,
@@ -195,12 +206,19 @@ fn predict_observed(
         })
     }
     let mut ok = Histogram::<u64>::new(3)?;
-    let r = syssim_core::run_observed(i, &s, s.seed, syssim_core::DEFAULT_MAX_INFLIGHT, |e| {
-        if e.event == "success" {
-            let _ = ok.record(e.at_us - e.start_us);
-        }
-        observe(e)
-    })?;
+    let r = syssim_core::run_with_db_execution(
+        i,
+        &s,
+        s.seed,
+        syssim_core::DEFAULT_MAX_INFLIGHT,
+        execution,
+        |e| {
+            if e.event == "success" {
+                let _ = ok.record(e.at_us - e.start_us);
+            }
+            observe(e)
+        },
+    )?;
     Ok(Reading {
         ok_count: ok.len(),
         ok_p50_us: ok.value_at_quantile(0.5),
@@ -401,6 +419,14 @@ pub fn run(mut ir: SysSimIr, mut o: Options) -> Result<bool> {
         .as_ref()
         .map(|x| client(x, "POST"))
         .transpose()?;
+    let execution = if o.legacy_serial_db {
+        if o.run_kind != "retrospective" {
+            return Err("legacy serial DB is retrospective only".into());
+        }
+        DbExecution::ArchivedSerial
+    } else {
+        DbExecution::Parallel
+    };
     let model = if o.score_from_lock.is_some() {
         ir
     } else {
@@ -460,21 +486,24 @@ pub fn run(mut ir: SysSimIr, mut o: Options) -> Result<bool> {
         let grid = (first..=o.max_rps)
             .step_by(step as usize)
             .collect::<Vec<_>>();
-        let high = predict(&ir, o.high_rps, 3, false)?;
+        let high = predict(execution, &ir, o.high_rps, 3, false)?;
         let seconds = if o.step_rps.is_some() { 1 } else { 2 };
         let sweep = grid
             .iter()
-            .map(|&x| predict(&ir, x, seconds, false))
+            .map(|&x| predict(execution, &ir, x, seconds, false))
             .collect::<Result<Vec<_>>>()?;
         let fault = (trigger.is_some()
             || (o.lock_only && ir.nodes.iter().any(|n| matches!(n.kind, Redis { .. }))))
         .then_some(())
-        .map(|_| predict(&ir, o.high_rps, 3, true))
+        .map(|_| predict(execution, &ir, o.high_rps, 3, true))
         .transpose()?;
         let predicted = capacity(&sweep);
         let mut lock = json!({"protocol":"syssim-blind-v2","request_sha256":hash(&c.request),"created_utc":utc()?,"step_rps":step,"target":o.target_url,"low":low,"profile_sha256":hash(profile.as_bytes()),"model_sha256":hash(&ir.binary()?),"seed":ir.scenarios[0].seed,"high":high,"fault":fault,"sweep":sweep,"max_sustainable_rps":predicted,"sla":{"max_error_bps":100,"max_p99_us":50000,"min_delivery_pct":95},"limits_pct":[o.max_p99_delta_pct,o.max_rps_delta_pct],"seconds":{"high":3,"sweep":seconds,"fault":3}});
         lock["scoring_policy"] = policy(&o.scoring_profile);
         lock["run_kind"] = json!(o.run_kind);
+        if execution == DbExecution::Parallel {
+            lock["db_execution"] = json!("host_parallel_v1");
+        }
         lock["prediction_sha256"] = json!(hash(&serde_json::to_vec(&lock)?));
         let bytes = serde_json::to_vec_pretty(&lock)?;
         write(&o.lock_out, &bytes)?;
@@ -580,6 +609,11 @@ pub fn run(mut ir: SysSimIr, mut o: Options) -> Result<bool> {
     if !legacy && !comparison && lock["scoring_policy"] != policy(&o.scoring_profile) {
         return Err("unsupported scoring policy".into());
     }
+    let replay_mode = match lock.get("db_execution") {
+        Some(v) if v == "host_parallel_v1" => DbExecution::Parallel,
+        None if o.rescore.is_some() => DbExecution::ArchivedSerial,
+        _ => return Err("unknown DB execution mode or historical lock without --rescore".into()),
+    };
     let mut trace = Vec::new();
     let mut evidence = json!({});
     for phase in ["high", "fault"] {
@@ -587,7 +621,9 @@ pub fn run(mut ir: SysSimIr, mut o: Options) -> Result<bool> {
             continue;
         }
         let mut events = Vec::new();
-        let replay = predict_observed(&model, high, 3, phase == "fault", |e| events.push(e))?;
+        let replay = predict_observed(replay_mode, &model, high, 3, phase == "fault", |e| {
+            events.push(e)
+        })?;
         let mut reading = serde_json::to_value(replay)?;
         if historical {
             reading

@@ -1,4 +1,4 @@
-> **Early Access** · v1.6.0 candidate. Both published Docker trials failed. Two new trials await public commitments.
+> **Early Access** · v1.6.1 candidate. Three scored Docker trials failed. Kutt attempt 1 crashed before outage traffic.
 
 # SysSim
 
@@ -6,11 +6,11 @@ SysSim is a deterministic microsecond discrete-event simulator for cache-outage 
 
 ## 60-second quickstart
 
-Before publication use the Linux or Windows executable in `dist/syssim-v1.6.0` or build with `cargo build --locked --release -p syssim-cli`. Add its directory to PATH. Once published, choose one installer from the release. Review downloaded scripts before execution.
+Before publication use the Linux or Windows executable in `dist/syssim-v1.6.1` or build with `cargo build --locked --release -p syssim-cli`. Add its directory to PATH. Once published, choose one installer from the release. Review downloaded scripts before execution.
 
 ```bash
-base=https://github.com/salione898909/syssim/releases/download/v1.6.0
-curl -fsSL "$base/install.sh" | SYSSIM_VERSION=v1.6.0 bash
+base=https://github.com/salione898909/syssim/releases/download/v1.6.1
+curl -fsSL "$base/install.sh" | SYSSIM_VERSION=v1.6.1 bash
 export PATH="$HOME/.local/bin:$PATH"
 # Homebrew alternative with the release-generated formula
 curl -fsSLO "$base/syssim.rb"
@@ -18,8 +18,8 @@ brew install --formula ./syssim.rb
 ```
 
 ```powershell
-$env:SYSSIM_VERSION = 'v1.6.0'
-irm https://github.com/salione898909/syssim/releases/download/v1.6.0/install.ps1 | iex
+$env:SYSSIM_VERSION = 'v1.6.1'
+irm https://github.com/salione898909/syssim/releases/download/v1.6.1/install.ps1 | iex
 ```
 
 ```sh
@@ -35,12 +35,14 @@ syssim tui stack.infra --profile traffic.prof outage.op
 
 | Public witness | Official result | Outage error, predicted vs median | Delta | Success p99, predicted vs median | Delta |
 |---|---|---|---:|---|---:|
-| [#1 FIFO](https://github.com/salione898909/syssim/issues/1) | **FAIL** | 74.44% vs 62.185% | +12.255 pp | 49.695 vs 49.999 ms | -0.304 ms |
-| [#2 Random](https://github.com/salione898909/syssim/issues/2) | **FAIL** | 54.51% vs 58.915% | -4.405 pp | 48.191 vs 32.679 ms | +15.512 ms |
-| [Kutt, planned #3](third-party-bench/README.md) | Pending public lock | — | — | — | — |
-| [Go C, planned #4](docker-v160-c/README.md) | Pending public lock | — | — | — | — |
+| [#1 FIFO, v1.4.1](https://github.com/salione898909/syssim/issues/1) | **FAIL** | 74.44% vs 62.185% | +12.255 pp | 49.695 vs 49.999 ms | -0.304 ms |
+| [#2 Random, v1.5.1](https://github.com/salione898909/syssim/issues/2) | **FAIL** | 54.51% vs 58.915% | -4.405 pp | 48.191 vs 32.679 ms | +15.512 ms |
+| [#3 Kutt attempt 1](https://github.com/salione898909/syssim/issues/3) | **CRASHED** before outage traffic, Git index.lock | — | — | — | — |
+| [#4 Go C, v1.6.0](https://github.com/salione898909/syssim/issues/4) | **FAIL** | 53.61% vs 14.86% | +38.750 pp | 47.263 vs 17.959 ms | +29.304 ms |
 
-See the [evidence and retrospective analyses](docs/ACCURACY_REPORT.md) and [witness procedure](docs/WITNESS_16.md). The two historical trials changed several inputs. Their difference cannot establish a causal effect of queue discipline.
+See the [evidence and retrospective analyses](docs/ACCURACY_REPORT.md) and [witness procedure](docs/WITNESS_16.md). The historical trials changed several inputs. Their difference cannot establish a causal effect of queue discipline.
+
+In #2 the error gate passed and the success tail failed. In #4 all three pool connections shared one SQL execution lane. Version 1.6.1 lets concurrent backends use storage-host cores. A retrospective replay predicts zero outage errors, missing the observed 14.86%. The original failure stands. Fresh Kutt and Go D trials are pending.
 
 **Bring an independent incident.** Read [protocol v1.1](docs/EXTERNAL_SCORING_PROTOCOL.md) and the [external ledger](docs/EXTERNAL_TRIALS_LEDGER.md). Share only consented, sanitized inputs. The scorer requires a qualifying latency comparison for PASS.
 
@@ -58,6 +60,6 @@ For CI, copy [the workflow](.github/workflows/syssim-pr-gate.example.yml). Check
 | Acquire and request deadlines, wasted slot time, optional discard cost | Garbage collection and hypervisor scheduling |
 | Retry budgets, overload and recovery | Cold-cache warmup curves and driver-specific reconnect loops |
 
-The source archive includes offline Studio, the VS Code extension, earlier evidence and verification scripts. Run `python3 verify_v16.py` with the prerequisites in the [CI workflow](.github/workflows/ci.yml).
+The source archive includes offline Studio, the VS Code extension, earlier evidence and verification scripts. Run `python3 verify_v161.py` with the prerequisites in the [CI workflow](.github/workflows/ci.yml).
 
 See the [CLI and modeling reference](docs/CLI_REFERENCE.md) for additional examples, terminal controls, the language server and simulation assumptions.

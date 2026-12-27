@@ -1,0 +1,7 @@
+scenario steady {
+  seed: 42
+  duration: 5s
+  workload /orders constant 1000rps
+  assert error_rate == 0%
+  assert p99 < 50ms
+}

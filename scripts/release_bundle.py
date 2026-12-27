@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parents[1]
 os.chdir(root)
 subprocess.run(['cargo','build','--release','--locked','-p','syssim-cli'],check=True)
 name = 'syssim.exe' if os.name=='nt' else 'syssim'
-dest = root/'dist/syssim-v1.6.0'
+dest = root/'dist/syssim-v1.6.1'
 dest.parent.mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
     stage = Path(tmp)/dest.name

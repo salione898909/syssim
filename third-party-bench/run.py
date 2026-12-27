@@ -7,8 +7,8 @@ root=here.parent
 sys.path.insert(0,str(root/'benchmarks/blind_test_stack'))
 from run_docker_blind_test import digest,append_record,timestamp,reserve,record_verdict
 base='http://127.0.0.1:18316'
-out=here/'evidence'
-binary=root/'target/release/syssim'
+out=here/'evidence-v161'
+binary=root/'target/release'/('syssim.exe' if os.name=='nt' else 'syssim')
 model=out/'stack.infra'
 profile=out/'calibrated.prof'
 lock=out/'prediction.lock.json'
@@ -16,7 +16,7 @@ witness=out/'WITNESS_POST.md'
 probe=out/'healthy.json'
 spec=root/'docs/SCORING_SPEC_V14_1.md'
 stack=root/'benchmarks/blind_test_stack'
-compose=['docker','compose','-p','syssim-kutt-160','-f',str(here/'compose.yml')]
+compose=['docker','compose','-p','syssim-kutt-161','-f',str(here/'compose.yml')]
 def dc(*cmd,text=None):
     return subprocess.check_output([*compose,*cmd],input=text,text=True,timeout=900).strip()
 def get(path,data=None):
@@ -33,7 +33,7 @@ def containers():
     return {s:dc('ps','-q',s) for s in ('server','redis','postgres')}
 def manifest():
     paths=[lock,model,profile,probe,here/'UPSTREAM_PIN.json',here/'compose.yml',here/'run.py',stack/'blind.op',stack/'stack.prof',stack/'stack.infra',spec,binary]
-    return '# SysSim v1.6 Kutt prediction\n\nHealthy calibration only. Kutt info lookup, 480 RPS, 10 trials. Frozen v14.1 scoring with a different target and calibration procedure. All attempts including invalid runs will be published.\n\n'+''.join(f'- {p.relative_to(root)} SHA-256 `{digest(p)}`\n' for p in paths)
+    return '# SysSim v1.6.1 Kutt prediction\n\nHealthy calibration only. Kutt info lookup, 480 RPS, 10 trials. Frozen v14.1 scoring with a different target and calibration procedure. All attempts including invalid runs will be published.\n\n'+''.join(f'- {p.relative_to(root).as_posix()} SHA-256 `{digest(p)}`\n' for p in paths)
 def command(address):
     return [binary,'blind-test',model,'--target-url',base+'/'+address+'+','--scoring-profile','v14.1','--step-rps','25','--low-rps','80,120,160','--high-rps','480','--max-rps','1000']
 def calibrate():
@@ -80,7 +80,7 @@ def score(args):
     row.update(event='FINISH',status='CRASHED')
     try:
         if not re.fullmatch(r'https://github.com/salione898909/syssim/issues/[1-9][0-9]*',args.witness_url or '') or not re.fullmatch('[a-f0-9]{40}',args.commit_ref or ''):raise ValueError('Public witness and full commit required')
-        if witness.read_text()!=manifest() or subprocess.check_output(['git','show',args.commit_ref+':third-party-bench/evidence/WITNESS_POST.md'],cwd=root)!=witness.read_bytes():raise RuntimeError('Witness inputs changed')
+        if witness.read_text()!=manifest() or subprocess.check_output(['git','show',args.commit_ref+':third-party-bench/evidence-v161/WITNESS_POST.md'],cwd=root)!=witness.read_bytes():raise RuntimeError('Witness inputs changed')
         data=json.loads(probe.read_text())
         if data['containers']!=containers():raise RuntimeError('Project changed')
         with ThreadingHTTPServer(('127.0.0.1',0),Control) as srv:

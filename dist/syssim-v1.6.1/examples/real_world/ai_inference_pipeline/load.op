@@ -1,0 +1,1 @@
+scenario ai_inference_pipeline { seed: 42 duration: 10s workload /api constant 100rps  assert monthly_cost < 15000 }

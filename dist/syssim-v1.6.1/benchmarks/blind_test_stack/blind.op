@@ -1,0 +1,7 @@
+scenario blind {
+  seed: 577
+  duration: 3s
+  workload /api/order constant 450rps
+  assert error_rate <= 1%
+  assert p99 <= 50ms
+}

@@ -1,4 +1,4 @@
- SYSSIM v1.6.0    /    flash-sale    /    flash_sale                                                                    
+ SYSSIM v1.6.1    /    flash-sale    /    flash_sale                                                                    
  [1] Overview   [2] Blast Radius   [3] HA Optimizer   [4] Policy & Diff   [5] Editor   [6] Export IaC   [7] Arch Map    
  [ [ ] [ ] ] [ Prev ] [ Next ] [ - ] [ + ] [ Undo ] [ Reset ]                                                           
  [.infra] [.prof] [.op] i Edit                                          QUICK-TUNE   h/l node                           
@@ -15,7 +15,7 @@
   11    node edge gateway on ubuntu {                                   u undo     R reset                              
   12      max_rps: 50_000rps                                            Compile: OK                                     
   13      max_requests: 2048                                            SLA: PASS                                       
-  14      timeout: 250ms                                                p99: 0.71 ms                                    
+  14      timeout: 250ms                                                p99: 0.72 ms                                    
   15      circuit_breaker: true                                         Error rate: 5.28%                               
   16      cb_err_threshold: 40%                                         Monthly cost: USD 8856.86                       
   17      cb_open_duration: 400ms                                                                                       

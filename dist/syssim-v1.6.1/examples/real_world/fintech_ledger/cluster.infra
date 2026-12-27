@@ -1,0 +1,22 @@
+cluster fintech_ledger {
+ cloud: "aws" region: "us-east-1"
+ host app { ram: 32GB cpu_cores: 16 }
+host east { ram: 8GB }
+host west { region: "eu-west-1" ram: 8GB }
+host ingress { region: "us-west-2" ram: 8GB }
+node edge gateway on ingress { circuit_breaker: true }
+node ledger service on east { replicas: 2 }
+node ledger_west service on west { replicas: 2 }
+node audit service on west { replicas: 2 }
+node wal postgres on west { wal: 1Gbps lock_contention: 3% }
+ link hop0 edge -> ledger { latency: 1ms bandwidth: 10Gbps }
+ link hop1 edge -> ledger_west { latency: 25ms bandwidth: 10Gbps }
+ link hop2 edge -> audit { latency: 1ms bandwidth: 10Gbps }
+ link hop3 ledger -> wal { latency: 1ms bandwidth: 10Gbps }
+ route /api {
+edge -> ledger
+failover edge -> ledger_west
+shadow edge -> audit
+ledger -> wal
+ }
+}

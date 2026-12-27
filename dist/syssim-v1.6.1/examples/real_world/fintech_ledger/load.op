@@ -1,0 +1,1 @@
+scenario fintech_ledger { seed: 42 duration: 10s workload /api constant 100rps chaos at 3s kill_region "us-east-1" for 3s assert error_rate == 0% }

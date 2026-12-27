@@ -1,25 +1,33 @@
-# Public lock and score procedure
+# v1.6.1 public witness procedure
 
-Use an isolated Linux Docker host and a clean checkout on a pushed tracking branch of salione898909/syssim with gh authenticated. Commit the reviewed candidate first. Inspect the upstream pin and Compose files before building. This script pushes commits and publishes issues and results. Keep the Kutt containers and secrets alive between phases. Use the issued URLs even if GitHub assigns different numbers.
+Push the reviewed candidate to main before running a new trial. Require the exact main commit to pass the Linux, Windows and macOS CI jobs. Use a clean checkout, Rust 1.88, Python 3.11+, Docker Compose v2 and authenticated GitHub CLI with repository write access. The launchers push evidence and create public issues and comments. Keep the checkout, terminal and containers intact between phases. An existing Git index.lock stops both launchers before any new issue. Check active Git operations and resolve the cause manually. The scripts never remove a lock.
+
+Run each command separately. The example URLs assume GitHub assigns #5 and #6. Substitute the actual issue URL after checking the public body, creation time, edit history and commit digest. Save that revision before scoring. Do not start the Go lock until the preceding published results have passed CI.
+
+## Windows PowerShell and Docker Desktop
+
+```powershell
+.\scripts\witness16.ps1 kutt lock
+.\scripts\witness16.ps1 kutt score https://github.com/salione898909/syssim/issues/5
+docker compose -p syssim-kutt-161 -f third-party-bench/compose.yml down -v
+.\scripts\witness16.ps1 go lock
+.\scripts\witness16.ps1 go score https://github.com/salione898909/syssim/issues/6
+```
+
+PowerShell generates ephemeral Kutt credentials in the current process. The bootstrap uses Git, Python, Docker Desktop and gh directly. WSL, bash and OpenSSL are unnecessary.
+
+## Linux or macOS
 
 ```bash
-export BENCH_DB_PASSWORD=$(openssl rand -hex 24)
-export BENCH_JWT=$(openssl rand -hex 32)
+export BENCH_DB_PASSWORD=$(python3 -c 'import secrets; print(secrets.token_hex(32))')
+export BENCH_JWT=$(python3 -c 'import secrets; print(secrets.token_hex(32))')
 bash scripts/witness16.sh kutt lock
-```
-
-Check the public issue against third-party-bench/evidence/WITNESS_POST.md. Archive the original body, server creation timestamp, revision, commit and visible lock digest. Only then run the score. The example URL assumes GitHub assigned #3.
-
-```bash
-bash scripts/witness16.sh kutt score https://github.com/salione898909/syssim/issues/3
-docker compose -p syssim-kutt-160 -f third-party-bench/compose.yml down -v
+bash scripts/witness16.sh kutt score https://github.com/salione898909/syssim/issues/5
+docker compose -p syssim-kutt-161 -f third-party-bench/compose.yml down -v
 bash scripts/witness16.sh go lock
+bash scripts/witness16.sh go score https://github.com/salione898909/syssim/issues/6
 ```
 
-Repeat the public verification for docker-v160-c/WITNESS_POST.md before proceeding.
+Kutt uses pool 10 and third-party-bench/evidence-v161. Go D uses three slots, 23 ms acquisition, 8 ms Redis timeout, random selection and 480 RPS in docker-v161-d. This tuple is new relative to the supplied ledger. Calibration uses no outage-load data. Kutt uses the healthy SQL probe and Go D uses the Redis-only burst. Both differ from the historical serial calibration procedure. Scoring thresholds remain frozen.
 
-```bash
-bash scripts/witness16.sh go score https://github.com/salione898909/syssim/issues/4
-```
-
-Run commands separately. The script commits and comments a nonzero outcome too. If interrupted, immediately publish the existing attempt log and partial outputs with a crash description. Never overwrite a prediction, tune against the results or discard an attempt. Update the scoreboard and report from the actual trial JSON before considering any tag. A witness timestamp establishes ordering only when independently checked. Both runs use the frozen scoring rules with disclosed procedure changes. Neither is an exact replication of the serial calibration procedure in the historical spec.
+Publish all attempts including invalid results and crashes. If interrupted, preserve and publish the partial output and explain the interruption on the issue. Never replace a lock or tune after disclosure. Update the scoreboard and report with actual results, review CI on the resulting commit, then consider the v1.6.1 tag.

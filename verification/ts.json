@@ -36,7 +36,7 @@
       108473720832
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 34
+    "repl_lag_us": 84
   },
   {
     "consumer_lag": [
@@ -69,13 +69,13 @@
     ],
     "sec": 1,
     "rps": 10000,
-    "p99_us": 710,
+    "p99_us": 709,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108473761792
+      108473812992
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 176
+    "repl_lag_us": 226
   },
   {
     "consumer_lag": [
@@ -114,7 +114,7 @@
       108473802752
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 35
+    "repl_lag_us": 100
   },
   {
     "consumer_lag": [
@@ -153,7 +153,7 @@
       108473849856
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 164
+    "repl_lag_us": 214
   },
   {
     "consumer_lag": [
@@ -192,7 +192,7 @@
       108473876480
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 23
+    "repl_lag_us": 118
   },
   {
     "consumer_lag": [
@@ -220,7 +220,7 @@
       20,
       0,
       0,
-      2,
+      3,
       0
     ],
     "sec": 5,
@@ -228,10 +228,10 @@
     "p99_us": 711,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108473923584
+      108474028032
     ],
-    "db_pool_pct": 2,
-    "repl_lag_us": 174
+    "db_pool_pct": 3,
+    "repl_lag_us": 224
   },
   {
     "consumer_lag": [
@@ -270,7 +270,7 @@
       108473962496
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 30
+    "repl_lag_us": 118
   },
   {
     "consumer_lag": [
@@ -309,7 +309,7 @@
       108473993216
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 167
+    "repl_lag_us": 217
   },
   {
     "consumer_lag": [
@@ -348,7 +348,7 @@
       108474040320
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 178
+    "repl_lag_us": 228
   },
   {
     "consumer_lag": [
@@ -387,7 +387,7 @@
       108474071040
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 25
+    "repl_lag_us": 75
   },
   {
     "consumer_lag": [
@@ -423,10 +423,10 @@
     "p99_us": 711,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108474114048
+      108474150912
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 30
+    "repl_lag_us": 80
   },
   {
     "consumer_lag": [
@@ -465,7 +465,7 @@
       108474144768
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 33
+    "repl_lag_us": 83
   },
   {
     "consumer_lag": [
@@ -504,7 +504,7 @@
       108474214400
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 165
+    "repl_lag_us": 215
   },
   {
     "consumer_lag": [
@@ -540,10 +540,10 @@
     "p99_us": 714,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108474269696
+      108474306560
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 37
+    "repl_lag_us": 87
   },
   {
     "consumer_lag": [
@@ -571,18 +571,18 @@
       20,
       0,
       0,
-      2,
+      3,
       0
     ],
     "sec": 14,
     "rps": 10000,
-    "p99_us": 711,
+    "p99_us": 710,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108474302464
+      108474421248
     ],
-    "db_pool_pct": 2,
-    "repl_lag_us": 58
+    "db_pool_pct": 3,
+    "repl_lag_us": 79
   },
   {
     "consumer_lag": [
@@ -618,10 +618,10 @@
     "p99_us": 711,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108474351616
+      108474390528
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 36
+    "repl_lag_us": 86
   },
   {
     "consumer_lag": [
@@ -654,13 +654,13 @@
     ],
     "sec": 16,
     "rps": 10000,
-    "p99_us": 712,
+    "p99_us": 711,
     "error_rate_bps": 0,
     "host_ram_bytes": [
       108474386432
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 186
+    "repl_lag_us": 236
   },
   {
     "consumer_lag": [
@@ -699,7 +699,7 @@
       108474402816
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 25
+    "repl_lag_us": 75
   },
   {
     "consumer_lag": [
@@ -738,7 +738,7 @@
       108474427392
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 34
+    "repl_lag_us": 84
   },
   {
     "consumer_lag": [
@@ -777,7 +777,7 @@
       108474472448
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 27
+    "repl_lag_us": 77
   },
   {
     "consumer_lag": [
@@ -810,13 +810,13 @@
     ],
     "sec": 20,
     "rps": 10000,
-    "p99_us": 807,
+    "p99_us": 857,
     "error_rate_bps": 0,
     "host_ram_bytes": [
       108474669056
     ],
     "db_pool_pct": 5,
-    "repl_lag_us": 118
+    "repl_lag_us": 104
   },
   {
     "consumer_lag": [
@@ -849,13 +849,13 @@
     ],
     "sec": 21,
     "rps": 10000,
-    "p99_us": 810,
+    "p99_us": 859,
     "error_rate_bps": 0,
     "host_ram_bytes": [
       108474669056
     ],
     "db_pool_pct": 5,
-    "repl_lag_us": 125
+    "repl_lag_us": 119
   },
   {
     "consumer_lag": [
@@ -888,13 +888,13 @@
     ],
     "sec": 22,
     "rps": 10000,
-    "p99_us": 810,
+    "p99_us": 860,
     "error_rate_bps": 0,
     "host_ram_bytes": [
       108474669056
     ],
     "db_pool_pct": 5,
-    "repl_lag_us": 125
+    "repl_lag_us": 122
   },
   {
     "consumer_lag": [
@@ -927,13 +927,13 @@
     ],
     "sec": 23,
     "rps": 10000,
-    "p99_us": 810,
+    "p99_us": 860,
     "error_rate_bps": 0,
     "host_ram_bytes": [
       108474669056
     ],
     "db_pool_pct": 5,
-    "repl_lag_us": 131
+    "repl_lag_us": 127
   },
   {
     "consumer_lag": [
@@ -966,13 +966,13 @@
     ],
     "sec": 24,
     "rps": 10000,
-    "p99_us": 809,
+    "p99_us": 859,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108474669056
+      108474734592
     ],
     "db_pool_pct": 5,
-    "repl_lag_us": 121
+    "repl_lag_us": 124
   },
   {
     "consumer_lag": [
@@ -1011,7 +1011,7 @@
       108474515456
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 60
+    "repl_lag_us": 131
   },
   {
     "consumer_lag": [
@@ -1050,7 +1050,7 @@
       108474546176
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 32
+    "repl_lag_us": 82
   },
   {
     "consumer_lag": [
@@ -1089,7 +1089,7 @@
       108474583040
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 28
+    "repl_lag_us": 78
   },
   {
     "consumer_lag": [
@@ -1128,7 +1128,7 @@
       108474642432
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 157
+    "repl_lag_us": 207
   },
   {
     "consumer_lag": [
@@ -1164,10 +1164,10 @@
     "p99_us": 711,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108474677248
+      108474710016
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 28
+    "repl_lag_us": 78
   },
   {
     "consumer_lag": [
@@ -1200,13 +1200,13 @@
     ],
     "sec": 30,
     "rps": 10000,
-    "p99_us": 711,
+    "p99_us": 710,
     "error_rate_bps": 0,
     "host_ram_bytes": [
       108474730496
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 179
+    "repl_lag_us": 229
   },
   {
     "consumer_lag": [
@@ -1245,7 +1245,7 @@
       108474755072
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 38
+    "repl_lag_us": 130
   },
   {
     "consumer_lag": [
@@ -1281,10 +1281,10 @@
     "p99_us": 713,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108474802176
+      108474834944
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 35
+    "repl_lag_us": 85
   },
   {
     "consumer_lag": [
@@ -1323,7 +1323,7 @@
       108474859520
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 34
+    "repl_lag_us": 114
   },
   {
     "consumer_lag": [
@@ -1362,7 +1362,7 @@
       108474910720
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 164
+    "repl_lag_us": 214
   },
   {
     "consumer_lag": [
@@ -1401,7 +1401,7 @@
       108474961920
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 32
+    "repl_lag_us": 82
   },
   {
     "consumer_lag": [
@@ -1440,7 +1440,7 @@
       108475009024
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 173
+    "repl_lag_us": 223
   },
   {
     "consumer_lag": [
@@ -1479,7 +1479,7 @@
       108475037696
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 187
+    "repl_lag_us": 237
   },
   {
     "consumer_lag": [
@@ -1518,7 +1518,7 @@
       108475088896
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 173
+    "repl_lag_us": 223
   },
   {
     "consumer_lag": [
@@ -1557,7 +1557,7 @@
       108475119616
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 30
+    "repl_lag_us": 80
   },
   {
     "consumer_lag": [
@@ -1590,13 +1590,13 @@
     ],
     "sec": 40,
     "rps": 10000,
-    "p99_us": 714,
+    "p99_us": 713,
     "error_rate_bps": 0,
     "host_ram_bytes": [
       108475170816
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 186
+    "repl_lag_us": 236
   },
   {
     "consumer_lag": [
@@ -1632,10 +1632,10 @@
     "p99_us": 713,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108475222016
+      108475252736
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 179
+    "repl_lag_us": 229
   },
   {
     "consumer_lag": [
@@ -1671,10 +1671,10 @@
     "p99_us": 712,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108475267072
+      108475291648
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 36
+    "repl_lag_us": 86
   },
   {
     "consumer_lag": [
@@ -1713,7 +1713,7 @@
       108475318272
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 35
+    "repl_lag_us": 85
   },
   {
     "consumer_lag": [
@@ -1749,10 +1749,10 @@
     "p99_us": 710,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108475348992
+      108475408384
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 174
+    "repl_lag_us": 224
   },
   {
     "consumer_lag": [
@@ -1791,7 +1791,7 @@
       108475398144
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 33
+    "repl_lag_us": 83
   },
   {
     "consumer_lag": [
@@ -1830,7 +1830,7 @@
       108475449344
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 30
+    "repl_lag_us": 80
   },
   {
     "consumer_lag": [
@@ -1869,7 +1869,7 @@
       108475492352
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 30
+    "repl_lag_us": 80
   },
   {
     "consumer_lag": [
@@ -1908,7 +1908,7 @@
       108475531264
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 36
+    "repl_lag_us": 86
   },
   {
     "consumer_lag": [
@@ -1947,7 +1947,7 @@
       108475576320
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 157
+    "repl_lag_us": 207
   },
   {
     "consumer_lag": [
@@ -2181,7 +2181,7 @@
       108476534784
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 24
+    "repl_lag_us": 137
   },
   {
     "consumer_lag": [
@@ -2220,7 +2220,7 @@
       108476575744
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 28
+    "repl_lag_us": 78
   },
   {
     "consumer_lag": [
@@ -2259,7 +2259,7 @@
       108476631040
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 176
+    "repl_lag_us": 226
   },
   {
     "consumer_lag": [
@@ -2298,7 +2298,7 @@
       108476669952
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 32
+    "repl_lag_us": 130
   },
   {
     "consumer_lag": [
@@ -2334,10 +2334,10 @@
     "p99_us": 710,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108476715008
+      108476755968
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 34
+    "repl_lag_us": 84
   },
   {
     "consumer_lag": [
@@ -2365,7 +2365,7 @@
       20,
       0,
       0,
-      2,
+      3,
       0
     ],
     "sec": 60,
@@ -2373,10 +2373,10 @@
     "p99_us": 711,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108476780544
+      108476860416
     ],
-    "db_pool_pct": 2,
-    "repl_lag_us": 27
+    "db_pool_pct": 3,
+    "repl_lag_us": 77
   },
   {
     "consumer_lag": [
@@ -2404,7 +2404,7 @@
       20,
       0,
       0,
-      2,
+      3,
       0
     ],
     "sec": 61,
@@ -2412,10 +2412,10 @@
     "p99_us": 711,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108476803072
+      108476921856
     ],
-    "db_pool_pct": 2,
-    "repl_lag_us": 33
+    "db_pool_pct": 3,
+    "repl_lag_us": 131
   },
   {
     "consumer_lag": [
@@ -2451,10 +2451,10 @@
     "p99_us": 711,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108476844032
+      108476876800
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 33
+    "repl_lag_us": 121
   },
   {
     "consumer_lag": [
@@ -2490,10 +2490,10 @@
     "p99_us": 712,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108476901376
+      108476948480
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 164
+    "repl_lag_us": 214
   },
   {
     "consumer_lag": [
@@ -2532,7 +2532,7 @@
       108476940288
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 36
+    "repl_lag_us": 86
   },
   {
     "consumer_lag": [
@@ -2568,10 +2568,10 @@
     "p99_us": 712,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108476975104
+      108477007872
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 36
+    "repl_lag_us": 109
   },
   {
     "consumer_lag": [
@@ -2599,7 +2599,7 @@
       20,
       0,
       0,
-      2,
+      3,
       0
     ],
     "sec": 66,
@@ -2607,10 +2607,10 @@
     "p99_us": 712,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108477024256
+      108477155328
     ],
-    "db_pool_pct": 2,
-    "repl_lag_us": 181
+    "db_pool_pct": 3,
+    "repl_lag_us": 231
   },
   {
     "consumer_lag": [
@@ -2649,7 +2649,7 @@
       108477046784
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 29
+    "repl_lag_us": 111
   },
   {
     "consumer_lag": [
@@ -2688,7 +2688,7 @@
       108477081600
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 32
+    "repl_lag_us": 122
   },
   {
     "consumer_lag": [
@@ -2727,7 +2727,7 @@
       108477124608
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 58
+    "repl_lag_us": 83
   },
   {
     "consumer_lag": [
@@ -2766,7 +2766,7 @@
       108477161472
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 176
+    "repl_lag_us": 226
   },
   {
     "consumer_lag": [
@@ -2802,10 +2802,10 @@
     "p99_us": 712,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108477210624
+      108477270016
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 34
+    "repl_lag_us": 109
   },
   {
     "consumer_lag": [
@@ -2844,7 +2844,7 @@
       108477251584
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 172
+    "repl_lag_us": 222
   },
   {
     "consumer_lag": [
@@ -2883,7 +2883,7 @@
       108477290496
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 29
+    "repl_lag_us": 114
   },
   {
     "consumer_lag": [
@@ -2911,7 +2911,7 @@
       20,
       0,
       0,
-      2,
+      3,
       0
     ],
     "sec": 74,
@@ -2919,10 +2919,10 @@
     "p99_us": 711,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108477335552
+      108477466624
     ],
-    "db_pool_pct": 2,
-    "repl_lag_us": 31
+    "db_pool_pct": 3,
+    "repl_lag_us": 81
   },
   {
     "consumer_lag": [
@@ -2950,7 +2950,7 @@
       20,
       0,
       0,
-      2,
+      3,
       0
     ],
     "sec": 75,
@@ -2958,10 +2958,10 @@
     "p99_us": 712,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108477399040
+      108477470720
     ],
-    "db_pool_pct": 2,
-    "repl_lag_us": 32
+    "db_pool_pct": 3,
+    "repl_lag_us": 112
   },
   {
     "consumer_lag": [
@@ -2997,10 +2997,10 @@
     "p99_us": 711,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108477458432
+      108477503488
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 34
+    "repl_lag_us": 125
   },
   {
     "consumer_lag": [
@@ -3028,7 +3028,7 @@
       20,
       0,
       0,
-      2,
+      3,
       0
     ],
     "sec": 77,
@@ -3036,10 +3036,10 @@
     "p99_us": 710,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108477505536
+      108477605888
     ],
-    "db_pool_pct": 2,
-    "repl_lag_us": 155
+    "db_pool_pct": 3,
+    "repl_lag_us": 205
   },
   {
     "consumer_lag": [
@@ -3078,7 +3078,7 @@
       108477542400
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 37
+    "repl_lag_us": 87
   },
   {
     "consumer_lag": [
@@ -3117,7 +3117,7 @@
       108477575168
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 28
+    "repl_lag_us": 78
   },
   {
     "consumer_lag": [
@@ -3145,7 +3145,7 @@
       20,
       0,
       0,
-      2,
+      3,
       0
     ],
     "sec": 80,
@@ -3153,10 +3153,10 @@
     "p99_us": 712,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108477614080
+      108477726720
     ],
-    "db_pool_pct": 2,
-    "repl_lag_us": 32
+    "db_pool_pct": 3,
+    "repl_lag_us": 82
   },
   {
     "consumer_lag": [
@@ -3192,10 +3192,10 @@
     "p99_us": 710,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108477652992
+      108477683712
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 35
+    "repl_lag_us": 85
   },
   {
     "consumer_lag": [
@@ -3228,13 +3228,13 @@
     ],
     "sec": 82,
     "rps": 10000,
-    "p99_us": 712,
+    "p99_us": 711,
     "error_rate_bps": 0,
     "host_ram_bytes": [
       108477696000
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 31
+    "repl_lag_us": 81
   },
   {
     "consumer_lag": [
@@ -3273,7 +3273,7 @@
       108477734912
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 32
+    "repl_lag_us": 82
   },
   {
     "consumer_lag": [
@@ -3312,7 +3312,7 @@
       108477784064
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 160
+    "repl_lag_us": 210
   },
   {
     "consumer_lag": [
@@ -3351,7 +3351,7 @@
       108477816832
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 38
+    "repl_lag_us": 102
   },
   {
     "consumer_lag": [
@@ -3390,7 +3390,7 @@
       108477865984
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 36
+    "repl_lag_us": 86
   },
   {
     "consumer_lag": [
@@ -3429,7 +3429,7 @@
       108477913088
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 35
+    "repl_lag_us": 85
   },
   {
     "consumer_lag": [
@@ -3465,10 +3465,10 @@
     "p99_us": 710,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108477947904
+      108477988864
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 158
+    "repl_lag_us": 208
   },
   {
     "consumer_lag": [
@@ -3496,7 +3496,7 @@
       20,
       0,
       0,
-      2,
+      3,
       0
     ],
     "sec": 89,
@@ -3504,10 +3504,10 @@
     "p99_us": 711,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108477990912
+      108478111744
     ],
-    "db_pool_pct": 2,
-    "repl_lag_us": 38
+    "db_pool_pct": 3,
+    "repl_lag_us": 88
   },
   {
     "consumer_lag": [
@@ -3546,7 +3546,7 @@
       108478042112
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 172
+    "repl_lag_us": 222
   },
   {
     "consumer_lag": [
@@ -3582,10 +3582,10 @@
     "p99_us": 711,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108478076928
+      108478132224
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 162
+    "repl_lag_us": 212
   },
   {
     "consumer_lag": [
@@ -3624,7 +3624,7 @@
       108478115840
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 35
+    "repl_lag_us": 85
   },
   {
     "consumer_lag": [
@@ -3663,7 +3663,7 @@
       108478169088
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 33
+    "repl_lag_us": 108
   },
   {
     "consumer_lag": [
@@ -3696,13 +3696,13 @@
     ],
     "sec": 94,
     "rps": 10000,
-    "p99_us": 713,
+    "p99_us": 712,
     "error_rate_bps": 0,
     "host_ram_bytes": [
       108478216192
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 35
+    "repl_lag_us": 85
   },
   {
     "consumer_lag": [
@@ -3741,7 +3741,7 @@
       108478259200
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 31
+    "repl_lag_us": 81
   },
   {
     "consumer_lag": [
@@ -3769,7 +3769,7 @@
       20,
       0,
       0,
-      2,
+      3,
       0
     ],
     "sec": 96,
@@ -3777,10 +3777,10 @@
     "p99_us": 714,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108478320640
+      108478447616
     ],
-    "db_pool_pct": 2,
-    "repl_lag_us": 35
+    "db_pool_pct": 3,
+    "repl_lag_us": 85
   },
   {
     "consumer_lag": [
@@ -3819,7 +3819,7 @@
       108478353408
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 21
+    "repl_lag_us": 120
   },
   {
     "consumer_lag": [
@@ -3855,10 +3855,10 @@
     "p99_us": 712,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108478398464
+      108478464000
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 173
+    "repl_lag_us": 223
   },
   {
     "consumer_lag": [
@@ -3894,10 +3894,10 @@
     "p99_us": 710,
     "error_rate_bps": 0,
     "host_ram_bytes": [
-      108478443520
+      108478486528
     ],
     "db_pool_pct": 2,
-    "repl_lag_us": 180
+    "repl_lag_us": 230
   },
   {
     "consumer_lag": [

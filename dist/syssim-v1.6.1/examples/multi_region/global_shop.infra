@@ -1,0 +1,18 @@
+cluster shop {
+ cloud: "aws" region: "us-east-1"
+ host ingress_host { region: "us-west-2" zone: "us-west-2a" ram: 8GB }
+ host host_east { zone: "us-east-1a" ram: 8GB cpu_cores: 16 }
+ host host_west { region: "eu-west-1" zone: "eu-west-1a" ram: 8GB cpu_cores: 16 }
+ node edge gateway on ingress_host { timeout: 200ms max_rps: 2400rps circuit_breaker: true }
+ node checkout service on host_east { replicas: 2 min_replicas: 2 workers_per_replica: 4 base_mem: 128MB timeout: 150ms }
+ node checkout_west service on host_west {
+   replicas: 2 min_replicas: 2 workers_per_replica: 4 base_mem: 128MB timeout: 150ms
+   autoscale { min: 2 max: 12 target_load: 60% scale_up_delay: 2s scale_down_delay: 4s }
+ }
+ link near edge -> checkout { latency: 1ms bandwidth: 10Gbps }
+ link far edge -> checkout_west { latency: 25ms bandwidth: 10Gbps }
+ route /buy {
+   edge -> checkout
+   failover edge -> checkout_west
+ }
+}

@@ -1,0 +1,24 @@
+cluster memory-lab {
+  cloud: "gcp" region: "us-central1"
+  host ubuntu {
+    ram: 1GB swap: 128MB
+    page_cache: 5% disk_iops: 4000
+    swappiness: 60 oom_killer: true
+  }
+  node edge gateway on ubuntu {
+    timeout: 2s
+  }
+  node api service on ubuntu {
+    base_mem: 256MB replicas: 2
+    workers_per_replica: 96
+  }
+  node cache redis on ubuntu {
+    maxmemory: 64MB hit_rate: 90%
+  }
+  link ingress edge -> api {}
+  link lookup api -> cache {}
+  route /items {
+    edge -> api
+    api -> cache
+  }
+}

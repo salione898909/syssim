@@ -268,7 +268,7 @@ def execute(parser,args,folder,stem,result,fingerprint):
         with socket.socket() as sock:
             sock.bind(('127.0.0.1',0))
             port=sock.getsockname()[1]
-    binary=os.getenv('SYSSIM_BIN') or next((p for p in (ROOT/'target/release'/EXE,ROOT/'dist/syssim-v1.6.0'/EXE,ROOT/EXE) if p.is_file()),shutil.which('syssim'))
+    binary=os.getenv('SYSSIM_BIN') or next((p for p in (ROOT/'target/release'/EXE,ROOT/'dist/syssim-v1.6.1'/EXE,ROOT/EXE) if p.is_file()),shutil.which('syssim'))
     if not binary or not shutil.which('docker'):raise SystemExit('Install SysSim and Docker Compose v2')
     project='syssimblind'+hashlib.sha256(str(out).encode()).hexdigest()[:12]
     env={**os.environ,'DB_POOL_MAX':str(args.pool_max),'REDIS_CLIENT_TIMEOUT_MS':str(args.redis_timeout_ms),'MAX_RETRIES':'0','RETRY_BUDGET_PCT':'100','DB_POOL_ACQUIRE_TIMEOUT_MS':str(args.acquire_timeout_ms),'BLIND_DB_PASSWORD':secrets.token_hex(20)}

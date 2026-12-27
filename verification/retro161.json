@@ -1,0 +1,182 @@
+{
+  "label": "RETROSPECTIVE — NOT A BLIND PASS",
+  "issues": {
+    "1": {
+      "lock_sha256": "eeb238282d5da74ad6b403200e5e44ea4de255ca64b47301ca878ee87c9a1a4d",
+      "original_outcome": "FAIL",
+      "original_fault": {
+        "cache_offline_overhead_us": 15451360,
+        "completed_rps": 480.0,
+        "db_busy_us": 3014605,
+        "db_zombie_pct": 59.74344897590232,
+        "db_zombie_slot_us": 1801029,
+        "error_bps": 7444,
+        "ok_count": 368,
+        "ok_p50_us": 49279,
+        "ok_p95_us": 49695,
+        "ok_p99_us": 49695,
+        "p50_us": 50111,
+        "p95_us": 50111,
+        "p99_us": 50111,
+        "rps": 480
+      },
+      "observed_medians": {
+        "error_bps": 6218.5,
+        "p99_us": 51759.0,
+        "ok_p99_us": 49999.0,
+        "ok_count": 544.5
+      },
+      "parallel_fault": {
+        "cache_offline_overhead_us": 15451360,
+        "completed_rps": 480.0,
+        "db_busy_us": 3014605,
+        "db_zombie_pct": 59.74344897590232,
+        "db_zombie_slot_us": 1801029,
+        "error_bps": 7444,
+        "ok_count": 368,
+        "ok_p50_us": 49279,
+        "ok_p95_us": 49695,
+        "ok_p99_us": 49695,
+        "p50_us": 50111,
+        "p95_us": 50111,
+        "p99_us": 50111,
+        "rps": 480
+      },
+      "parallel_high": {
+        "cache_offline_overhead_us": 0,
+        "completed_rps": 480.0,
+        "db_busy_us": 236714,
+        "db_zombie_pct": 0.0,
+        "db_zombie_slot_us": 0,
+        "error_bps": 0,
+        "ok_count": 1440,
+        "ok_p50_us": 12783,
+        "ok_p95_us": 16415,
+        "ok_p99_us": 18287,
+        "p50_us": 12783,
+        "p95_us": 16415,
+        "p99_us": 18287,
+        "rps": 480
+      },
+      "parallel_capacity": 650
+    },
+    "2": {
+      "lock_sha256": "d8d94b9d24608cff7357de8feaf7720566c787f4f8d984a19737b9ce1ca815d6",
+      "original_outcome": "FAIL",
+      "original_fault": {
+        "cache_offline_overhead_us": 22252812,
+        "completed_rps": 480.0,
+        "db_busy_us": 2999822,
+        "db_zombie_pct": 0.28605030565146866,
+        "db_zombie_slot_us": 8581,
+        "error_bps": 5451,
+        "ok_count": 655,
+        "ok_p50_us": 39583,
+        "ok_p95_us": 47103,
+        "ok_p99_us": 48191,
+        "p50_us": 42655,
+        "p95_us": 46847,
+        "p99_us": 48223,
+        "rps": 480
+      },
+      "observed_medians": {
+        "error_bps": 5891.5,
+        "p99_us": 51375.0,
+        "ok_p99_us": 32679.0,
+        "ok_count": 591.5
+      },
+      "parallel_fault": {
+        "cache_offline_overhead_us": 22252812,
+        "completed_rps": 480.0,
+        "db_busy_us": 2999822,
+        "db_zombie_pct": 0.28605030565146866,
+        "db_zombie_slot_us": 8581,
+        "error_bps": 5451,
+        "ok_count": 655,
+        "ok_p50_us": 39583,
+        "ok_p95_us": 47103,
+        "ok_p99_us": 48191,
+        "p50_us": 42655,
+        "p95_us": 46847,
+        "p99_us": 48223,
+        "rps": 480
+      },
+      "parallel_high": {
+        "cache_offline_overhead_us": 0,
+        "completed_rps": 480.0,
+        "db_busy_us": 354893,
+        "db_zombie_pct": 0.0,
+        "db_zombie_slot_us": 0,
+        "error_bps": 0,
+        "ok_count": 1440,
+        "ok_p50_us": 12999,
+        "ok_p95_us": 17295,
+        "ok_p99_us": 19503,
+        "p50_us": 12999,
+        "p95_us": 17295,
+        "p99_us": 19503,
+        "rps": 480
+      },
+      "parallel_capacity": 650
+    },
+    "4": {
+      "lock_sha256": "9fdd3287d8cda0e33643396a3d026ca0e2ffa4c3a03ad3f4efeda0e63dd5cb61",
+      "original_outcome": "FAIL",
+      "original_fault": {
+        "cache_offline_overhead_us": 0,
+        "completed_rps": 480.0,
+        "db_busy_us": 9020628,
+        "db_zombie_pct": 0.0,
+        "db_zombie_slot_us": 0,
+        "error_bps": 5361,
+        "ok_count": 668,
+        "ok_p50_us": 34335,
+        "ok_p95_us": 44383,
+        "ok_p99_us": 47263,
+        "p50_us": 32415,
+        "p95_us": 43199,
+        "p99_us": 45919,
+        "rps": 480
+      },
+      "observed_medians": {
+        "error_bps": 1486.0,
+        "p99_us": 51471.0,
+        "ok_p99_us": 17959.0,
+        "ok_count": 1226.0
+      },
+      "parallel_fault": {
+        "cache_offline_overhead_us": 0,
+        "completed_rps": 480.0,
+        "db_busy_us": 6528056,
+        "db_zombie_pct": 0.0,
+        "db_zombie_slot_us": 0,
+        "error_bps": 0,
+        "ok_count": 1440,
+        "ok_p50_us": 17775,
+        "ok_p95_us": 20831,
+        "ok_p99_us": 22415,
+        "p50_us": 17775,
+        "p95_us": 20831,
+        "p99_us": 22415,
+        "rps": 480
+      },
+      "parallel_high": {
+        "cache_offline_overhead_us": 0,
+        "completed_rps": 480.0,
+        "db_busy_us": 345496,
+        "db_zombie_pct": 0.0,
+        "db_zombie_slot_us": 0,
+        "error_bps": 0,
+        "ok_count": 1440,
+        "ok_p50_us": 13135,
+        "ok_p95_us": 17311,
+        "ok_p99_us": 19583,
+        "p50_us": 13135,
+        "p95_us": 17311,
+        "p99_us": 19583,
+        "rps": 480
+      },
+      "parallel_capacity": 625
+    }
+  }
+}

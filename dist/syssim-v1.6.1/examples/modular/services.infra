@@ -1,0 +1,10 @@
+// Application team
+node edge gateway on compute {
+  max_rps: 4000rps
+  circuit_breaker: true
+}
+node orders service on compute {
+  replicas: 3
+  min_replicas: 2
+  base_mem: 128MB
+}

@@ -12,7 +12,7 @@ jobs:
       - name: Install verified release
         run: |
           set -eo pipefail
-          curl -fsSL https://github.com/salione898909/syssim/releases/download/v1.6.0/install.sh | SYSSIM_VERSION=v1.6.0 bash
+          curl -fsSL https://github.com/salione898909/syssim/releases/download/v1.6.1/install.sh | SYSSIM_VERSION=v1.6.1 bash
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Enforce outage thresholds
         working-directory: syssim

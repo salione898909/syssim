@@ -7,7 +7,7 @@ const PROF: &str = include_str!("../../../benchmarks/blind_test_stack/stack.prof
 const OP: &str = "scenario outage {
  seed: 577
  duration: 6s
- workload /api/order constant 450rps
+ workload /api/order constant 750rps
  chaos at 1s kill hot for 3s
  assert error_rate <= 1%
  assert p99 <= 50ms

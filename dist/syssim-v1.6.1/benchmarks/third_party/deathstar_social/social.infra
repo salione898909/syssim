@@ -1,0 +1,23 @@
+cluster social {
+ host front { cpu_cores: 4 ram: 4GB }
+ host compute { cpu_cores: 8 ram: 16GB }
+ host storage { cpu_cores: 8 ram: 16GB }
+ node nginx-thrift gateway on front { engine: "nginx" timeout: 1s }
+ node compose-post-service service on compute { engine: "cpp_drogon" replicas: 2 timeout: 100ms }
+ node user-timeline-redis cache on storage { engine: "redis" }
+ node home-timeline-redis cache on storage { engine: "redis" }
+ node post-storage-mongodb database on storage { engine: "mongodb" shards: 2 }
+ node social-graph-service service on compute { engine: "cpp_drogon" replicas: 2 }
+ link entry nginx-thrift -> compose-post-service { latency: 80us bandwidth: 10Gbps }
+ link user compose-post-service -> user-timeline-redis { latency: 80us bandwidth: 10Gbps }
+ link home compose-post-service -> home-timeline-redis { latency: 80us bandwidth: 10Gbps }
+ link store compose-post-service -> post-storage-mongodb { latency: 80us bandwidth: 10Gbps }
+ link graph compose-post-service -> social-graph-service { latency: 80us bandwidth: 10Gbps }
+ route /wrk2-api/post/compose {
+  nginx-thrift -> compose-post-service
+  compose-post-service -> user-timeline-redis
+  compose-post-service -> home-timeline-redis
+  compose-post-service -> post-storage-mongodb
+  compose-post-service -> social-graph-service
+ }
+}

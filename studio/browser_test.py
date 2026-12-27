@@ -1,6 +1,6 @@
 """Browser gate. Set CHROMIUM_PATH to use a system Chromium binary."""
 from pathlib import Path
-import os
+import os, json
 from playwright.sync_api import sync_playwright
 
 with sync_playwright() as pw:
@@ -15,7 +15,12 @@ with sync_playwright() as pw:
     page.wait_for_selector('#status.pass')
     assert page.locator('#confidence').inner_text()=='[ESTIMATE]'
     assert page.locator('.chart svg').count()==3
-    assert 'orders' in page.locator('#graph').text_content() and '810' in page.locator('#metrics').inner_text()
+    # The corrected SQL scheduler changes the flash-sale outage bucket.
+    # Compare the specific field, not a substring in any one of the four cards.
+    native=json.loads(Path('verification/a.json').read_bytes())['timeseries']
+    assert 'orders' in page.locator('#graph').text_content()
+    assert page.locator('#time').input_value()=='22'
+    assert int(page.locator('#metrics .metric b').nth(1).inner_text())==native[22]['p99_us']==860
     page.screenshot(path='verification/studio.png')
     page.select_option('#layout','logical')
     assert 'L4   Data' in page.locator('#graph').text_content()
@@ -25,7 +30,8 @@ with sync_playwright() as pw:
     assert 'cores' in page.locator('#graph').text_content()
     page.select_option('#layout','route')
     page.locator('#time').fill('25')
-    assert '712' in page.locator('#metrics').inner_text() and 'No active' in page.locator('#fault').inner_text()
+    assert int(page.locator('#metrics .metric b').nth(1).inner_text())==native[25]['p99_us']==712
+    assert 'No active' in page.locator('#fault').inner_text()
     page.click('#export')
     for key,word in [('docker','services:'),('k8s','StatefulSet'),('envoy','static_resources')]:
         page.select_option('#format',key)
