@@ -66,7 +66,7 @@ def main():
     else:
         folder = Path('docker-v161-d')
         cmd = [EXE,'docker-audit','--out',folder,'--pool-max','3','--acquire-timeout-ms','23',
-               '--redis-timeout-ms','8','--pool-discipline','random','--high-rps','480','--phase',args.phase]
+               '--redis-timeout-ms','14','--pool-discipline','random','--high-rps','480','--phase',args.phase]
     witness = folder/'WITNESS_POST.md'
     if args.phase == 'lock':
         if args.url or folder.exists():

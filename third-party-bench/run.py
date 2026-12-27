@@ -39,7 +39,17 @@ def command(address):
 def calibrate():
     out.mkdir()
     if dc('ps','-aq'):raise RuntimeError('Use a fresh isolated project')
-    dc('up','-d','--build')
+    if os.name=='nt':
+        import tempfile
+        pin=json.loads((here/'UPSTREAM_PIN.json').read_bytes())
+        with tempfile.TemporaryDirectory() as td:
+            subprocess.run(['git','init','-q',td],check=True)
+            subprocess.run(['git','-C',td,'fetch','--depth','1',pin['repository']+'.git',pin['commit']],check=True)
+            subprocess.run(['git','-C',td,'checkout','-q','FETCH_HEAD'],check=True)
+            subprocess.run(['docker','build','-t','syssim-kutt-161-server',td],check=True)
+        dc('up','-d','--no-build')
+    else:
+        dc('up','-d','--build')
     ready()
     get('/api/v2/links',b'{"target":"https://example.org/"}')
     def sql(text):return dc('exec','-T','postgres','psql','-XqAt','-v','ON_ERROR_STOP=1','-U','postgres','-d','kutt',text=text)
