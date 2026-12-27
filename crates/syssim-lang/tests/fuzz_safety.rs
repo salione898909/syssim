@@ -10,8 +10,9 @@ fn invalid_quantities_and_references() {
         assert!(compile(("i", I), Some(("p", &profile)), None).is_err());
         assert!(compile(("i", I), None, Some(("s", &scenario))).is_err());
     }
-    for cut in [1, 4, 24, 88, I.len() - 2] {
-        assert!(compile(("i", &I[..cut]), None, None).is_err())
+    let trimmed = I.trim_end();
+    for cut in [1, 4, 24, 88, trimmed.len() - 1] {
+        assert!(compile(("i", &trimmed[..cut]), None, None).is_err())
     }
     for x in ["{".repeat(65), " ".repeat(16777217)] {
         assert!(compile(("i", &x), None, None).unwrap_err().contains("E013"))
