@@ -1,0 +1,23 @@
+{
+  "address": "r6GcmT",
+  "containers": {
+    "server": "ae615cb87d0be266fa7b2c5c689aa36391a72220c5e8c31ade130981398f87e6",
+    "redis": "f59bc57e586b0d115dcc8c86656923d460db411993a3f98368aebb35a3ac9973",
+    "postgres": "a8714ba15677666c4a102e538039cca5d7476b1fd969346481fc5cfb73acf7b7"
+  },
+  "query": "SELECT links.*,domains.address FROM links LEFT JOIN domains ON links.domain_id=domains.id WHERE links.address='r6GcmT' AND links.domain_id IS NULL LIMIT 1;\n",
+  "warmup_ms": 3.89,
+  "samples_ms": [
+    0.294,
+    0.234,
+    0.255,
+    0.276,
+    0.222,
+    0.271,
+    0.222,
+    0.285,
+    0.218,
+    0.241
+  ],
+  "iops": 4032
+}

@@ -1,0 +1,11 @@
+profile calibrated {
+  provenance: "empirical_calibrated"
+  # calibrated_at_rps [80, 120, 160]
+  # r_squared 1 raw_alpha 0.03989218328840903 raw_beta 0.051212938005391076 contention_identified true
+  usl orders { alpha: 0.03989218 beta: 0.051212937 r_squared: 1 }
+  endpoint /api/order {
+    cpu_cost: 1869us service_sigma: 0.24640359 base_err_bps: 0
+    ram_alloc: 65536B ram_leak_on_err: 0B payload_in: 64B payload_out: 64B
+    redis_ops: 1 db_reads: 1 db_writes: 0
+  }
+}
