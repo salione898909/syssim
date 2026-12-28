@@ -184,7 +184,7 @@ def finish(tmp,a,b):
     log=Path(g.log.name).read_text()
     assert int(re.search(r'^(\d+) tests passed',log,re.M)[1])>=95
     runs=re.findall(r'10M requests · ([.\d]+) s · peak child RSS (\d+) KiB',log)
-    assert len(runs)>=2 and all(float(s)<4 and int(k)<=16384 for s,k in runs)
+    assert len(runs)>=2 and all(float(s)<3.5 and int(k)<=16384 for s,k in runs)
     misses=[str(i) for i,status in [(39,a),(40,b),(41,live)] if status is False]
     marker='SysSim v1.3 gates 1-42 passed' if not misses else 'SysSim v1.3 gates not passed '+', '.join(misses)+' | holdout '+fresh['outcome']
     g.package(g.root.parent/'syssim-v1.3.zip',marker,15)

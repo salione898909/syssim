@@ -50,11 +50,11 @@ jobs:
           go -C benchmarks/blind_test_stack/go_api mod download
           python -m pip install pyyaml playwright tree-sitter tree-sitter-powershell
           python -m playwright install --with-deps chromium
-      - name: Run all 78 gates
+      - name: Run all 116 gates
         if: runner.os == 'Linux'
-        run: python verify_v161.py
+        run: python verify_v220.py
       - uses: actions/upload-artifact@v4
         if: always() && runner.os == 'Linux'
         with:
           name: verification-log
-          path: verification/v161.log
+          path: verification/v220.log

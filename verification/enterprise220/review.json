@@ -1,0 +1,61 @@
+{
+  "base": {
+    "burn_rate": 800.0,
+    "errors": 32,
+    "model_sha256": "37d2dab179e30d24cdb9fba9ebc3170c7625ebad67d3a4fce2a78deaa679da72",
+    "monthly_usd": 924.39,
+    "p99_ms": 40.031
+  },
+  "candidates": [
+    {
+      "burn_rate_after": 0.0,
+      "burn_rate_before": 800.0,
+      "cost_per_1k_errors_prevented_usd": 8602.812500000002,
+      "errors": 0,
+      "errors_prevented": 32,
+      "errors_prevented_pct": 100.0,
+      "model_sha256": "b79b81e599fe66016380927162decbbfa3541bdf71d205b9fb2f7d13f4e2aa27",
+      "monthly_cost_delta_usd": 275.2900000000001,
+      "monthly_usd": 1199.68,
+      "name": "medium",
+      "p99_ms": 40.031,
+      "p99_reduction_ms": 0.0,
+      "p99_reduction_pct": 0.0
+    },
+    {
+      "burn_rate_after": 0.0,
+      "burn_rate_before": 800.0,
+      "cost_per_1k_errors_prevented_usd": 17987.5,
+      "errors": 0,
+      "errors_prevented": 32,
+      "errors_prevented_pct": 100.0,
+      "model_sha256": "a41045354036875cb062c52437d07cb84bade16a3dc20e42dda6a51d4538c458",
+      "monthly_cost_delta_usd": 575.6,
+      "monthly_usd": 1499.99,
+      "name": "large",
+      "p99_ms": 40.031,
+      "p99_reduction_ms": 0.0,
+      "p99_reduction_pct": 0.0
+    },
+    {
+      "burn_rate_after": 550.0,
+      "burn_rate_before": 800.0,
+      "cost_per_1k_errors_prevented_usd": 5006.0000000000055,
+      "errors": 22,
+      "errors_prevented": 10,
+      "errors_prevented_pct": 31.25,
+      "model_sha256": "41a57e704dc006ec2922f3869bb733668266b9b2fcf83046df213456cef53c7f",
+      "monthly_cost_delta_usd": 50.06000000000006,
+      "monthly_usd": 974.45,
+      "name": "small",
+      "p99_ms": 40.031,
+      "p99_reduction_ms": 0.0,
+      "p99_reduction_pct": 0.0
+    }
+  ],
+  "markdown": "## Post-Mortem Counterfactual Section\n\nReplayed 40 arrivals, seed 42. Baseline had 32 errors at 40.031 ms p99. Recommended fix **medium**. Rank by fewest errors, then lowest monthly cost, then name. Burn uses 99.9% availability and a 250 ms latency threshold.\n\nFix | Errors prevented | Prevented % | p99 saved ms | p99 saved % | Burn before → after | Monthly USD change | USD / 1k prevented\n---|---:|---:|---:|---:|---:|---:|---:\nmedium | 32 | 100.000 | 0.000 | 0.000 | 800.000 → 0.000 | 275.290 | 8602.813\nlarge | 32 | 100.000 | 0.000 | 0.000 | 800.000 → 0.000 | 575.600 | 17987.500\nsmall | 10 | 31.250 | 0.000 | 0.000 | 800.000 → 550.000 | 50.060 | 5006.000\n",
+  "recommended_fix": "medium",
+  "requests": 40,
+  "seed": 42,
+  "trace_sha256": "73dbff641b73362e98516cfbd1e8c1367ca2bf6e294ba5a24f499b5cb30ea15d"
+}

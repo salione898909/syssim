@@ -180,8 +180,107 @@ impl<'a> Parser<'a> {
         self.need("{")?;
         let mut map = HashMap::new();
         let mut auto = None;
+        let mut breaker = None;
+        let mut block = None;
+        let mut tools = vec![];
+        let mut providers = vec![];
         while !self.eat("}") {
             let k = self.take()?;
+            if matches!(k.v, "spot_pool" | "priority_lanes" | "retry_policy") {
+                self.eat(":");
+                self.need("{")?;
+                while !self.eat("}") {
+                    let key = self.take()?;
+                    self.need(":")?;
+                    if map.insert(key.v, self.take()?).is_some() {
+                        return Err(key.err("E002", "duplicate setting"));
+                    }
+                }
+                continue;
+            }
+            if k.v == "providers" {
+                self.eat(":");
+                self.need("[")?;
+                while !self.eat("]") {
+                    let mut id = if self.peek().v == "{" {
+                        None
+                    } else {
+                        Some(self.take()?)
+                    };
+                    self.need("{")?;
+                    let mut f = HashMap::new();
+                    while !self.eat("}") {
+                        let key = self.take()?;
+                        self.need(":")?;
+                        let value = self.take()?;
+                        if key.v == "name" {
+                            if id.replace(value).is_some() {
+                                return Err(key.err("E002", "duplicate name"));
+                            }
+                        } else if f.insert(key.v, value).is_some() {
+                            return Err(key.err("E002", "duplicate provider attribute"));
+                        }
+                    }
+                    providers.push((id.ok_or("provider name required")?, f));
+                    if providers.len() > 16 {
+                        return Err("max 16 providers".into());
+                    }
+                }
+                continue;
+            }
+            if k.v == "tools" {
+                self.need(":")?;
+                self.need("[")?;
+                while !self.eat("]") {
+                    let id = self.take()?;
+                    self.need("{")?;
+                    let mut fields = HashMap::new();
+                    while !self.eat("}") {
+                        let key = self.take()?;
+                        self.need(":")?;
+                        if fields.insert(key.v, self.take()?).is_some() {
+                            return Err(key.err("E002", "duplicate tool setting"));
+                        }
+                    }
+                    tools.push((id, fields));
+                    if tools.len() > 32 {
+                        return Err(k.err("E013", "too many tools"));
+                    }
+                }
+                continue;
+            }
+            if matches!(k.v, "cell_pool" | "call") {
+                if block.is_some() {
+                    return Err(k.err("E002", "duplicate nested block"));
+                }
+                let id = if k.v == "call" { self.take()? } else { k };
+                self.need("{")?;
+                let mut fields = HashMap::new();
+                while !self.eat("}") {
+                    let key = self.take()?;
+                    self.need(":")?;
+                    if fields.insert(key.v, self.take()?).is_some() {
+                        return Err(key.err("E002", "duplicate field"));
+                    }
+                }
+                block = Some((id, fields));
+                continue;
+            }
+            if k.v == "circuit_breaker" && self.eat("{") {
+                if breaker.is_some() {
+                    return Err(k.err("E002", "duplicate circuit breaker"));
+                }
+                let mut a = HashMap::new();
+                while !self.eat("}") {
+                    let key = self.take()?;
+                    self.need(":")?;
+                    if a.insert(key.v, self.take()?).is_some() {
+                        return Err(key.err("E002", "duplicate breaker field"));
+                    }
+                }
+                breaker = Some(a);
+                continue;
+            }
             if k.v == "autoscale" {
                 if auto.is_some() {
                     return Err(k.err("E012", "duplicate autoscale"));
@@ -203,7 +302,7 @@ impl<'a> Parser<'a> {
                 return Err(k.err("E002", "duplicate field"));
             }
         }
-        Ok(Fields(map, auto))
+        Ok(Fields(map, auto, breaker, block, tools, providers))
     }
     fn eof(&self) -> R<()> {
         if self.peek().v.is_empty() {
@@ -213,9 +312,15 @@ impl<'a> Parser<'a> {
         }
     }
 }
+mod enterprise;
+type Nested<'a> = (Token<'a>, HashMap<&'a str, Token<'a>>);
 struct Fields<'a>(
     HashMap<&'a str, Token<'a>>,
     Option<HashMap<&'a str, Token<'a>>>,
+    Option<HashMap<&'a str, Token<'a>>>,
+    Option<Nested<'a>>,
+    Vec<Nested<'a>>,
+    Vec<Nested<'a>>,
 );
 impl<'a> Fields<'a> {
     fn num(&mut self, k: &str, u: &str, d: u64) -> R<u64> {
@@ -239,6 +344,12 @@ impl<'a> Fields<'a> {
         }
     }
     fn done(self) -> R<()> {
+        if !self.5.is_empty() || !self.4.is_empty() || self.3.is_some() {
+            return Err("unexpected nested block".into());
+        }
+        if self.2.is_some() {
+            return Err("E012 breaker requires service or gateway".into());
+        }
         if self.1.is_some() {
             return Err("E012 autoscale requires service".into());
         }
@@ -267,6 +378,22 @@ fn timeout(k: &NodeKindIr) -> bool {
         Gateway { timeout_us, .. } | Service { timeout_us, .. } => *timeout_us > 0,
         _ => false,
     }
+}
+fn write_profile(f: &mut Fields, endpoint: u32) -> R<WriteProfile> {
+    let ratio =
+        f.0.remove("write_ratio")
+            .map(|x| x.quantity("pct").map(|n| n as u32))
+            .transpose()?;
+    let wal_bytes =
+        f.0.remove("wal_bytes_per_write")
+            .map(|x| x.quantity("bytes").or_else(|_| x.quantity("count")))
+            .transpose()?
+            .unwrap_or(0);
+    Ok(WriteProfile {
+        endpoint,
+        ratio,
+        wal_bytes,
+    })
 }
 fn protocol(k: &NodeKindIr) -> &'static str {
     match k {
@@ -373,9 +500,43 @@ pub fn compile(
                 f.done()?
             }
             "node" => {
-                let kind = p.take()?;
-                p.need("on")?;
-                let host_id = lookup(&names.hosts, p.take()?)?;
+                let colon = p.eat(":");
+                let mut kind = p.take()?;
+                let gateway = kind.v == "llm_gateway";
+                let agent = kind.v == "agent_workflow";
+                if agent || gateway {
+                    kind.v = "service";
+                }
+                let gpu = matches!(
+                    kind.v,
+                    "gpu_cluster" | "pd_cluster" | "GpuInferenceCluster" | "gpu_inference"
+                );
+                let pg = kind.v == "PostgresCluster";
+                if pg {
+                    kind.v = "postgres";
+                }
+                if colon && !gateway && !agent && !gpu && !pg {
+                    return Err(kind.err("E003", "expected GpuInferenceCluster"));
+                }
+                if gpu {
+                    kind.v = "service";
+                }
+                let host_id = if (gateway || agent || gpu || pg) && p.peek().v == "{" {
+                    if ir.hosts.is_empty() {
+                        ir.hosts.push(HostIr {
+                            name: "gpu_host".into(),
+                            cloud: "aws".into(),
+                            cpu_cores: 8,
+                            ram_bytes: 16 << 30,
+                            ..Default::default()
+                        });
+                        mem.push(0);
+                    }
+                    0
+                } else {
+                    p.need("on")?;
+                    lookup(&names.hosts, p.take()?)?
+                };
                 let mut f = p.fields()?;
                 let mut engine = EngineIr::default();
                 let runtime = f.0.remove("runtime").map_or("", |x| x.v);
@@ -479,6 +640,200 @@ pub fn compile(
                     },
                     ..kind
                 };
+                let mut policy = PolicyIr::default();
+                if gateway {
+                    policy.llm_gateway = Some(f.gateway()?);
+                }
+                if f.0.contains_key("spot_ratio") {
+                    if kind.v != "service" || gpu || agent || gateway {
+                        return Err("spot_pool requires service".into());
+                    }
+                    policy.spot_pool = Some(f.spot()?);
+                }
+
+                if agent {
+                    let gpu = match f.0.remove("llm_cluster") {
+                        None => None,
+                        Some(t) if t.v == "hosted" => None,
+                        Some(t) => {
+                            let j = lookup(&names.nodes, t)?;
+                            if ir.nodes[j as usize].policy.gpu.is_none() {
+                                return Err(t.err("E003", "expected GPU cluster"));
+                            }
+                            Some(j)
+                        }
+                    };
+                    let mut tools = vec![];
+                    for (id, fields) in f.4.drain(..) {
+                        let node = lookup(&names.nodes, id)?;
+                        if ir.nodes[node as usize].policy.agent.is_some()
+                            || ir.nodes[node as usize].policy.gpu.is_some()
+                        {
+                            return Err(id.err("E003", "use ordinary tool nodes"));
+                        }
+                        let mut a = Fields(fields, None, None, None, vec![], vec![]);
+                        tools.push(AgentTool {
+                            node,
+                            call: a.num("call_prob", "pct", 10000)? as u32,
+                            retry: a.num("retry_on_error_prob", "pct", 0)? as u32,
+                            timeout: a.count("tool_timeout_ms", 1000, 1, 86400000)? as u64 * 1000,
+                        });
+                        a.done()?;
+                    }
+                    let mut price = |key, d| -> R<f64> {
+                        match f.0.remove(key) {
+                            None => Ok(d),
+                            Some(t) => {
+                                t.v.parse::<f64>()
+                                    .ok()
+                                    .filter(|v| (0.0..=1e9).contains(v))
+                                    .ok_or_else(|| t.err("E003", "invalid USD"))
+                            }
+                        }
+                    };
+                    let input = price("input_usd_per_1m", if gpu.is_some() { 0. } else { 3. })?;
+                    policy.agent = Some(AgentWorkflow {
+                        gpu,
+                        tools,
+                        input,
+                        output: price("output_usd_per_1m", if gpu.is_some() { 0. } else { 12. })?,
+                        cached: price("cached_input_usd_per_1m", input)?,
+                        max_usd_per_task: price("max_usd_per_task", 0.)?,
+                        latency: f.count("llm_latency_ms", 100, 1, 86400000)? as u64 * 1000,
+                        base: f.count("base_prompt_tokens", 1000, 1, 10000000)? as u64,
+                        growth: f.count("tokens_per_step_growth", 250, 0, 1000000)? as u64,
+                        tokens: f.count("output_tokens_per_step", 100, 1, 10000000)? as u64,
+                        avg: f.count("avg_steps", 2, 1, 10000)?,
+                        loop_bps: f.num("loop_probability", "pct", 0)? as u32,
+                        max_steps: f.count("max_steps", 0, 0, 10000)?,
+                        max_tokens_per_task: f.num("max_tokens_per_task", "count", 0)?,
+                        max_wall_ms: f.count("max_wall_ms", 60000, 1, 86400000)? as u64,
+                    });
+                }
+                if gpu {
+                    let id = f.0.remove("gpu").map_or("nvidia_h100_sxm", |x| x.v);
+                    let hw =
+                        syssim_catalog::gpu(id).ok_or_else(|| name.err("E003", "unknown GPU"))?;
+                    let disagg = match f.0.remove("pd_mode").map(|t| t.v) {
+                        None | Some("aggregated") => false,
+                        Some("disaggregated") => true,
+                        _ => return Err("invalid pd_mode".into()),
+                    };
+                    let (prefill_gpus, gpu_count, interconnect) = if disagg {
+                        let ic = f.0.remove("kv_interconnect").map_or("rdma_400g", |t| t.v);
+                        if !matches!(ic, "rdma_400g" | "tcp_25g" | "nvlink") {
+                            return Err("unknown kv_interconnect".into());
+                        }
+                        (
+                            f.count("prefill_gpus", 1, 1, 512)?,
+                            f.count("decode_gpus", 1, 1, 512)?,
+                            ic.to_owned(),
+                        )
+                    } else {
+                        (0, f.count("gpu_count", 1, 1, 512)?, String::new())
+                    };
+                    let model_weights = f.num("model_weights", "bytes", 14 << 30)?;
+                    let kv_bytes_per_token = f.num("kv_bytes_per_token", "bytes", 128 << 10)?;
+                    let continuous = match f.0.remove("batching").map(|x| x.v) {
+                        None | Some("continuous") => true,
+                        Some("static") => false,
+                        _ => return Err(name.err("E003", "expected static or continuous")),
+                    };
+                    let efficiency =
+                        f.0.remove("decode_hbm_efficiency")
+                            .map_or(Some(0.75), |t| t.v.parse::<f64>().ok())
+                            .filter(|x| *x >= 0.001 && *x <= 1.)
+                            .ok_or("E003 invalid decode efficiency")?;
+                    if (disagg && model_weights >= (hw.memory_gb * prefill_gpus as u64) << 30)
+                        || model_weights == 0
+                        || model_weights >= (hw.memory_gb * gpu_count as u64) << 30
+                        || kv_bytes_per_token == 0
+                    {
+                        return Err("E003 invalid weights or no KV memory".into());
+                    }
+                    policy.gpu = Some(GpuInferenceCluster {
+                        gpu: id.into(),
+                        prefill_gpus,
+                        interconnect,
+                        prefix_bps: f.num("prefix_cache_hit_rate", "pct", 0)?,
+                        gpu_count,
+                        model_weights,
+                        kv_bytes_per_token,
+                        continuous,
+                        max_batch_tokens: f.count("max_batch_tokens", 8192, 1, 10000000)?,
+                        max_batch_seqs: f.count("max_batch_seqs", 64, 1, 65536)?,
+                        prefill_tok_per_sec: f.count("prefill_tok_per_sec", 12000, 1, 100000000)?,
+                        decode_hbm_efficiency: efficiency,
+                        usd_hour: f.num(
+                            "gpu_hourly_usd",
+                            "usd",
+                            (hw.usd_hour * 100.).round() as u64,
+                        )? as f64
+                            / 100.,
+                        calls: vec![],
+                    });
+                }
+                if matches!(kind.v, "service" | "gateway") {
+                    if let Some((key, fields)) = f.3.take() {
+                        if key.v != "cell_pool" {
+                            return Err("expected cell_pool".into());
+                        }
+                        let mut a = Fields(fields, None, None, None, vec![], vec![]);
+                        let cells = a.count("cells", 1, 1, 4096)?;
+                        if gpu || ir.nodes.iter().any(|n| n.policy.cells.is_some()) {
+                            return Err("expected one cell_pool on a gateway or service".into());
+                        }
+                        policy.cells = Some(Cells {
+                            cells,
+                            shuffle_shard: a.count("shuffle_shard", 1, 1, cells.min(64))?,
+                            tenants: a.count("tenants", 100, 1, 100000)?,
+                        });
+                        a.done()?;
+                    }
+                }
+                if kind.v == "service" {
+                    policy.vpa_auto = match f.0.remove("vpa_mode").map(|t| t.v) {
+                        None | Some("off" | "recommend") => false,
+                        Some("auto") => true,
+                        _ => return Err("invalid vpa_mode".into()),
+                    };
+                }
+                if kind.v == "redis" {
+                    policy.outage_mode = match f.0.remove("outage_mode") {
+                        None => OutageMode::FailOpen,
+                        Some(t) => match t.v {
+                            "fail_open" => OutageMode::FailOpen,
+                            "fail_closed" => OutageMode::FailClosed,
+                            _ => return Err(t.err("E003", "expected fail_open or fail_closed")),
+                        },
+                    }
+                }
+                if kind.v == "queue" {
+                    policy.message_ttl = f.num("message_ttl", "us", 0)?;
+                }
+                if matches!(kind.v, "gateway" | "service") {
+                    if f.0.contains_key("max_inflight") {
+                        policy.max_inflight = f.count("max_inflight", 1, 1, u32::MAX)?;
+                    }
+                    if let Some(map) = f.2.take() {
+                        if f.0.contains_key("circuit_breaker") {
+                            return Err(name.err("E002", "duplicate breaker"));
+                        }
+                        let mut b = Fields(map, None, None, None, vec![], vec![]);
+                        let cb = BreakerIr {
+                            failure_threshold: b.num("failure_threshold", "pct", 5000)? as u32,
+                            window: b.num("window", "us", 5000000)?,
+                            min_requests: b.count("min_requests", 20, 1, u32::MAX)?,
+                            open_duration: b.num("open_duration", "us", 10000000)?,
+                            half_open_probes: b.count("half_open_probes", 3, 1, 65535)?,
+                        };
+                        if cb.window == 0 || cb.open_duration == 0 || cb.failure_threshold == 0 {
+                            return Err(name.err("E003", "positive breaker parameters required"));
+                        }
+                        b.done()?;
+                        policy.breaker = Some(cb);
+                    }
+                }
                 let max_requests = if kind.v == "gateway" && f.0.contains_key("max_requests") {
                     Some(f.count("max_requests", 1, 1, u32::MAX)?)
                 } else {
@@ -561,7 +916,7 @@ pub fn compile(
                             0
                         };
                         let autoscale = if let Some(fields) = f.1.take() {
-                            let mut a = Fields(fields, None);
+                            let mut a = Fields(fields, None, None, None, vec![], vec![]);
                             let bad = || {
                                 name.err("E012", "invalid autoscale range, target or replica floor")
                             };
@@ -577,6 +932,23 @@ pub fn compile(
                                 || !(min..=max).contains(&replicas)
                             {
                                 return Err(bad());
+                            }
+                            if a.0.contains_key("sync_period") {
+                                let sync_period = a.num("sync_period", "us", 15000000)?;
+                                if sync_period < 1000 {
+                                    return Err(bad());
+                                }
+                                policy.hpa = Some(Hpa {
+                                    sync_period,
+                                    metric_delay: a.num("metric_delay", "us", 30_000_000)?,
+                                    startup_time: a.num("startup_time", "us", 45_000_000)?,
+                                    scale_down_stabilization: a.num(
+                                        "scale_down_stabilization",
+                                        "us",
+                                        300_000_000,
+                                    )?,
+                                    max_scale_up_step: a.count("max_scale_up_step", 4, 1, 65535)?,
+                                });
                             }
                             let auto = AutoscaleIr {
                                 min,
@@ -606,7 +978,11 @@ pub fn compile(
                             base_mem_bytes,
                             workers_per_replica,
                             max_in_flight,
-                            timeout_us: f.num("timeout", "us", 1000000)?,
+                            timeout_us: f.num(
+                                "timeout",
+                                "us",
+                                if gpu { 60_000_000 } else { 1_000_000 },
+                            )?,
                             max_retries: f.count("max_retries", 0, 0, 100)?,
                             retry_budget_bps: f.num("retry_budget", "pct", 10000)? as u32,
                             exponential_backoff: f.flag("exponential_backoff", false)?,
@@ -639,6 +1015,43 @@ pub fn compile(
                             .flag("eviction_lru", engine.eviction_policy != "noeviction")?,
                     },
                     "postgres" => {
+                        if [
+                            "replication",
+                            "critical_writes",
+                            "wal_replay_iops",
+                            "failover_election_ms",
+                            "reconnect_handshake_us",
+                            "replication_delay",
+                        ]
+                        .iter()
+                        .any(|k| f.0.contains_key(k))
+                        {
+                            let sync = match f.0.remove("replication").map(|t| t.v) {
+                                Some("sync_quorum") => true,
+                                None | Some("async") => false,
+                                _ => return Err("unknown replication".into()),
+                            };
+                            policy.durability = Some(Durability {
+                                sync,
+                                critical: f.flag("critical_writes", false)?,
+                                replay_iops: f.count("wal_replay_iops", 1000, 1, 1000000)?,
+                                election_ms: f.count("failover_election_ms", 4000, 0, 3600000)?,
+                                handshake_us: f.count(
+                                    "reconnect_handshake_us",
+                                    3500,
+                                    0,
+                                    60000000,
+                                )?,
+                                delay_us: f.num("replication_delay", "us", 0)?,
+                            });
+                        }
+                        if policy.durability.as_ref().is_some_and(|d| d.sync)
+                            && f.0
+                                .get("replica_count")
+                                .is_some_and(|t| t.quantity("count") == Ok(0))
+                        {
+                            return Err("sync_quorum requires a standby".into());
+                        }
                         let wal_bytes_per_sec = f.num("wal", "bw", 125000000)?;
                         if wal_bytes_per_sec == 0 {
                             return Err(name.err("E003", "zero WAL bandwidth"));
@@ -697,6 +1110,7 @@ pub fn compile(
                 node_tokens.push(name);
                 names.nodes.insert(key.clone(), id);
                 ir.nodes.push(NodeIr {
+                    policy,
                     engine,
                     usl_alpha: alpha,
                     usl_beta: beta,
@@ -747,6 +1161,20 @@ pub fn compile(
                 let bandwidth_bytes_per_sec = f.num("bandwidth", "bw", 125000000)?;
                 if bandwidth_bytes_per_sec == 0 {
                     return Err(name.err("E003", "zero bandwidth"));
+                }
+                if let Some(t) = f.0.remove("link_billing") {
+                    let tier = |x: Token| -> R<String> {
+                        match x.v {
+                            "same_az" | "cross_az" | "cross_region" | "nat_gateway"
+                            | "internet_egress" | "cdn_egress" => Ok(x.v.to_owned()),
+                            _ => Err(x.err("E003", "unknown link billing tier")),
+                        }
+                    };
+                    ir.nodes[from as usize].policy.billing.push(Billing {
+                        link: id,
+                        tier: tier(t)?,
+                        alternative: f.0.remove("billing_alternative").map(tier).transpose()?,
+                    });
                 }
                 ir.links.push(LinkIr {
                     protocol: proto,
@@ -869,6 +1297,7 @@ pub fn compile(
                             return Err(t.err("E010", "async requires a queue"));
                         }
                         if call == Call::OnMiss
+                            && ir.nodes[node as usize].policy.gpu.is_none()
                             && !matches!(ir.nodes[node as usize].kind, PostgresCluster { .. })
                         {
                             return Err(t.err("E010", "on_miss requires postgres"));
@@ -906,6 +1335,23 @@ pub fn compile(
                     > 8
                 {
                     return Err(name.err("E003", "at most eight service stages per route"));
+                }
+                if let Some(a) = ir.nodes[e.steps[0].node as usize].policy.agent.as_ref() {
+                    if e.steps.len() != 1 {
+                        return Err(name.err("E003", "route only to the workflow root"));
+                    }
+                    for node in a.gpu.into_iter().chain(a.tools.iter().map(|t| t.node)) {
+                        let link = ir
+                            .links
+                            .iter()
+                            .find(|l| l.from == e.steps[0].node && l.to == node)
+                            .map(|l| l.id);
+                        e.steps.push(StepIr {
+                            node,
+                            link,
+                            ..Default::default()
+                        });
+                    }
                 }
                 ir.endpoints.push(e)
             }
@@ -969,6 +1415,74 @@ fn parse_profile(mut p: Parser, n: &Names, ir: &mut SysSimIr) -> R<()> {
                     .get(id.v)
                     .ok_or_else(|| id.err("E009", "no matching route"))?;
                 let e = &mut ir.endpoints[*i as usize];
+                if let Some((target, fields)) = f.3.take() {
+                    let j = lookup(&n.nodes, target)?;
+                    if !e.steps.iter().any(|s| s.node == j) {
+                        return Err("GPU call outside route".into());
+                    }
+                    if let Some(g) = &mut ir.nodes[j as usize].policy.llm_gateway {
+                        let mut a = Fields(fields, None, None, None, vec![], vec![]);
+                        let lane =
+                            a.0.remove("lane")
+                                .or_else(|| a.0.remove("priority"))
+                                .map_or(
+                                    if id.v.contains("batch") {
+                                        "batch"
+                                    } else {
+                                        "interactive"
+                                    },
+                                    |t| t.v,
+                                );
+                        if !matches!(lane, "interactive" | "batch") {
+                            return Err("invalid gateway lane".into());
+                        }
+                        g.calls.push(LaneCall {
+                            endpoint: *i,
+                            batch: lane == "batch",
+                            prompt: a.count("prompt_tokens", 512, 1, 10000000)?,
+                            output: a.count("output_tokens", 128, 1, 1000000)?,
+                        });
+                        a.done()?;
+                    } else if matches!(ir.nodes[j as usize].kind, PostgresCluster { .. }) {
+                        let mut a = Fields(fields, None, None, None, vec![], vec![]);
+                        ir.nodes[j as usize]
+                            .policy
+                            .writes
+                            .push(write_profile(&mut a, *i)?);
+                        a.done()?;
+                    } else {
+                        let gpu = ir.nodes[j as usize]
+                            .policy
+                            .gpu
+                            .as_mut()
+                            .ok_or("expected GPU call")?;
+                        let mut a = Fields(fields, None, None, None, vec![], vec![]);
+                        let prompt = a.count("prompt_tokens", 512, 1, 10000000)?;
+                        let output = a.count("output_tokens", 128, 1, 1000000)?;
+                        gpu.calls.push(Tokens {
+                            endpoint: *i,
+                            prompt,
+                            output,
+                            prompt_max: a.count("prompt_tokens_max", prompt, prompt, 10000000)?,
+                            output_max: a.count("output_tokens_max", output, output, 1000000)?,
+                        });
+                        a.done()?;
+                    }
+                }
+                if f.0.contains_key("write_ratio") || f.0.contains_key("wal_bytes_per_write") {
+                    let w = write_profile(&mut f, *i)?;
+                    let mut found = false;
+                    for step in &e.steps {
+                        let node = &mut ir.nodes[step.node as usize];
+                        if matches!(node.kind, PostgresCluster { .. }) {
+                            found = true;
+                            node.policy.writes.push(w.clone())
+                        }
+                    }
+                    if !found {
+                        return Err("write profile needs a DB route".into());
+                    }
+                }
                 if let Some(t) = f.0.remove("service_sigma") {
                     e.service_sigma =
                         t.v.parse::<f32>()
@@ -980,8 +1494,27 @@ fn parse_profile(mut p: Parser, n: &Names, ir: &mut SysSimIr) -> R<()> {
                 e.cpu_cost_us = f.num("cpu_cost", "us", e.cpu_cost_us)?;
                 e.ram_alloc_bytes = f.num("ram_alloc", "bytes", e.ram_alloc_bytes)?;
                 e.ram_leak_on_err_bytes = f.num("ram_leak_on_err", "bytes", 0)?;
-                e.payload_in_bytes = f.num("payload_in", "bytes", 512)?;
-                e.payload_out_bytes = f.num("payload_out", "bytes", 1024)?;
+                for (alias, k) in [
+                    ("request_bytes", "payload_in"),
+                    ("response_bytes", "payload_out"),
+                ] {
+                    if let Some(t) = f.0.remove(alias) {
+                        if f.0.contains_key(k) {
+                            return Err("duplicate payload".into());
+                        }
+                        let size = t.quantity("bytes").or_else(|_| t.quantity("count"))?;
+                        if size > 1 << 50 {
+                            return Err("payload too large".into());
+                        }
+                        if k == "payload_in" {
+                            e.payload_in_bytes = size
+                        } else {
+                            e.payload_out_bytes = size
+                        }
+                    }
+                }
+                e.payload_in_bytes = f.num("payload_in", "bytes", e.payload_in_bytes)?;
+                e.payload_out_bytes = f.num("payload_out", "bytes", e.payload_out_bytes)?;
                 e.redis_ops = f.count("redis_ops", 1, 0, 100000)?;
                 e.db_reads = f.count("db_reads", 1, 0, 100000)?;
                 e.db_writes = f.count("db_writes", 0, 0, 100000)?
@@ -1014,6 +1547,27 @@ fn parse_profile(mut p: Parser, n: &Names, ir: &mut SysSimIr) -> R<()> {
     }
     p.eof()
 }
+fn reclaim(p: &mut Parser, n: &Names, ir: &SysSimIr, s: &mut ScenarioIr, at: Option<u64>) -> R<()> {
+    let target = lookup(&n.nodes, p.take()?)?;
+    if ir.nodes[target as usize].policy.spot_pool.is_none() {
+        return Err("spot_reclaim_wave needs a spot pool".into());
+    }
+    let mut f = p.fields()?;
+    let when = match at {
+        Some(t) => t,
+        None => f.count("at_ms", 0, 0, 86400000)? as u64 * 1000,
+    };
+    let fraction = f.number("reclaim_fraction", 1., 1.)?;
+    f.done()?;
+    s.chaos_events.push(ChaosEventIr {
+        fault: Fault::SpotReclaim,
+        at: when,
+        target,
+        value: (fraction * 1000000.).round() as u64,
+        ..Default::default()
+    });
+    Ok(())
+}
 fn scenarios(mut p: Parser, n: &Names, ir: &mut SysSimIr) -> R<()> {
     let mut count_chaos = 0;
     while !p.peek().v.is_empty() {
@@ -1034,6 +1588,7 @@ fn scenarios(mut p: Parser, n: &Names, ir: &mut SysSimIr) -> R<()> {
             let k = p.take()?;
             p.eat(":");
             match k.v {
+                "spot_reclaim_wave" => reclaim(&mut p, n, ir, &mut s, None)?,
                 "seed" => s.seed = p.take()?.quantity("count")?,
                 "duration" => s.duration_us = p.take()?.quantity("us")?,
                 "workload" => {
@@ -1095,12 +1650,84 @@ fn scenarios(mut p: Parser, n: &Names, ir: &mut SysSimIr) -> R<()> {
                         peak,
                     })
                 }
+                "at" => {
+                    let at = p.take()?.quantity("us")?;
+                    if p.eat("spot_reclaim_wave") {
+                        reclaim(&mut p, n, ir, &mut s, Some(at))?;
+                        continue;
+                    }
+                    if p.eat("kill") {
+                        times.push(k);
+                        p.need("primary")?;
+                        let target = lookup(&n.nodes, p.take()?)?;
+                        let db = &mut ir.nodes[target as usize];
+                        if !matches!(
+                            db.kind,
+                            PostgresCluster {
+                                replica_count: 1..,
+                                ..
+                            }
+                        ) {
+                            return Err("primary failover requires standby".into());
+                        }
+                        let d = db.policy.durability.get_or_insert(Durability {
+                            replay_iops: 1000,
+                            election_ms: 4000,
+                            handshake_us: 3500,
+                            ..Default::default()
+                        });
+                        s.chaos_events.push(ChaosEventIr {
+                            at,
+                            target,
+                            end: at + d.election_ms as u64 * 1000,
+                            fault: Fault::Primary,
+                            ..Default::default()
+                        });
+                        continue;
+                    }
+                    times.push(k);
+                    p.need("noisy_neighbor")?;
+                    p.need("tenant")?;
+                    let tenant = p.take()?.quantity("count")?;
+                    let pool = ir
+                        .nodes
+                        .iter()
+                        .find(|n| n.policy.cells.is_some())
+                        .ok_or("cell_pool required")?;
+                    if tenant >= pool.policy.cells.as_ref().unwrap().tenants as u64 {
+                        return Err("unknown tenant".into());
+                    }
+                    p.need("multiplier")?;
+                    let value = p
+                        .take()?
+                        .v
+                        .strip_suffix('x')
+                        .and_then(|x| x.parse::<u64>().ok())
+                        .filter(|v| (2..=1000).contains(v))
+                        .ok_or("invalid multiplier")?;
+                    p.need("duration")?;
+                    let end = at
+                        .checked_add(p.take()?.quantity("us")?)
+                        .ok_or("duration overflow")?;
+                    s.chaos_events.push(ChaosEventIr {
+                        at,
+                        end,
+                        target: pool.id,
+                        fault: Fault::Noisy,
+                        count: Some(tenant as u32),
+                        value,
+                    });
+                }
                 "chaos" => {
                     p.need("at")?;
                     let t = p.take()?;
                     times.push(t);
                     let at = t.quantity("us")?;
                     let f = p.take()?;
+                    if f.v == "spot_reclaim_wave" {
+                        reclaim(&mut p, n, ir, &mut s, Some(at))?;
+                        continue;
+                    }
                     let (fault, map, u) = match f.v {
                         "kill_host" => (Fault::KillHost, &n.hosts, ""),
                         "kill_region" => (Fault::KillRegion, &n.hosts, ""),
@@ -1199,6 +1826,14 @@ fn scenarios(mut p: Parser, n: &Names, ir: &mut SysSimIr) -> R<()> {
                             }
                             (Metric::MaxReplicas(id), "count")
                         }
+                        "rpo_lost_writes" => (Metric::Rpo, "count"),
+                        "failover_blackout_ms" => (Metric::Blackout, "count"),
+                        "max_replication_lag" => (Metric::WalLag, "us"),
+                        "ttft_p99" => (Metric::Ttft, "us"),
+                        "tpot_p99" => (Metric::Tpot, "us"),
+                        "max_queue_depth" => (Metric::QueueDepth, "count"),
+                        "max_consumer_lag" => (Metric::ConsumerLag, "us"),
+                        "dlq_count" => (Metric::DlqCount, "count"),
                         "pool_timeouts" => (Metric::PoolTimeouts, "count"),
                         "spof_count" => (Metric::SpofCount, "count"),
                         "monthly_cost" => (Metric::MonthlyCost, "usd"),
@@ -1297,13 +1932,21 @@ fn scenarios(mut p: Parser, n: &Names, ir: &mut SysSimIr) -> R<()> {
 /// Edit a numeric or boolean field without rewriting comments, images or unrelated nodes.
 pub fn patch_node(src: &str, name: &str, field: &str, value: &str) -> Option<String> {
     let tokens = Parser::new(("infra", src)).ok()?.tokens;
+    let decl = if field == "link_billing" {
+        "link"
+    } else {
+        "node"
+    };
     let i = tokens
-        .windows(6)
-        .position(|w| w[0].v == "node" && w[1].v == name && w[3].v == "on" && w[5].v == "{")?;
+        .windows(2)
+        .position(|w| w[0].v == decl && w[1].v == name)?;
+    let brace = i + tokens[i..].iter().position(|t| t.v == "{")?;
     let mut out = src.to_owned();
-    let mut j = i + 6;
+    let mut j = brace + 1;
     while tokens.get(j)?.v != "}" {
-        if tokens[j].v == "autoscale" {
+        if matches!(tokens[j].v, "autoscale" | "circuit_breaker" | "cell_pool")
+            && tokens.get(j + 1)?.v == "{"
+        {
             while tokens.get(j)?.v != "}" {
                 j += 1
             }
@@ -1323,3 +1966,23 @@ pub fn patch_node(src: &str, name: &str, field: &str, value: &str) -> Option<Str
 
 mod project;
 pub use project::*;
+
+pub fn documents(src: &str) -> R<(&str, Option<&str>, &str)> {
+    let tokens = Parser::new(("blueprint", src))?.tokens;
+    let at = |key| tokens.iter().find(|t| t.v == key).map(|t| t.pos);
+    let op = at("scenario").ok_or("missing scenario")?;
+    let profile = at("profile").filter(|p| *p < op);
+    Ok((
+        &src[..profile.unwrap_or(op)],
+        profile.map(|p| &src[p..op]),
+        &src[op..],
+    ))
+}
+pub fn blueprint(src: &str) -> R<SysSimIr> {
+    let (i, p, o) = documents(src)?;
+    compile(
+        ("infra", i),
+        p.map(|x| ("profile", x)),
+        Some(("scenario", o)),
+    )
+}

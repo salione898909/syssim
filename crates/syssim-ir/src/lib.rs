@@ -31,7 +31,7 @@ impl SysSimIr {
     pub fn confidence(&self) -> &'static str {
         match self.badge() {
             "CALIBRATED" => "CALIBRATED (empirical)",
-            "TELEMETRY" => "TELEMETRY (ingested)",
+            "TELEMETRY" => "INGESTED_TELEMETRY (ingested)",
             _ => "ESTIMATE (uncalibrated catalog defaults - run 'syssim blind-test' to calibrate)",
         }
     }
@@ -55,7 +55,92 @@ record!(HostIr {
     oom_killer: bool
 });
 record!(EngineIr{spec:Option<syssim_catalog::EngineSpec>,runtime:String,framework:String,ssr:bool,bundle_kb:u32,cdn_cache_hit:u32,api_calls_per_visit:u32,shards:u32,consistency:String,scan_cost_us:u64,eviction_policy:String,topics:u32,replication_factor:u32,consumer_groups:u32,batch_size:u32,retention_gb:u32,ttft_ms:u32,tokens_per_sec:u32,vram_gb:u32,max_batch_size:u32,cost_per_1m_tokens:f64});
-record!(NodeIr {#[serde(default)]engine:EngineIr,
+#[derive(Clone, Copy, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(rename_all = "snake_case")]
+pub enum OutageMode {
+    #[default]
+    FailOpen,
+    FailClosed,
+}
+record!(BreakerIr {
+    failure_threshold: u32,
+    window: u64,
+    min_requests: u32,
+    open_duration: u64,
+    half_open_probes: u32
+});
+record!(Tokens {
+    endpoint: u32,
+    prompt: u32,
+    output: u32,
+    prompt_max: u32,
+    output_max: u32
+});
+record!(Durability {
+    sync: bool,
+    critical: bool,
+    replay_iops: u32,
+    election_ms: u32,
+    handshake_us: u32,
+    delay_us: u64
+});
+record!(WriteProfile{endpoint:u32,ratio:Option<u32>,wal_bytes:u64});
+record!(Billing{link:u32,tier:String,alternative:Option<String>});
+record!(GpuInferenceCluster{#[serde(default)]prefill_gpus:u32,#[serde(default)]prefix_bps:u64,#[serde(default)]interconnect:String,gpu:String,gpu_count:u32,model_weights:u64,kv_bytes_per_token:u64,continuous:bool,max_batch_tokens:u32,max_batch_seqs:u32,prefill_tok_per_sec:u32,decode_hbm_efficiency:f64,usd_hour:f64,calls:Vec<Tokens>});
+record!(Hpa {
+    sync_period: u64,
+    metric_delay: u64,
+    startup_time: u64,
+    scale_down_stabilization: u64,
+    max_scale_up_step: u32
+});
+record!(Cells {
+    cells: u32,
+    shuffle_shard: u32,
+    tenants: u32
+});
+record!(AgentTool {
+    node: u32,
+    call: u32,
+    retry: u32,
+    timeout: u64
+});
+record!(AgentWorkflow{gpu:Option<u32>,tools:Vec<AgentTool>,input:f64,output:f64,cached:f64,latency:u64,base:u64,growth:u64,tokens:u64,avg:u32,loop_bps:u32,max_steps:u32,max_tokens_per_task:u64,max_usd_per_task:f64,max_wall_ms:u64});
+record!(Provider {
+    name: String,
+    rpm_limit: u64,
+    tpm_limit: u64,
+    input_usd_per_1m: f64,
+    output_usd_per_1m: f64,
+    ttft_ms: u64,
+    tpot_ms: u64,
+    overload_529_prob: f64
+});
+record!(LaneCall {
+    endpoint: u32,
+    batch: bool,
+    prompt: u32,
+    output: u32
+});
+record!(LlmGateway{providers:Vec<Provider>,semantic_cache_hit_rate:f64,cache_hit_ms:u64,honor_retry_after:bool,full_jitter:bool,deadline_ms:u64,max_retries:u32,interactive_reserve_pct:f64,calls:Vec<LaneCall>});
+record!(SpotPool {
+    spot_ratio: f64,
+    spot_discount_pct: f64,
+    reclaim_notice_ms: u64,
+    node_provision_ms: u64,
+    pod_drain_ms: u64,
+    pdb_min_available: u32,
+    pdb_percent: bool,
+    on_demand_fallback: bool,
+    instance_diversity: u32
+});
+record!(PolicyIr{#[serde(default,skip_serializing_if="Option::is_none")]llm_gateway:Option<LlmGateway>,#[serde(default,skip_serializing_if="Option::is_none")]spot_pool:Option<SpotPool>,#[serde(default)]agent:Option<AgentWorkflow>,#[serde(default)]durability:Option<Durability>,#[serde(default)]writes:Vec<WriteProfile>,#[serde(default)]billing:Vec<Billing>,#[serde(default)]gpu:Option<GpuInferenceCluster>,#[serde(default)]hpa:Option<Hpa>,#[serde(default)]cells:Option<Cells>,#[serde(default)]vpa_auto:bool,#[serde(default)]outage_mode:OutageMode,#[serde(default)]max_inflight:u32,#[serde(default)]message_ttl:u64,#[serde(default)]breaker:Option<BreakerIr>});
+impl PolicyIr {
+    fn empty(&self) -> bool {
+        *self == Self::default()
+    }
+}
+record!(NodeIr {#[serde(default,skip_serializing_if="PolicyIr::empty")]policy:PolicyIr,#[serde(default)]engine:EngineIr,
     id: NodeId,
     name: String,
     host_id: HostId,
@@ -230,6 +315,9 @@ pub enum Fault {
     CpuThrottle,
     KillHost,
     KillRegion,
+    Noisy,
+    Primary,
+    SpotReclaim,
 }
 record!(ChaosEventIr {
     at: u64,
@@ -253,6 +341,14 @@ pub enum Metric {
     MaxReplicas(NodeId),
     MaxLag(NodeId),
     PoolTimeouts,
+    QueueDepth,
+    ConsumerLag,
+    DlqCount,
+    Ttft,
+    Tpot,
+    Rpo,
+    Blackout,
+    WalLag,
 }
 #[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, PartialEq)]
 pub enum Op {
@@ -271,6 +367,12 @@ record!(AssertionIr {
 });
 impl SysSimIr {
     pub fn binary(&self) -> bincode::Result<Vec<u8>> {
+        if self.nodes.iter().any(|n| !n.policy.empty()) {
+            let mut data = b"SS17".to_vec();
+            serde_json::to_writer(&mut data, self)
+                .map_err(|e| Box::new(bincode::ErrorKind::Custom(e.to_string())))?;
+            return Ok(data);
+        }
         if self.nodes.iter().any(|n| {
             matches!(
                 n.kind,
@@ -303,7 +405,11 @@ impl SysSimIr {
             return Self::read_old(data, 15);
         }
         if let Some(data) = b.strip_prefix(b"SS16") {
-            return bincode::deserialize(data);
+            return Self::read_old(data, 16);
+        }
+        if let Some(data) = b.strip_prefix(b"SS17") {
+            return serde_json::from_slice(data)
+                .map_err(|e| Box::new(bincode::ErrorKind::Custom(e.to_string())));
         }
         for version in [14, 13, 12] {
             if let Ok(ir) = Self::read_old(b, version) {
@@ -348,19 +454,21 @@ impl SysSimIr {
                 kind_bytes = bincode::serialize(&old)?;
             }
             if matches!(tag[0], 4 | 6) {
-                if version == 15 {
+                if version >= 15 {
                     let field: u32 = bounded(&mut b)?;
                     kind_bytes.extend(field.to_le_bytes());
                 } else {
                     kind_bytes.extend([0; 4]);
                 }
                 if tag[0] == 6 {
-                    kind_bytes.extend([0; 8]);
+                    let us: u64 = if version == 16 { bounded(&mut b)? } else { 0 };
+                    kind_bytes.extend(us.to_le_bytes());
                 }
             }
             let kind = bincode::deserialize(&kind_bytes)?;
             let (image, max_requests, usl_alpha, usl_beta) = bounded(&mut b)?;
             nodes.push(NodeIr {
+                policy: PolicyIr::default(),
                 engine,
                 id,
                 name,

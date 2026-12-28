@@ -16622,7 +16622,7 @@ var require_debug = __commonJS({
 var require_constants = __commonJS({
   "node_modules/semver/internal/constants.js"(exports2, module2) {
     "use strict";
-    var SEMVER_SPEC_VERSION = "2.0.0";
+    var SEMVER_SPEC_VERSION = "2.2.0";
     var MAX_LENGTH = 256;
     var MAX_SAFE_INTEGER = Number.MAX_SAFE_INTEGER || /* istanbul ignore next */
     9007199254740991;

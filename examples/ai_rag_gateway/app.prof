@@ -1,0 +1,4 @@
+profile assistant {
+ endpoint /ask { cpu_cost: 400us call llm_serve { prompt_tokens: 1500 output_tokens: 40 output_tokens_max: 100 } }
+ endpoint /long { cpu_cost: 400us call llm_serve { prompt_tokens: 4000 prompt_tokens_max: 6000 output_tokens: 100 output_tokens_max: 300 } }
+}

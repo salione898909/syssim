@@ -47,7 +47,7 @@ jobs:
           cp target/${{ matrix.target }}/release/syssim${{ runner.os == 'Windows' && '.exe' || '' }} package/
           if [[ "$RUNNER_OS" == Windows ]]; then
             package/syssim.exe --version
-            python -m zipfile -c ${{ matrix.asset }} package/syssim.exe package/LICENSE package/README.md
+            (cd package && python -m zipfile -c "../${{ matrix.asset }}" syssim.exe LICENSE README.md)
           else
             package/syssim --version
             tar -czf ${{ matrix.asset }} -C package syssim LICENSE README.md
@@ -84,6 +84,9 @@ jobs:
             digest=$(sha256sum "syssim-${item#*:}.tar.gz" | cut -d' ' -f1)
             sed -i "s/${item%:*}_SHA256/$digest/g" syssim.rb
           done
+          digest=$(sha256sum syssim-windows-x86_64.zip | cut -d" " -f1 | tr '[:lower:]' '[:upper:]')
+          sed "s/InstallerSha256: .*/InstallerSha256: $digest/" ../packaging/winget/salione898909.SysSim.yaml > salione898909.SysSim.yaml
+          sha256sum salione898909.SysSim.yaml >> SHA256SUMS.txt
           sha256sum syssim.rb install.sh install.ps1 syssim.vsix SysSim-Studio.html >> SHA256SUMS.txt
           cp SHA256SUMS.txt SHA256SUMS
           sha256sum -c SHA256SUMS.txt
@@ -106,4 +109,5 @@ jobs:
             release/*.html
             release/*.vsix
             release/syssim.rb
+            release/salione898909.SysSim.yaml
             release/install.*

@@ -544,7 +544,7 @@ impl AppState {
                 c.node, c.fault, c.error_rate_bps, c.p99_us
             )
         }
-        let data = json!({"cluster":i.cluster_name,"second":self.time,"verdict":verdict,"sla_pass":r.pass,"policy_pass":errors.is_empty(),"violations":errors,"requests":r.requests,"errors":r.errors,"p99_us":r.p99_us,"monthly_usd":r.cost.monthly_usd,"topology":topology,"active_faults":details,"blast_radius":highlights});
+        let data = json!({"cluster":i.cluster_name,"second":self.time,"verdict":verdict,"sla_pass":r.pass,"policy_pass":errors.is_empty(),"violations":errors,"circuit_open_rejects":r.circuit_open_rejects,"requests":r.requests,"errors":r.errors,"p99_us":r.p99_us,"monthly_usd":r.cost.monthly_usd,"topology":topology,"active_faults":details,"blast_radius":highlights});
         self.dispatch(Job::Write(vec![
             ("syssim_report.md".into(), md),
             ("syssim_report.json".into(), format!("{data:#}\n")),

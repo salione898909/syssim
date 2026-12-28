@@ -1,0 +1,4 @@
+scenario burst {
+ seed: 42 duration: 20s workload /query constant 960rps
+ assert p99 <= 5ms
+}

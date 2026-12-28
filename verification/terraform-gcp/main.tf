@@ -26,6 +26,7 @@ resource "google_redis_instance" "n2" {
   name           = format("%s-cache", var.cluster_name)
   region         = var.region
   memory_size_gb = 2
+  labels         = { syssim_outage_mode = "fail_open" }
   redis_configs  = { maxmemory-policy = "allkeys-lru" }
 }
 

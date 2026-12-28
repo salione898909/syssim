@@ -46,6 +46,43 @@ impl Policy {
         let mut errors = vec![];
         for n in &i.nodes {
             let name = &n.name;
+            if n.policy.llm_gateway.as_ref().is_some_and(|g| {
+                g.providers.len() < 2
+                    || g.providers
+                        .iter()
+                        .any(|p| p.rpm_limit == 0 || p.tpm_limit == 0)
+                    || (g.max_retries > 0 && (!g.full_jitter || g.deadline_ms == 0))
+            }) {
+                errors.push(format!("P012 {name} UNPROTECTED_LLM_GATEWAY. Configure two providers with rpm_limit and tpm_limit and retry_policy {{ full_jitter: true deadline_ms: 5000 }}"));
+            }
+            if n.policy.spot_pool.as_ref().is_some_and(|p| {
+                p.spot_ratio > 0. && (p.pdb_min_available == 0 || !p.on_demand_fallback)
+            }) {
+                errors.push(format!("P013 {name} SPOT_WITHOUT_PDB_OR_FALLBACK. Set pdb_min_available: 80% on_demand_fallback: true"));
+            }
+            if n.policy.agent.as_ref().is_some_and(|a| {
+                a.max_steps == 0 || a.max_tokens_per_task == 0 || a.max_usd_per_task <= 0.
+            }) {
+                errors.push(format!("P011 {name} UNBOUNDED_AGENT_LOOP. Set max_steps: 8 max_tokens_per_task: 32000 max_usd_per_task: 0.25 max_wall_ms: 60000"));
+            }
+            if n.policy
+                .durability
+                .as_ref()
+                .is_some_and(|d| d.critical && !d.sync)
+            {
+                errors.push(format!("P010 {name}: critical writes risk data loss with async replication. Use sync_quorum or explicitly accept non-zero RPO by clearing critical_writes."));
+            }
+            if n.policy.vpa_auto
+                && matches!(
+                    n.kind,
+                    NodeKindIr::Service {
+                        autoscale: Some(_),
+                        ..
+                    }
+                )
+            {
+                errors.push(format!("P009 {name}: automatic CPU VPA changes the HPA utilization denominator. Use recommendation-only VPA or a non-CPU HPA."));
+            }
             match n.kind {
                 NodeKindIr::Service {
                     replicas,

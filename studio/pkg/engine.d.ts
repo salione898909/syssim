@@ -13,6 +13,7 @@ declare namespace wasm_bindgen {
 	export function ingest_telemetry(infra: string, otel: string, prom: string): any;
 	export function optimize_ha(infra: string, prof: string, op: string, budget: number): any;
 	export function terraform_files(infra: string): any;
+	export function playground(src: string): any;
 	
 }
 
@@ -32,6 +33,7 @@ declare interface InitOutput {
   readonly ingest_telemetry: (a: number, b: number, c: number, d: number, e: number, f: number) => [number, number, number];
   readonly optimize_ha: (a: number, b: number, c: number, d: number, e: number, f: number, g: number) => [number, number, number];
   readonly terraform_files: (a: number, b: number) => [number, number, number];
+  readonly playground: (a: number, b: number) => [number, number, number];
   readonly __wbindgen_exn_store: (a: number) => void;
   readonly __externref_table_alloc: () => number;
   readonly __wbindgen_externrefs: WebAssembly.Table;

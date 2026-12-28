@@ -43,6 +43,7 @@ def pushed_head():
 def main():
     p = argparse.ArgumentParser()
     p.add_argument('target', choices=['kutt','go'])
+    p.add_argument('--low-rps',default='40,80,120')
     p.add_argument('phase', choices=['lock','score'])
     p.add_argument('url', nargs='?')
     args = p.parse_args()
@@ -61,12 +62,13 @@ def main():
     if args.target == 'kutt':
         if not all(os.environ.get(k) for k in ('BENCH_DB_PASSWORD','BENCH_JWT')):
             sys.exit('Use the same terminal and Kutt credentials for lock and score.')
-        folder = Path('third-party-bench/evidence-v161')
+        folder = Path('third-party-bench/evidence-v170')
         cmd = [sys.executable,'third-party-bench/run.py',args.phase]
     else:
-        folder = Path('docker-v161-d')
+        folder = Path('docker-v170-go')
         cmd = [EXE,'docker-audit','--out',folder,'--pool-max','3','--acquire-timeout-ms','23',
                '--redis-timeout-ms','14','--pool-discipline','random','--high-rps','480','--phase',args.phase]
+    cmd.extend(['--low-rps',args.low_rps])
     witness = folder/'WITNESS_POST.md'
     if args.phase == 'lock':
         if args.url or folder.exists():
@@ -84,7 +86,7 @@ def main():
         run(*cmd)
         sha = publish(folder, 'Pre-lock '+args.target+' prediction')
         index_ready()
-        run('gh','issue','create','-R',REPO,'--title',f'SysSim 1.6.1 {args.target} prediction lock {sha}',
+        run('gh','issue','create','-R',REPO,'--title',f'SysSim 1.7.0 {args.target} prediction lock {sha}',
             '--body-file',witness)
         return 0
     if not re.fullmatch('https://github.com/'+REPO+r'/issues/[1-9][0-9]*',args.url or ''):

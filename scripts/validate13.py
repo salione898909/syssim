@@ -48,7 +48,7 @@ def experiment(fresh,tmp):
             proc.terminate()
             witness=proc.communicate(timeout=5)[0].strip()
             g.say('Server witness',witness)
-        assert witness=='before holdout request 1081: '+commitment
+        assert witness=='before holdout request 1101: '+commitment
         (v/(suffix+'.sha256')).write_text(''.join(sha(f)+'  '+f.name+'\n' for f in [lock,side,fitted,out,md,cfg,infra,op]))
     else:g.say('Rechecking existing experiment without new traffic',out)
     for line in (v/(suffix+'.sha256')).read_text().splitlines():

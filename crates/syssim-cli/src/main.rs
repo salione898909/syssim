@@ -1,6 +1,10 @@
+mod adoption;
 mod diagnosis;
 mod drift;
+mod enterprise;
 mod launch;
+mod mcp;
+mod platform;
 mod project;
 mod suite;
 use clap::Parser;
@@ -28,6 +32,22 @@ enum Catalog {
     about = "Compile infrastructure and simulate workloads with a deterministic microsecond clock"
 )]
 enum Cli {
+    DoraPack(enterprise::Dora),
+    Counterfactual(enterprise::Counterfactual),
+    PlanGate(adoption::PlanGate),
+    Slo(adoption::Slo),
+    BenchPack(adoption::Bench),
+    /// Replay a timestamped JSONL, CSV or OTLP incident.
+    Replay(platform::Replay),
+    /// Build a self-contained architecture readiness review.
+    Report(platform::Review),
+    /// Serve read-only JSON-RPC over standard input and output.
+    Mcp {
+        #[arg(long, default_value = ".")]
+        workspace: std::path::PathBuf,
+        #[arg(long, default_value_t = 50)]
+        budget: usize,
+    },
     /// Run the Docker harness from a SysSim source tree.
     DockerAudit {
         #[arg(trailing_var_arg = true, allow_hyphen_values = true)]
@@ -137,6 +157,8 @@ enum Cli {
         #[arg(long)]
         from_k8s: Option<String>,
         #[arg(long)]
+        scaffold: bool,
+        #[arg(long)]
         out: String,
     },
     /// Search single-fault thresholds and write a replay.
@@ -162,6 +184,20 @@ enum Cli {
     },
     /// Compute an SLA-constrained Pareto frontier.
     Optimize {
+        #[arg(long)]
+        budget: Option<usize>,
+        #[arg(long)]
+        search_replicas: Option<String>,
+        #[arg(long)]
+        search_pool_max: Option<String>,
+        #[arg(long)]
+        search_max_inflight: Option<String>,
+        #[arg(long)]
+        md: Option<String>,
+        #[arg(long)]
+        html: Option<String>,
+        #[arg(long)]
+        out_best: Option<String>,
         #[arg(long)]
         min_replicas: Option<u32>,
         #[arg(long)]
@@ -255,6 +291,9 @@ enum Cli {
 }
 type ResultOf<T> = Result<T, Box<dyn std::error::Error>>;
 fn load(i: String, p: Option<String>, o: Option<String>) -> ResultOf<SysSimIr> {
+    if i.ends_with(".syssim") && p.is_none() && o.is_none() {
+        return Ok(syssim_lang::blueprint(&syssim_ir::read_text(i)?)?);
+    }
     let read = |x: &String| syssim_lang::open(std::path::Path::new(x));
     Ok(syssim_lang::compile_documents(
         &read(&i)?,
@@ -310,6 +349,14 @@ fn execute() -> ResultOf<bool> {
         syssim_catalog::register(&fs::read_to_string(args.remove(i))?)?;
     }
     match Cli::parse_from(args) {
+        Cli::DoraPack(a) => return a.execute(),
+        Cli::Counterfactual(a) => return a.execute(),
+        Cli::PlanGate(a) => return a.execute(),
+        Cli::Slo(a) => return a.execute(),
+        Cli::BenchPack(a) => return a.execute(),
+        Cli::Replay(a) => return a.execute(),
+        Cli::Report(a) => return a.execute(),
+        Cli::Mcp { workspace, budget } => return mcp::serve(&workspace, budget),
         Cli::ExplainDrift(a) => return diagnosis::explain(a),
         Cli::ExternalTest { cmd } => {
             return Ok(syssim_live::external::run(cmd).unwrap_or_else(|e| {
@@ -356,6 +403,13 @@ fn execute() -> ResultOf<bool> {
         }
         Cli::Catalog { cmd } => match cmd {
             Catalog::Inspect { id } => {
+                if let Some(g) = syssim_catalog::gpu(&id) {
+                    println!(
+                        "{}",
+                        serde_json::json!({"hardware":g,"monthly_usd":g.usd_hour*730.,"confidence":"ESTIMATE"})
+                    );
+                    return Ok(true);
+                }
                 let e = syssim_catalog::get(&id).ok_or_else(|| {
                     format!(
                         "E016 unknown engine. Did you mean {}?",
@@ -365,6 +419,15 @@ fn execute() -> ResultOf<bool> {
                 println!("{}\n{}", serde_json::to_string_pretty(e)?, e.snippet())
             }
             cmd => {
+                for g in syssim_catalog::GPUS {
+                    if matches!(&cmd,Catalog::List{category} if category.as_deref().is_none_or(|s|s=="gpu"))
+                    {
+                        println!(
+                            "{} | gpu | {} GB | {} GB/s | USD {}/h",
+                            g.id, g.memory_gb, g.bandwidth_gbs, g.usd_hour
+                        )
+                    }
+                }
                 for e in syssim_catalog::all() {
                     let line = format!(
                         "{} | {} | {} | {} us | {}",
@@ -478,22 +541,40 @@ fn execute() -> ResultOf<bool> {
         }
         Cli::Test { dir, policy, json } => return suite::test(dir, policy, json),
         Cli::Import {
+            scaffold,
             from_tfstate,
             envoy,
             from_compose,
             from_k8s,
             out,
         } => {
-            if let Some(file) = from_tfstate {
-                fs::write(out, suite::import(&fs::read_to_string(file)?)?)?;
-                return Ok(true);
+            let src = if let Some(file) = from_tfstate {
+                suite::import(&fs::read_to_string(file)?)?
+            } else {
+                let k = from_k8s.is_some();
+                manifest(from_compose.or(from_k8s).ok_or("missing input")?, k, envoy)?
+            };
+            if scaffold {
+                let ir = syssim_lang::compile(("infra", &src), None, None)?;
+                let path = &ir.endpoints.first().ok_or("missing route")?.path;
+                let fault = ir
+                    .nodes
+                    .iter()
+                    .find(|n| matches!(n.kind, NodeKindIr::Redis { .. }))
+                    .map_or(String::new(), |n| {
+                        format!("chaos at 3s kill {} for 4s", n.name)
+                    });
+                let prof=format!("profile app {{ endpoint {path} {{ cpu_cost: 1ms redis_ops: 1 db_reads: 1 }} }}\n");
+                let op = format!(
+                    "scenario outage {{ duration: 10s workload {path} constant 100rps {fault} }}\n"
+                );
+                syssim_lang::compile(("infra", &src), Some(("prof", &prof)), Some(("op", &op)))?;
+                fs::create_dir(&out)?;
+                let dir = std::path::Path::new(&out);
+                for (file,data) in [("cluster.infra",src.as_str()),("app.prof",&prof),("outage.op",&op),("README.md","# Imported model\n\nRun syssim run cluster.infra --profile app.prof outage.op here. Roles and routes are inferred from images, ports and references. Limits and environment settings are declared values. Fractional CPUs round up. CPU time, cache hits, operations and load are estimates. Nothing was measured. Run syssim ingest --infra cluster.infra --from-otel traces.json --out-prof measured.prof --out-op measured.op and validate against an independent holdout.\n")]{fs::write(dir.join(file),data)?}
+            } else {
+                fs::write(&out, src)?;
             }
-            let k = from_k8s.is_some();
-            let path = std::path::PathBuf::from(from_compose.or(from_k8s).ok_or("missing input")?);
-            fs::write(
-                &out,
-                manifest(path.to_string_lossy().into_owned(), k, envoy)?,
-            )?;
             println!("Checked and wrote {out}");
         }
         Cli::Hunt {
@@ -552,6 +633,13 @@ fn execute() -> ResultOf<bool> {
             }
         }
         Cli::Optimize {
+            budget,
+            search_replicas,
+            search_pool_max,
+            search_max_inflight,
+            md,
+            html,
+            out_best,
             min_replicas,
             ha_n_minus_1,
             json,
@@ -563,6 +651,41 @@ fn execute() -> ResultOf<bool> {
         } => {
             let src = syssim_lang::open(std::path::Path::new(&infra))?.text;
             let i = load(infra, profile, Some(op))?;
+            let axes = [
+                search_replicas.as_deref(),
+                search_pool_max.as_deref(),
+                search_max_inflight.as_deref(),
+            ];
+            let explicit = axes.iter().any(Option::is_some)
+                || budget.is_some()
+                || html.is_some()
+                || md.is_some()
+                || out_best.is_some();
+            let legacy = ha_n_minus_1
+                || min_replicas.is_some()
+                || write_best.is_some()
+                || std::env::args().any(|a| a == "--trials" || a.starts_with("--trials="));
+            if explicit && legacy {
+                return Err("Use search flags or legacy HA trials separately".into());
+            }
+            if !legacy {
+                let r = syssim_hunt::pareto::search(&i, &src, budget.unwrap_or(50), axes)?;
+                let report = r.markdown();
+                print!("{report}");
+                if let Some(p) = json {
+                    fs::write(p, serde_json::to_vec_pretty(&r)?)?
+                }
+                if let Some(p) = md {
+                    fs::write(p, report)?
+                }
+                if let Some(p) = html {
+                    fs::write(p, r.html())?
+                }
+                if let (Some(p), Some(best)) = (out_best, &r.best) {
+                    fs::write(p, best)?
+                }
+                return Ok(r.best.is_some());
+            }
             let result = syssim_hunt::optimize_safe(
                 &i,
                 &src,
@@ -622,14 +745,19 @@ fn execute() -> ResultOf<bool> {
             });
             let op = op.or(scenario).unwrap_or_else(|| sibling("outage.op"));
             let a = load(base.clone(), profile.clone(), Some(op.clone()))?;
-            if modern && !recovery.metastable && policy.is_none() && md.is_none() && json.is_none()
+            if modern
+                && !a.nodes.iter().any(|n| {
+                    n.policy.gpu.is_some() || n.policy.cells.is_some() || n.policy.hpa.is_some()
+                })
+                && !recovery.metastable
+                && policy.is_none()
+                && md.is_none()
+                && json.is_none()
             {
                 let b = load(candidate.clone(), profile, Some(op))?;
                 return launch::diff(&a, &b, &base, &candidate, html);
             }
-            if html.is_some() {
-                return Err("--html requires standalone diff".into());
-            }
+
             let b = load(candidate, profile, Some(op))?;
             if recovery.metastable {
                 return recovery.check(&b, Some(&a), md, json);
@@ -661,6 +789,40 @@ fn execute() -> ResultOf<bool> {
                 for r in &mut rows {
                     r["policy_violations"] = serde_json::json!(errors)
                 }
+            }
+            report += if pass && errors.is_empty() {
+                "\n**Policy PASS**\n"
+            } else {
+                "\n**Policy FAIL**\n"
+            };
+            if let Some(file) = html {
+                let escaped = report
+                    .replace('&', "&amp;")
+                    .replace('<', "&lt;")
+                    .replace('>', "&gt;");
+                let mut page=String::from("<!doctype html><meta charset=utf-8><title>SysSim PR gate</title><style>body{font:16px system-ui;max-width:980px;margin:3em auto}table{width:100%;border-collapse:collapse}td{padding:.45em;border-bottom:1px solid #abc}tr:first-child{background:#def}</style><h1>SysSim PR gate</h1>");
+                let mut table = false;
+                for line in escaped.lines() {
+                    if line.contains('|') {
+                        if !table {
+                            page += "<table>";
+                            table = true
+                        }
+                        if !line.contains("---") {
+                            page += &format!(
+                                "<tr><td>{}</td></tr>",
+                                line.trim_matches('|').replace('|', "</td><td>")
+                            );
+                        }
+                    } else {
+                        if table {
+                            page += "</table>";
+                            table = false
+                        }
+                        page += &format!("<div>{line}</div>");
+                    }
+                }
+                fs::write(file, page)?;
             }
             print!("{report}");
             if let Some(path) = md {
@@ -719,6 +881,15 @@ fn execute() -> ResultOf<bool> {
         } => {
             let guard = scenario.is_some() || gates.active();
             let i = load(infra, profile, op.or(scenario))?;
+            if let Some(error) = policy::Policy::default().nodes(&i).into_iter().find(|e| {
+                e.starts_with("P009")
+                    || e.starts_with("P010")
+                    || e.starts_with("P011")
+                    || e.starts_with("P012")
+                    || e.starts_with("P013")
+            }) {
+                return Err(error.into());
+            }
             if guard {
                 if policy.is_some() {
                     return Err("Run legacy --policy separately".into());
@@ -785,6 +956,11 @@ fn execute() -> ResultOf<bool> {
             let mut reports = vec![];
             for s in &i.scenarios {
                 let o = syssim_core::run_with_limit(&i, s, seed.unwrap_or(s.seed), max_inflight)?;
+                println!("circuit_open_rejects {} max_queue_depth {} max_consumer_lag_us {} dlq_count {}",o.circuit_open_rejects,o.max_queue_depth,o.max_consumer_lag_us,o.dlq_count);
+                if let Some(m) = &o.scale {
+                    println!("{}", serde_json::to_string(m)?);
+                    println!("{}", serde_json::to_string(&o.cost)?);
+                }
                 println!("{}  seed {}  {} requests  {} errors ({} bps)\np50 {} us  p95 {} us  p99 {} us  p99.9 {} us\nbottleneck {}  OOM {}  max repl lag {} us  retries {}  shed {}  pool timeouts {}",s.name,o.seed,o.requests,o.errors,o.error_rate_bps,o.p50_us,o.p95_us,o.p99_us,o.p999_us,o.bottleneck,o.oom_kills,o.max_repl_lag_us,o.retries,o.shed,o.pool_timeouts);
                 for (a, v, ok) in &o.assertions {
                     println!(
@@ -897,6 +1073,27 @@ fn execute() -> ResultOf<bool> {
     Ok(true)
 }
 fn main() -> ExitCode {
+    if std::env::args_os().nth(1).is_some_and(|x| x == "plan-gate") {
+        return match Cli::try_parse() {
+            Ok(Cli::PlanGate(a)) => match a.execute() {
+                Ok(true) => ExitCode::SUCCESS,
+                Ok(false) => ExitCode::from(2),
+                Err(e) => {
+                    eprintln!("{e}");
+                    ExitCode::FAILURE
+                }
+            },
+            Err(e) => {
+                let _ = e.print();
+                if e.use_stderr() {
+                    ExitCode::FAILURE
+                } else {
+                    ExitCode::SUCCESS
+                }
+            }
+            _ => ExitCode::FAILURE,
+        };
+    }
     if std::env::args_os()
         .nth(1)
         .is_some_and(|x| x == "blind-test")

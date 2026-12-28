@@ -221,7 +221,7 @@ fn main() -> io::Result<()> {
         witness_at: std::env::var("SYSSIM_WITNESS_AT")
             .ok()
             .and_then(|v| v.parse().ok())
-            .unwrap_or(1080),
+            .unwrap_or(1100),
         request: args.req_timeout_ms.map(Duration::from_millis),
         storm,
         workers: Pool::new(8),

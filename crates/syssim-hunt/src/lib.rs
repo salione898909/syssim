@@ -1,5 +1,6 @@
 pub mod comparison;
 pub mod matrix;
+pub mod pareto;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod policy;
 #[cfg(not(target_arch = "wasm32"))]
@@ -365,6 +366,14 @@ fn counterexample(i: &SysSimIr, s: &ScenarioIr, fault: &str) -> String {
             Metric::ErrorRate => ("error_rate".into(), "%"),
             Metric::MaxLag(n) => (format!("{}.max_lag", i.nodes[n as usize].name), ""),
             Metric::MaxReplicas(n) => (format!("{}.max_replicas", i.nodes[n as usize].name), ""),
+            Metric::QueueDepth => ("max_queue_depth".into(), ""),
+            Metric::ConsumerLag => ("max_consumer_lag_us".into(), ""),
+            Metric::DlqCount => ("dlq_count".into(), ""),
+            Metric::Ttft => ("ttft_p99".into(), "us"),
+            Metric::Tpot => ("tpot_p99".into(), "us"),
+            Metric::WalLag => ("max_replication_lag".into(), "us"),
+            Metric::Blackout => ("failover_blackout_ms".into(), "count"),
+            Metric::Rpo => ("rpo_lost_writes".into(), "count"),
             Metric::PoolTimeouts => ("pool_timeouts".into(), ""),
             Metric::SpofCount => ("spof_count".into(), ""),
             Metric::MonthlyCost => ("monthly_cost".into(), "usd"),

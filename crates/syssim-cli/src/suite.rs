@@ -32,7 +32,13 @@ pub fn import(src: &str) -> ResultOf<String> {
                 .filter(|x| x.is_ascii_alphanumeric() || *x == '_')
                 .take(24)
                 .collect();
-            let settings = if kind == "service" {
+            let settings = if kind == "redis"
+                && ["labels", "tags"]
+                    .iter()
+                    .any(|k| attrs[*k]["syssim_outage_mode"] == "fail_closed")
+            {
+                "outage_mode: fail_closed".into()
+            } else if kind == "service" {
                 format!(
                     "replicas: {}",
                     attrs["desired_count"].as_u64().unwrap_or(1).clamp(1, 128)

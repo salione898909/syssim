@@ -1,0 +1,3 @@
+profile payments {
+ endpoint /pay { cpu_cost: 200us call pg_main { write_ratio: 100% wal_bytes_per_write: 2KB } }
+}

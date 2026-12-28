@@ -1,0 +1,23 @@
+cluster chat {
+ host app { cpu_cores: 8 ram: 16GB }
+ node router llm_gateway on app {
+  providers: [
+   { name: primary rpm_limit: 6000 tpm_limit: 60000 input_usd_per_1m: 2 output_usd_per_1m: 8 ttft_ms: 50 tpot_ms: 2 overload_529_prob: 0.0 }
+   { name: backup rpm_limit: 12000 tpm_limit: 5000000 input_usd_per_1m: 8 output_usd_per_1m: 32 ttft_ms: 400 tpot_ms: 5 overload_529_prob: 0.0 }
+  ]
+  semantic_cache_hit_rate: 0.0 cache_hit_ms: 4
+  retry_policy { honor_retry_after: true full_jitter: true deadline_ms: 2500 max_retries: 3 }
+  priority_lanes { interactive_reserve_pct: 70 }
+ }
+ route /chat: router
+ route /batch: router
+}
+profile traffic {
+ endpoint /chat { call router { lane: interactive prompt_tokens: 900 output_tokens: 100 } }
+ endpoint /batch { call router { lane: batch prompt_tokens: 900 output_tokens: 100 } }
+}
+scenario flood {
+ seed: 25 duration: 10s
+ workload /chat constant 3rps
+ workload /batch constant 30rps
+}

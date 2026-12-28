@@ -1,5 +1,0 @@
-profile api {
-  endpoint /api {
-    cpu_cost: 1ms
-  }
-}

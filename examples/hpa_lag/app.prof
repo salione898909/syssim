@@ -1,0 +1,1 @@
+profile api { endpoint /orders { cpu_cost: 10ms } }

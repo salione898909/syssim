@@ -1,0 +1,6 @@
+cluster checkout {
+ host h { cpu_cores: 32 ram: 32GB }
+ node api service on h { replicas: 12 workers_per_replica: 2 timeout: 150ms }
+ route /buy: api
+ route /cart: api
+}

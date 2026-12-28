@@ -1,0 +1,4 @@
+profile chat {
+ endpoint /interactive { call llm { prompt_tokens: 512 output_tokens: 100 } }
+ endpoint /context { call llm { prompt_tokens: 8192 output_tokens: 64 } }
+}

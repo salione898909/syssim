@@ -1,0 +1,18 @@
+cluster shop {
+ host h { cpu_cores: 8 ram: 32GB }
+ node api service on h { replicas: 2 workers_per_replica: 100 timeout: 60ms max_inflight: 120
+  autoscale { min: 2 max: 20 target_load: 60% sync_period: 1s metric_delay: 1s startup_time: 2s }
+  circuit_breaker { window: 1s failure_threshold: 45% open_duration: 500ms }
+ }
+ node cache redis on h { hit_rate: 60% outage_mode: fail_closed offline_latency: 10ms }
+ node db postgres on h { pool_max: 3 max_iops: 100 }
+ link rc api -> cache { latency: 100us }
+ link sql api -> db { latency: 100us }
+ route /order { api -> cache on_miss api -> db }
+}
+profile shop { endpoint /order { cpu_cost: 2ms redis_ops: 1 db_reads: 1 payload_out: 5KB } }
+scenario sale {
+ seed: 17 duration: 10s workload /order constant 400rps
+ workload /order window 2s..8s constant 1600rps
+ chaos at 5s kill cache for 2s
+}

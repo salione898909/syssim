@@ -17,10 +17,11 @@ def badges(tmp):
         p=tmp/(label+'.prof')
         p.write_text(prof.read_text().replace('catalog_estimate',label))
         args=[infra,'--profile',p,op]
-        assert 'Confidence: '+badge in g.cli('run',*args)
-        assert 'Confidence: '+badge in g.cli('capacity',*args,'--min-rps','100','--max-rps','500','--steps','4')
+        confidence='INGESTED_TELEMETRY' if badge=='TELEMETRY' else badge
+        assert 'Confidence: '+confidence in g.cli('run',*args)
+        assert 'Confidence: '+confidence in g.cli('capacity',*args,'--min-rps','100','--max-rps','500','--steps','4')
         md=tmp/'diff.md'
-        assert 'Confidence: '+badge in g.cli('diff',infra,*args,'--md',md)
+        assert 'Confidence: '+confidence in g.cli('diff',infra,*args,'--md',md)
         assert '**Model confidence** ['+badge+']' in md.read_text()
         text=g.cli('tui',*args,'--snapshot','120x36')
         assert '['+badge+']' in text and all(ch=='\n' or 32<=ord(ch)<=126 for ch in text)
@@ -50,7 +51,7 @@ def blind():
     pred=json.loads(lock.read_text())
     assert pred==data['prediction'] and data['verified'] and data['pass'] and data['valid']
     assert sha(lock)==digest.read_text().strip()==data['lock_sha256']
-    assert witness=='before holdout request 1081: '+sha(lock)
+    assert witness=='before holdout request 1101: '+sha(lock)
     assert sha(fitted)==pred['profile_sha256']
     assert [p['rps'] for p in pred['low']]==[80,120,160]
     live=data['live']
@@ -70,8 +71,8 @@ def bundle(tmp):
     assert services['api']['ports']==['127.0.0.1::8080']
     ast.parse((stack/'run_docker_blind_test.py').read_text())
     assert not g.run('gofmt','-l',stack/'go_api/main.go').strip()
-    assert '1.6.1' in g.cli('--version')
-    dest=Path('dist/syssim-v1.6.1')
+    assert '2.2.0' in g.cli('--version')
+    dest=Path('dist/syssim-v2.2.0')
     sums={line.split('  ',1)[1]:line[:64] for line in (dest/'SHA256SUMS.txt').read_text().splitlines()}
     assert {'syssim','syssim.exe','studio/index.html','editors/vscode/package.json','benchmarks/blind_test_stack/go_api/main.go'}<=set(sums)
     for name,digest in sums.items(): assert sha(dest/name)==digest

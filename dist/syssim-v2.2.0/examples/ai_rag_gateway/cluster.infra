@@ -1,0 +1,18 @@
+cluster rag {
+ host app { cpu_cores: 8 ram: 16GB }
+ node edge gateway on app { timeout: 60s }
+ node api service on app { workers_per_replica: 512 timeout: 60s }
+ node semantic redis on app { hit_rate: 80% offline_latency: 5ms }
+ node pgvector postgres on app { pool_max: 8 max_iops: 400 }
+ node llm_serve : GpuInferenceCluster {
+   gpu: nvidia_h100_sxm gpu_count: 2 model_weights: 140GB kv_bytes_per_token: 320KB
+   batching: continuous max_batch_tokens: 8192 max_batch_seqs: 64
+   prefill_tok_per_sec: 12000 decode_hbm_efficiency: 0.75 timeout: 60s
+ }
+ link ingress edge -> api {}
+ link cache api -> semantic {}
+ link retrieval api -> pgvector {}
+ link generate api -> llm_serve {}
+ route /ask { edge -> api api -> semantic on_miss api -> pgvector on_miss api -> llm_serve }
+ route /long { edge -> api api -> semantic on_miss api -> pgvector on_miss api -> llm_serve }
+}

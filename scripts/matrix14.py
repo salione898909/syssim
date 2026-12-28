@@ -42,7 +42,7 @@ def experiment(tmp,name,acquire,work,delay):
     g.say('Gate 44 | Redis offline timeout' if delay else 'Gate 43 | Heavy saturation',name,'spec',sha(spec))
     if not manifest.exists():
         if any(p.exists() for p in [lock,side,out,md,prof,witness]):raise RuntimeError('Partial evidence exists. Preserve original files.')
-        before=1080+(5 if delay else 0)
+        before=1100+(5 if delay else 0)
         server=subprocess.Popen(['target/release/ref_server','--hard','--pool-max','2','--acquire-timeout-ms',str(acquire),'--db-work-us',str(work),'--ledger-sleep-us','0','--req-timeout-ms','50','--cache-fail-ms',str(delay)],env={**os.environ,'SYSSIM_WITNESS':str(side.resolve()),'SYSSIM_WITNESS_AT':str(before)},stdout=subprocess.PIPE,text=True)
         try:
             url=server.stdout.readline().strip()

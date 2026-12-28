@@ -203,6 +203,14 @@ fn assertion(ir: &SysSimIr, a: &AssertionIr, actual: u64) -> String {
         MonthlyCost => "Monthly Cost".into(),
         MaxLag(j) => format!("Peak lag {}", ir.nodes[j as usize].name),
         MaxReplicas(j) => format!("Peak replicas {}", ir.nodes[j as usize].name),
+        QueueDepth => "max_queue_depth".into(),
+        ConsumerLag => "max_consumer_lag_us".into(),
+        DlqCount => "dlq_count".into(),
+        Ttft => "ttft_p99".into(),
+        Tpot => "tpot_p99".into(),
+        WalLag => "max_replication_lag".into(),
+        Blackout => "failover_blackout_ms".into(),
+        Rpo => "rpo_lost_writes".into(),
         PoolTimeouts => "Pool timeouts".into(),
         SpofCount => "SPOF Count".into(),
         Oom(h) => format!("Host {} OOM Kills", ir.hosts[h as usize].name),
@@ -281,7 +289,11 @@ fn overview(v: &mut Canvas, s: &AppState, a: &Simulation) {
         ),
         (
             "LATENCY & ERRORS",
-            format!("p99: {:.2} ms", r.p99_us as f64 / 1000.),
+            if r.circuit_open_rejects > 0 {
+                format!("Circuit rejects: {}", r.circuit_open_rejects)
+            } else {
+                format!("p99: {:.2} ms", r.p99_us as f64 / 1000.)
+            },
             format!("p50: {:.2} ms", r.p50_us as f64 / 1000.),
             format!("Err {} / {} bps", grouped(r.errors), r.error_rate_bps),
         ),
@@ -621,6 +633,38 @@ fn overview(v: &mut Canvas, s: &AppState, a: &Simulation) {
         if verdict == "PASS" { GOOD } else { WARN },
         summary,
     );
+    if let Some(m) = &r.scale {
+        for y in end.saturating_sub(5)..end {
+            v.line(y, ACC, " ".repeat(w));
+        }
+        v.line(
+            end.saturating_sub(5),
+            ACC,
+            format!(
+                "KV transfer p99 {} us | prefix saved {} tokens | prefill {:.2}% | decode {:.2}%",
+                m.kv_transfer_p99_us,
+                m.prefix_cache_saved_tokens,
+                m.prefill_gpu_util_pct,
+                m.decode_gpu_util_pct
+            ),
+        );
+        v.line(end.saturating_sub(4),ACC,format!("WAL lag {} us | RPO lost {} | blackout {} ms | reconnect errors {} / {} handshakes",m.wal_lag_us,m.rpo_lost_writes,m.failover_blackout_ms,m.reconnect_storm_errors,m.reconnect_handshakes));
+        v.line(
+            end - 3,
+            ACC,
+            format!(
+                "TTFT p50/95/99 {} / {} / {} us | TPOT p50/95/99 {} / {} / {} us",
+                m.ttft_p50_us,
+                m.ttft_p95_us,
+                m.ttft_p99_us,
+                m.tpot_p50_us,
+                m.tpot_p95_us,
+                m.tpot_p99_us
+            ),
+        );
+        v.line(end-2,ACC,format!("KV peak {:.2}% | rejects {} | {:.2} tok/s | USD/1M {} | HPA events {} | ready {} | warming {}",m.kv_cache_peak_pct,m.kv_cache_oom_rejects,m.output_tokens_per_sec,m.usd_per_1m_output_tokens.map_or("n/a".into(),|x|format!("{x:.2}")),m.autoscale_scale_events,m.peak_replicas,m.warming_replicas_peak));
+        v.line(end-1,ACC,format!("Overload {} ms | impacted tenants {:.2}% | p99 hit/other {} / {} us | isolation +USD {:.2}",m.overload_window_ms,m.impacted_tenant_pct,m.impacted_tenant_p99_us,m.unaffected_tenant_p99_us,m.isolation_cost_overhead_usd));
+    }
     v.card(1, end, w, 4, "REPLAY");
     if w >= 95 {
         for j in 0..=s.time.min(1) {

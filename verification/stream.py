@@ -15,7 +15,7 @@ for trial in range(2):
     raw = dest.read_bytes()
     data = json.loads(raw)
     assert data['requests']==10_000_000 and data['errors']==0 and data['pass']
-    assert seconds < 4 and peak <= 16384
+    assert seconds < 3.5 and peak <= 16384
     assert previous is None or previous==raw
     previous = raw
 print('10M replay byte-identical')

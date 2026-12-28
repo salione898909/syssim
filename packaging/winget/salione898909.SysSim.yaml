@@ -1,0 +1,18 @@
+PackageIdentifier: salione898909.SysSim
+PackageVersion: 2.2.0
+PackageLocale: en-US
+Publisher: salione898909
+PackageName: SysSim
+License: MIT
+ShortDescription: Deterministic infrastructure simulation and Terraform reliability checks
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: syssim.exe
+    PortableCommandAlias: syssim
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/salione898909/syssim/releases/download/v2.2.0/syssim-windows-x86_64.zip
+    InstallerSha256: CA0978A929FB8CFC0B3EF037B97EA43F99B66AA9225111E338E087FEBFAA24A9
+ManifestType: singleton
+ManifestVersion: 1.6.0

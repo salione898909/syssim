@@ -77,6 +77,8 @@ class AuditTest(unittest.TestCase):
             if self.companion_error:raise subprocess.TimeoutExpired('mock companion',180)
             return 1 if 'candidate' in str(cmd[2]) else 0
         self.assertEqual(arg('--scoring-profile'),'v14.1')
+        if '--calibration-only' in cmd or '--lock-only' in cmd:
+            self.calls.append(arg('--low-rps'))
         if '--calibration-only' in cmd:
             arg('--calibration-only').write_text('[]')
             arg('--calibrated-prof').write_text('mock')
@@ -140,6 +142,18 @@ class AuditTest(unittest.TestCase):
             self.assertEqual((self.out/f'docker_blind_report.{ext}').read_text(),'original')
             self.assertTrue((self.out/f'docker_blind_report_attempt_2.{ext}').exists())
 
+
+    def test_low_cohorts(self):
+        self.assertEqual(self.calls,['80,120,160']*2)
+        self.out=self.out/'custom'
+        self.lock=self.out/self.lock.name
+        self.log=self.out/'attempt_log.jsonl'
+        self.assertEqual(self.invoke('lock','--low-rps','40,80,120'),0)
+        self.assertEqual(self.calls[-2:],['40,80,120']*2)
+        self.assertEqual(json.loads((self.out/'stack_config.json').read_bytes())['low_rps'],'40,80,120')
+        self.assertIn('Low RPS 40,80,120',(self.out/'WITNESS_POST.md').read_text())
+        self.assertEqual(self.invoke('score','--low-rps','40,80,120'),0)
+        with self.assertRaises(SystemExit):self.invoke('score','--low-rps','80,120,160')
 
     def test_healthy_db_only(self):
         probe=self.out/'docker_prelock_probe.json'

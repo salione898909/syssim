@@ -170,9 +170,9 @@ def package(destination, marker, crate_count):
     temp = destination.with_suffix('.tmp')
     with ZipFile(temp,'w',compression=ZIP_DEFLATED) as z:
         for f in sorted(Path('.').rglob('*')):
-            if set(f.parts)&{'target','node_modules','.git','__pycache__','.terraform'} or f.suffix in {'.pyc','.tmp'}:
+            if set(f.parts)&{'target','node_modules','.git','__pycache__','.pytest_cache','.terraform'} or f.suffix in {'.pyc','.tmp'}:
                 continue
-            if f.parts[:1]==('dist',) and f.parts[1:2] not in [('syssim-v1.6.1',),('syssim-v1.3.0',)]: continue
+            if f.parts[:1]==('dist',) and f.parts[1:2] not in [('syssim-v2.2.0',),('syssim-v1.3.0',)]: continue
             if f.is_file() and f!=logfile and not f.is_symlink():
                 z.write(f,'syssim/'+f.as_posix())
         z.writestr('syssim/'+logfile.as_posix(),logfile.read_bytes()+(marker+'\n').encode())

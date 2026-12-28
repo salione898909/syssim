@@ -1,0 +1,10 @@
+cluster lag {
+ host fleet { cpu_cores: 32 ram: 64GB }
+ node api service on fleet { replicas: 2 workers_per_replica: 128 timeout: 100ms
+  autoscale { min: 2 max: 20 target_load: 60%
+   sync_period: 15s metric_delay: 30s startup_time: 45s
+   scale_down_stabilization: 300s max_scale_up_step: 4
+  }
+ }
+ route /orders: api
+}

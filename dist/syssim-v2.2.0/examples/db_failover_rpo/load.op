@@ -1,0 +1,7 @@
+scenario promotion {
+ duration: 12s workload /pay constant 300rps workload /pay window 4s..5s constant 200rps
+ at 5s kill primary pg_main
+ assert rpo_lost_writes == 0
+ assert failover_blackout_ms <= 5000
+ assert max_replication_lag <= 10s
+}

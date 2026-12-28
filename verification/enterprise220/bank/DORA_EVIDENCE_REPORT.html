@@ -1,0 +1,28 @@
+<!doctype html><html lang=en><meta charset=utf-8><title>Executive verdict · VERIFIED</title><style>body{max-width:1100px;margin:4% auto;font:15px/1.5 system-ui;color:#163344}h1,h2{color:#08645c}table{border-collapse:collapse;width:100%}td,th{padding:6px;border-bottom:1px solid #bdd;text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere}@media print{body{font-size:9pt;margin:0}tr,h2{break-inside:avoid}h2{break-after:avoid}}</style><body><h1>Executive verdict · VERIFIED</h1><p>2026-12-28T10:00:33Z · SysSim 2.2.0 · Simulation only. This report does not certify compliance. Targets are RTO ≤ 5000 ms, RPO ≤ 0 writes and errors ≤ 10 bps.</p><h2>DORA Art. 24–25 hypothesis matrix</h2><p>Baseline findings and remediated re-test proof</p><table><thead><tr><th>Hypothesis</th><th>Seed</th><th>Model</th><th>RTO ms</th><th>Recovered</th><th>RPO writes</th><th>Errors / total</th><th>Error bps</th><th>Result</th></tr></thead><tbody><tr><td>interruption / control</td><td>41</td><td>baseline</td><td>0</td><td>true</td><td>0</td><td>0 / 4000</td><td>0.000</td><td>PASS</td></tr><tr><td>interruption / control</td><td>41</td><td>remediated</td><td>0</td><td>true</td><td>0</td><td>0 / 4000</td><td>0.000</td><td>PASS</td></tr><tr><td>interruption / 3x surge</td><td>41</td><td>baseline</td><td>0</td><td>true</td><td>0</td><td>0 / 12000</td><td>0.000</td><td>PASS</td></tr><tr><td>interruption / 3x surge</td><td>41</td><td>remediated</td><td>0</td><td>true</td><td>0</td><td>0 / 12000</td><td>0.000</td><td>PASS</td></tr><tr><td>interruption / declared fault</td><td>41</td><td>baseline</td><td>45001</td><td>true</td><td>0</td><td>900 / 4000</td><td>2250.000</td><td>FAIL</td></tr><tr><td>interruption / declared fault</td><td>41</td><td>remediated</td><td>0</td><td>true</td><td>0</td><td>0 / 4000</td><td>0.000</td><td>PASS</td></tr></tbody></table><h2>Policy delta P001–P013</h2><pre>{
+  "baseline": [
+    "P013 api SPOT_WITHOUT_PDB_OR_FALLBACK. Set pdb_min_available: 80% on_demand_fallback: true"
+  ],
+  "introduced": [],
+  "remediated": [],
+  "resolved": [
+    "P013 api SPOT_WITHOUT_PDB_OR_FALLBACK. Set pdb_min_available: 80% on_demand_fallback: true"
+  ],
+  "rules": [
+    "P001",
+    "P002",
+    "P003",
+    "P004",
+    "P005",
+    "P006",
+    "P007",
+    "P008",
+    "P009",
+    "P010",
+    "P011",
+    "P012",
+    "P013"
+  ]
+}</pre><h2>Model SHA-256</h2><pre>{
+  "baseline": "47f2b4e1d0d28a18195b9a2105d6761752c40b37698618579eb50e0780c5ccee",
+  "remediated": "30ee2b949b7213ac64d40fda98f22ac5b9e38d4168a9b0a928aa1bea7cd27ef4"
+}</pre></body></html>

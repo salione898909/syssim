@@ -1,0 +1,1 @@
+profile checkout { endpoint /checkout { cpu_cost: 100us } }

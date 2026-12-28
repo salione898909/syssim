@@ -237,7 +237,7 @@ impl Server {
             let keywords=match path.extension().and_then(|x|x.to_str()){
  Some("op")=>"scenario seed duration workload constant ramp spike chaos at kill delay kill_host kill_region for assert error_rate p99",
  Some("prof")=>"profile endpoint usl cpu_cost ram_alloc db_reads alpha beta",
- _ if context.contains("redis")=>"offline_latency client_timeout hit_rate base_latency maxmemory max_clients eviction_lru",
+ _ if context.contains("redis")=>"outage_mode fail_open fail_closed offline_latency client_timeout hit_rate base_latency maxmemory max_clients eviction_lru",
  _ if context.contains("postgres")=>"pool_max pool_discipline pool_acquire_timeout max_iops primary_count replica_count lock_contention",
  _ if context.contains("gateway")=>"circuit_breaker max_rps timeout cb_open_duration cb_err_threshold",
  _ if context.contains("service")=>"replicas min_replicas autoscale workers_per_replica max_in_flight base_mem timeout max_retries retry_budget",

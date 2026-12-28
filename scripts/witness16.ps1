@@ -2,7 +2,8 @@
 param(
     [Parameter(Mandatory, Position=0)][ValidateSet('kutt','go')][string]$Target,
     [Parameter(Mandatory, Position=1)][ValidateSet('lock','score')][string]$Phase,
-    [Parameter(Position=2)][string]$WitnessUrl
+    [Parameter(Position=2)][string]$WitnessUrl,
+    [string]$LowRps = "40,80,120"
 )
 $ErrorActionPreference = 'Stop'
 Push-Location (Join-Path $PSScriptRoot '..')
@@ -24,6 +25,7 @@ try {
     }
     $params = @('scripts/witness16.py', $Target, $Phase)
     if ($WitnessUrl) { $params += $WitnessUrl }
+    $params += @("--low-rps", $LowRps)
     if (Get-Command py -ErrorAction SilentlyContinue) {
         & py -3 @params
     } else {

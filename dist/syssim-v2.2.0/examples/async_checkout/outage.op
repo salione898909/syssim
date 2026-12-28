@@ -1,0 +1,8 @@
+scenario slowdown {
+ duration: 5s
+ workload /checkout constant 300rps
+ chaos at 1s delay persist 10ms for 2s
+ assert max_queue_depth <= 128
+ assert max_consumer_lag <= 100ms
+ assert dlq_count <= 600
+}

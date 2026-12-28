@@ -3,6 +3,8 @@ use serde::Serialize;
 use syssim_ir::{NodeKindIr::*, *};
 #[derive(Default, Debug, Serialize)]
 pub struct Cost {
+    #[serde(flatten)]
+    pub breakdown: Option<Breakdown>,
     pub hosts: Vec<f64>,
     pub nodes: Vec<f64>,
     pub egress_usd: f64,
@@ -12,7 +14,12 @@ pub struct Cost {
 const MONTH: f64 = 730.0;
 const GIB: f64 = 1073741824.0;
 fn cents(x: f64) -> f64 {
-    (x * 100.).round() / 100.
+    let v = (x * 100.).round() / 100.;
+    if v == 0. {
+        0.
+    } else {
+        v
+    }
 }
 pub fn estimate(ir: &SysSimIr, duration_us: u64, success: u64, egress: &[u64]) -> Cost {
     estimate_dynamic(ir, duration_us, success, egress, &[])
@@ -73,7 +80,16 @@ pub fn estimate_dynamic(
         };
         let hourly =
             hourly + n.engine.retention_gb as f64 * 0.023 / MONTH + n.engine.vram_gb as f64 * 0.05;
-        let fee = cents(hourly * MONTH * pricing::factor(&h.region));
+        let fee = if let Some(g) = &n.policy.gpu {
+            cents(g.usd_hour * (g.gpu_count + g.prefill_gpus) as f64 * MONTH)
+        } else {
+            cents(
+                hourly
+                    * MONTH
+                    * pricing::factor(&h.region)
+                    * n.policy.cells.as_ref().map_or(1., |x| x.cells as f64),
+            )
+        };
         c.nodes.push(fee);
         c.hosts[n.host_id as usize] += fee
     }
@@ -128,4 +144,97 @@ pub fn usage(c: &mut Cost, ir: &SysSimIr, duration: u64, calls: &[(u64, u64)]) {
         c.hosts[ir.nodes[i].host_id as usize] += fee;
         c.monthly_usd = cents(c.monthly_usd + fee);
     }
+}
+
+#[derive(Debug, Default, Serialize)]
+pub struct Breakdown {
+    pub gateway_monthly_usd: f64,
+    pub spot_monthly_savings_usd: f64,
+    pub agent_monthly_usd: f64,
+    pub compute_monthly_usd: f64,
+    pub gpu_monthly_usd: f64,
+    pub monthly_transfer_gb: f64,
+    pub network_cross_az_usd: f64,
+    pub network_cross_region_usd: f64,
+    pub network_nat_usd: f64,
+    pub network_egress_usd: f64,
+    pub network_cdn_usd: f64,
+}
+pub fn itemize(c: &mut Cost, ir: &SysSimIr, bytes: &[u128], duration: u64, success: u64) {
+    let gpu = cents(
+        ir.nodes
+            .iter()
+            .filter(|n| n.policy.gpu.is_some())
+            .map(|n| c.nodes[n.id as usize])
+            .sum(),
+    );
+    let mut b = Breakdown {
+        gpu_monthly_usd: gpu,
+        compute_monthly_usd: cents(c.monthly_usd - gpu - c.egress_usd),
+        network_egress_usd: c.egress_usd,
+        ..Default::default()
+    };
+    for n in &ir.nodes {
+        for bill in &n.policy.billing {
+            let gb = bytes[bill.link as usize] as f64 * 2592. / duration.max(1) as f64;
+            b.monthly_transfer_gb += gb;
+            let (slot, rate) = match bill.tier.as_str() {
+                "cross_az" => (&mut b.network_cross_az_usd, 0.01),
+                "cross_region" => (&mut b.network_cross_region_usd, 0.02),
+                "nat_gateway" => (&mut b.network_nat_usd, 0.045),
+                "internet_egress" => (&mut b.network_egress_usd, 0.09),
+                "cdn_egress" => (&mut b.network_cdn_usd, 0.008),
+                _ => continue,
+            };
+            *slot += gb * rate;
+            c.hosts[n.host_id as usize] += gb * rate;
+        }
+    }
+    let mut network = 0.;
+    for amount in [
+        &mut b.network_cross_az_usd,
+        &mut b.network_cross_region_usd,
+        &mut b.network_nat_usd,
+        &mut b.network_egress_usd,
+        &mut b.network_cdn_usd,
+    ] {
+        *amount = cents(*amount);
+        network += *amount;
+    }
+    c.egress_usd = cents(network);
+    c.monthly_usd = cents(b.compute_monthly_usd + gpu + c.egress_usd);
+    for v in &mut c.hosts {
+        *v = cents(*v)
+    }
+    if success > 0 {
+        c.usd_per_million_success =
+            Some(c.monthly_usd * duration as f64 / (730. * 3600. * success as f64))
+    }
+    c.breakdown = Some(b)
+}
+
+pub fn turn(a: &AgentWorkflow, prompt: u64, prefix: u64) -> f64 {
+    let reused = prompt as f64 * prefix as f64 / 10000.;
+    ((prompt as f64 - reused) * a.input + reused * a.cached + a.tokens as f64 * a.output) / 1e6
+}
+pub fn provider_fee(p: &Provider, input: u64, output: u64) -> f64 {
+    let fee = (input as f64 * p.input_usd_per_1m + output as f64 * p.output_usd_per_1m) / 1e6;
+    if fee == 0. {
+        0.
+    } else {
+        fee
+    }
+}
+pub fn discount(c: &mut Cost, node: &NodeIr, fraction: f64) -> f64 {
+    let rate = &mut c.nodes[node.id as usize];
+    let saving = cents(*rate * fraction.clamp(0., 1.));
+    *rate = cents(*rate - saving);
+    let host = &mut c.hosts[node.host_id as usize];
+    *host = cents(*host - saving);
+    c.monthly_usd = cents(c.monthly_usd - saving);
+    if let Some(b) = &mut c.breakdown {
+        b.compute_monthly_usd = cents(b.compute_monthly_usd - saving);
+        b.spot_monthly_savings_usd = cents(b.spot_monthly_savings_usd + saving)
+    }
+    saving
 }

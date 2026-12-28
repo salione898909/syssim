@@ -68,6 +68,19 @@ pub fn explain(a: Args) -> ResultOf<bool> {
         if predicted[phase].is_null() {
             continue;
         }
+        if phase == "fault"
+            && predicted[phase]["error_bps"]
+                .as_u64()
+                .is_some_and(|e| e < 5000)
+            && median(phase, "error_bps")? >= 9500.
+            && median(phase, "ok_count").is_ok_and(|v| v < 50.)
+            && ir.nodes.iter().any(|n| {
+                matches!(n.kind, NodeKindIr::Redis { .. })
+                    && n.policy.outage_mode == syssim_ir::OutageMode::FailOpen
+            })
+        {
+            note(name,"CACHE_FAIL_CLOSED_QUEUE","A mandatory Redis client may queue requests past the deadline (ioredis enableOfflineQueue: true).".into(),"Check client policy and test outage_mode: fail_closed on fresh data.")
+        }
         let mut d = vec![];
         for metric in ["p50_us", "p95_us", "p99_us", "error_bps"] {
             let p = predicted[phase][metric]

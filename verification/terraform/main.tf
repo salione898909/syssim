@@ -74,6 +74,7 @@ resource "aws_elasticache_parameter_group" "n2" {
 
 resource "aws_elasticache_replication_group" "n2" {
   replication_group_id = format("%s-cache", var.cluster_name)
+  tags                 = { syssim_outage_mode = "fail_open" }
   description          = format("%s-cache", var.cluster_name)
   engine               = "redis"
   engine_version       = "7.1"

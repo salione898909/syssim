@@ -1,0 +1,1 @@
+profile media { endpoint /asset { request_bytes: 1000 response_bytes: 9000 cpu_cost: 1ms } }

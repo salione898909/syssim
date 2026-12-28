@@ -1,16 +1,24 @@
-> **Early Access** · v1.6.1 candidate. Three scored Docker trials failed. Kutt attempt 1 crashed before outage traffic.
+> **Early Access** · v2.2.0 candidate. Three scored public witnesses failed. Both historical Kutt runs crashed. No v1.7.0, v1.8.0 or v2.2.0 public trials have run.
 
 # SysSim
+[Enterprise guide](docs/ENTERPRISE_22.md) · LLM quotas, Spot interruptions, paired resilience tests and incident replay.
 
-SysSim is a deterministic microsecond discrete-event simulator for cache-outage overload, DB connection pool saturation, and retry-storm metastability. Every accuracy claim is backed by SHA-256 pre-locked, publicly witnessed blind tests—passes and misses are published identically.
+[Try the v2.1 lab and CLI](docs/ADOPTION_21.md) · Open `studio/index.html` locally and choose **Chaos lab**, or run `syssim bench-pack`.
+
+[Platform guide](docs/PLATFORM_20.md) · split GPU serving, database promotion, transfer pricing, trace replay and readiness reports.
+
+See the [GPU, HPA, FinOps and cell guide](docs/SCALE_18.md) and [read-only MCP setup](docs/MCP_SERVER.md). The new models are estimates without live validation.
+
+
+SysSim is a deterministic microsecond discrete-event simulator for cache-outage overload, DB connection pool saturation, and retry-storm metastability. The scoreboard separates public witnesses from synthetic checks and retrospective replays.
 
 ## 60-second quickstart
 
-Before publication use the Linux or Windows executable in `dist/syssim-v1.6.1` or build with `cargo build --locked --release -p syssim-cli`. Add its directory to PATH. Once published, choose one installer from the release. Review downloaded scripts before execution.
+Before publication use the Linux or Windows executable in `dist/syssim-v2.2.0` or build with `cargo build --locked --release -p syssim-cli`. Add its directory to PATH. Once published, choose one installer from the release. Review downloaded scripts before execution.
 
 ```bash
-base=https://github.com/salione898909/syssim/releases/download/v1.6.1
-curl -fsSL "$base/install.sh" | SYSSIM_VERSION=v1.6.1 bash
+base=https://github.com/salione898909/syssim/releases/download/v2.2.0
+curl -fsSL "$base/install.sh" | SYSSIM_VERSION=v2.2.0 bash
 export PATH="$HOME/.local/bin:$PATH"
 # Homebrew alternative with the release-generated formula
 curl -fsSLO "$base/syssim.rb"
@@ -18,8 +26,8 @@ brew install --formula ./syssim.rb
 ```
 
 ```powershell
-$env:SYSSIM_VERSION = 'v1.6.1'
-irm https://github.com/salione898909/syssim/releases/download/v1.6.1/install.ps1 | iex
+$env:SYSSIM_VERSION = 'v2.2.0'
+irm https://github.com/salione898909/syssim/releases/download/v2.2.0/install.ps1 | iex
 ```
 
 ```sh
@@ -39,12 +47,25 @@ syssim tui stack.infra --profile traffic.prof outage.op
 | [#2 Random, v1.5.1](https://github.com/salione898909/syssim/issues/2) | **FAIL** | 54.51% vs 58.915% | -4.405 pp | 48.191 vs 32.679 ms | +15.512 ms |
 | [#3 Kutt attempt 1](https://github.com/salione898909/syssim/issues/3) | **CRASHED** before outage traffic, Git index.lock | — | — | — | — |
 | [#4 Go C, v1.6.0](https://github.com/salione898909/syssim/issues/4) | **FAIL** | 53.61% vs 14.86% | +38.750 pp | 47.263 vs 17.959 ms | +29.304 ms |
+| [#5 Kutt, v1.6.1](https://github.com/salione898909/syssim/issues/5) | **CRASHED** during outage, no HTTP successes | — | — | — | — |
 
 See the [evidence and retrospective analyses](docs/ACCURACY_REPORT.md) and [witness procedure](docs/WITNESS_16.md). The historical trials changed several inputs. Their difference cannot establish a causal effect of queue discipline.
 
-In #2 the error gate passed and the success tail failed. In #4 all three pool connections shared one SQL execution lane. Version 1.6.1 lets concurrent backends use storage-host cores. A retrospective replay predicts zero outage errors, missing the observed 14.86%. The original failure stands. Fresh Kutt and Go D trials are pending.
+In #2 the error gate passed and the success tail failed. In #4 all three pool connections shared one SQL execution lane. Version 1.6.1 lets concurrent backends use storage-host cores. A retrospective replay predicts zero outage errors, missing the observed 14.86%. The original failure stands. The v2.2.0 Kutt and Go targets are staged only.
 
 **Bring an independent incident.** Read [protocol v1.1](docs/EXTERNAL_SCORING_PROTOCOL.md) and the [external ledger](docs/EXTERNAL_TRIALS_LEDGER.md). Share only consented, sanitized inputs. The scorer requires a qualifying latency comparison for PASS.
+
+## Try v2.2.0 locally
+
+Run the following from the source tree with the candidate binary on your PATH.
+
+~~~bash
+syssim run examples/async_checkout/cluster.infra --profile examples/async_checkout/app.prof examples/async_checkout/outage.op
+syssim import --from-compose compose.yaml --scaffold --out model
+syssim run model/cluster.infra --profile model/app.prof model/outage.op
+~~~
+
+See [production settings and measurement limits](docs/CLI_REFERENCE.md#production-controls) for fail-closed cache behavior, circuit breakers, admission control, queue lag, telemetry and PR reports.
 
 ## Model your service
 
@@ -60,6 +81,6 @@ For CI, copy [the workflow](.github/workflows/syssim-pr-gate.example.yml). Check
 | Acquire and request deadlines, wasted slot time, optional discard cost | Garbage collection and hypervisor scheduling |
 | Retry budgets, overload and recovery | Cold-cache warmup curves and driver-specific reconnect loops |
 
-The source archive includes offline Studio, the VS Code extension, earlier evidence and verification scripts. Run `python3 verify_v161.py` with the prerequisites in the [CI workflow](.github/workflows/ci.yml).
+The source archive includes offline Studio, the VS Code extension, earlier evidence and verification scripts. Run `python3 verify_v220.py` with the prerequisites in the [CI workflow](.github/workflows/ci.yml).
 
 See the [CLI and modeling reference](docs/CLI_REFERENCE.md) for additional examples, terminal controls, the language server and simulation assumptions.

@@ -1,0 +1,4 @@
+scenario media { duration: 5s workload /asset constant 100rps
+ chaos at 1s delay data 5ms for 1s
+ assert p99 < 25ms assert error_rate < 1%
+}

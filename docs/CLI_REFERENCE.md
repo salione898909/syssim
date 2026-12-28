@@ -285,3 +285,63 @@ Set image to a published application image implementing your routes. The default
 
 Postgres uses distinct primary and replica workloads. The primary initializes replication access on a fresh data directory. Replicas wait for the primary and run pg_basebackup with standby configuration. Use one primary for this streaming replication design. Multiple independent primaries do not provide coordinated multi-writer replication or failover. Set POSTGRES_PASSWORD for Compose. Its fallback is for local tests only. Kubernetes requires a Secret named postgres with a password key for a single cluster. Multiple clusters prefix this name with the normalized node name.
 
+
+## Production controls
+
+### Cache outage policy
+
+Set `outage_mode: fail_closed` on a redis or cache node when the caller requires a successful cache call. The default `fail_open` permits on_miss fallback after offline_latency. Fail-closed attempts finish in error after the shorter of offline_latency and the remaining request deadline. With no configured wait they use the remaining deadline or one second for a request without a deadline. Explicit retries are separate attempts. Compose and Kubernetes carry REDIS_OUTAGE_MODE. Terraform carries syssim_outage_mode as a label or tag. These annotations preserve simulation intent and cannot configure a client library by themselves.
+
+### Admission and circuits
+
+~~~text
+node api service on app {
+  workers_per_replica: 64
+  timeout: 50ms
+  max_inflight: 32
+  circuit_breaker {
+    failure_threshold: 50%
+    window: 5s
+    min_requests: 20
+    open_duration: 10s
+    half_open_probes: 3
+  }
+}
+~~~
+
+Service and gateway nodes support a node-wide max_inflight limit across replicas. Rejected requests count toward shed and HTTP 503. The older max_in_flight field controls per-replica worker queuing separately. A circuit counts completed attempts in a rolling simulation-time window. It rejects downstream work while open, admits a bounded group of probes, reopens on the first failure and closes after all succeed. Late completions from a previous generation cannot close it. The circuit_open_rejects counter separates these responses from load shedding. New zero counters may be omitted for compatibility.
+
+### Async queue model
+
+Run examples/async_checkout. The async link enqueues work without delaying the HTTP caller. A partition is a serial consumer. The queue depth includes outstanding messages through acknowledgement. The model estimates dedicated consumer writes from the outgoing PostgreSQL link, its injected delay and the serial query rate. It does not contend for the synchronous pool. max_consumer_lag measures time from enqueue to start of processing, expiration or simulation end. A full queue or expired message adds a DLQ entry. Change partitions from 2 to 4 and tighten the DLQ assertion to zero to compare.
+
+~~~text
+assert max_queue_depth <= 128
+assert max_consumer_lag <= 100ms
+assert dlq_count == 0
+~~~
+
+### Import and telemetry
+
+~~~bash
+syssim import --from-k8s workloads.yaml --scaffold --out model
+syssim ingest --infra model/cluster.infra --from-otel traces.json --out-prof observed.prof --out-op observed.op
+syssim ingest --infra model/cluster.infra --from-prom scrape.prom --out-prof histogram.prof --out-op histogram.op
+syssim diff base.infra head.infra --profile model/app.prof model/outage.op --md report.md --html report.html
+~~~
+
+The scaffold infers dependencies, maps MySQL to the SQL model, and rounds fractional CPU limits up. Check inferred routes and pool settings for each service. Use positive millisecond REDIS_TIMEOUT values. A disabled cache is bypassed in the generated route.
+
+INGESTED_TELEMETRY profiles use the median as cpu_cost. Profile comments retain p50, p95, p99, fan-out and cache inference. OTLP exclusive span time subtracts overlapping child intervals and may include non-CPU waits. Redis calls without an observed SQL child suggest hits. Check for incomplete traces. Prometheus classic histograms use cumulative buckets and linear interpolation. The last finite bound caps overflow. Prefer CPU histograms to duration proxies. Include cache_hits_total, cache_misses_total and backend_calls_total for aggregate estimates. Use counters with the same scope. A single snapshot cannot establish arrival rate, so the generated scenario uses 1 RPS until workload data is supplied.
+
+### Calibration
+
+blind-test sends an unrecorded 20 RPS warmup for one second before live low-load cohorts. An empty healthy cohort stops calibration. An outage with attempts and zero successes records 10,000 error basis points and CENSORED success percentiles. See the frozen scoring spec for pass eligibility. docker-audit accepts --low-rps 40,80,120. The public procedure is in WITNESS_16.md.
+
+## Version 1.8
+
+See [worked examples and limits](SCALE_18.md) for run, diff, tui and optimize. Use [syssim mcp](MCP_SERVER.md) for the seven local agent tools.
+
+## Version 2.0
+
+See the [platform guide](PLATFORM_20.md) for replay and report, P010, split inference, write durability and transfer billing.

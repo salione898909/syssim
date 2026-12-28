@@ -1,0 +1,71 @@
+name: SysSim Terraform plan gate
+description: Compare Terraform states, post a sticky review and upload SARIF on Linux.
+inputs:
+  plan:
+    description: Terraform show -json file
+    default: plan.json
+  scenario:
+    description: Optional local workload
+    default: ''
+  token:
+    description: GitHub token with pull request and security event write permissions
+    default: ${{ github.token }}
+  comment:
+    description: Post a pull request comment
+    default: 'true'
+  upload:
+    description: Upload SARIF
+    default: 'true'
+  p99:
+    description: Allowed regression percent
+    default: '15'
+  cost:
+    description: Allowed USD increase
+    default: '500'
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        PLAN: ${{ inputs.plan }}
+        SCENARIO: ${{ inputs.scenario }}
+        COST: ${{ inputs.cost }}
+        P99: ${{ inputs.p99 }}
+      run: |
+        set -euo pipefail
+        SYSSIM_VERSION=v2.2.0 bash "$GITHUB_ACTION_PATH/install.sh"
+        extra=()
+        if [[ -n "$SCENARIO" ]]; then extra+=(--scenario "$SCENARIO"); fi
+        out=$(mktemp -d "$RUNNER_TEMP/syssim.XXXXXXXX")
+        echo "SYSSIM_OUT=$out" >> "$GITHUB_ENV"
+        rc=0
+        "$HOME/.local/bin/syssim" plan-gate --plan "$PLAN" "${extra[@]}" \
+          --fail-on-p99-regression-pct "$P99" --fail-on-monthly-cost-delta-usd "$COST" \
+          --sarif "$out/report.sarif" --pr-comment "$out/review.md" --junit "$out/report.xml" --json "$out/gate.json" || rc=$?
+        [[ $rc == 0 || $rc == 2 ]] || exit "$rc"
+        echo "SYSSIM_STATUS=$rc" >> "$GITHUB_ENV"
+        cat "$out/review.md" >> "$GITHUB_STEP_SUMMARY"
+    - shell: bash
+      if: inputs.comment == 'true' && github.event_name == 'pull_request'
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        PR: ${{ github.event.pull_request.number }}
+      run: |
+        set -euo pipefail
+        endpoint="repos/$GITHUB_REPOSITORY/issues"
+        id=$(gh api --paginate "$endpoint/$PR/comments" --jq '.[] | select(.user.login=="github-actions[bot]" and (.body|startswith("<!-- syssim-plan-gate -->"))) | .id' | sed -n '1p')
+        if [[ -n "$id" ]]; then
+          gh api -X PATCH "$endpoint/comments/$id" -F "body=@$SYSSIM_OUT/review.md" --silent
+        else
+          gh api -X POST "$endpoint/$PR/comments" -F "body=@$SYSSIM_OUT/review.md" --silent
+        fi
+    - shell: bash
+      if: inputs.upload == 'true'
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+      run: |
+        set -euo pipefail
+        gzip -c "$SYSSIM_OUT/report.sarif" | base64 -w0 > "$SYSSIM_OUT/data"
+        gh api -X POST "repos/$GITHUB_REPOSITORY/code-scanning/sarifs" -f commit_sha="$GITHUB_SHA" -f ref="$GITHUB_REF" -F "sarif=@$SYSSIM_OUT/data" --silent
+    - shell: bash
+      run: exit "$SYSSIM_STATUS"

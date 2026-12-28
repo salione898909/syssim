@@ -1,1 +1,0 @@
-profile stress { endpoint /items { cpu_cost: 300us ram_alloc: 1MB } }

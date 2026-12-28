@@ -111,3 +111,43 @@ fn embedded() {
     assert_eq!(suggest("kafak"), "kafka");
     assert!(register("[]").is_err())
 }
+
+/// Dense tensor peaks, decimal bandwidth and an illustrative USD/hour snapshot.
+#[derive(Debug, Clone, Copy, serde::Serialize)]
+pub struct Gpu {
+    pub id: &'static str,
+    pub memory_gb: u64,
+    pub bandwidth_gbs: u64,
+    pub fp16_tflops: f64,
+    pub fp8_tflops: Option<f64>,
+    pub usd_hour: f64,
+}
+pub const GPUS: [Gpu; 3] = [
+    Gpu {
+        id: "nvidia_h100_sxm",
+        memory_gb: 80,
+        bandwidth_gbs: 3350,
+        fp16_tflops: 989.5,
+        fp8_tflops: Some(1979.),
+        usd_hour: 4.39,
+    },
+    Gpu {
+        id: "nvidia_a100_80gb",
+        memory_gb: 80,
+        bandwidth_gbs: 2000,
+        fp16_tflops: 312.,
+        fp8_tflops: None,
+        usd_hour: 2.19,
+    },
+    Gpu {
+        id: "nvidia_l40s",
+        memory_gb: 48,
+        bandwidth_gbs: 864,
+        fp16_tflops: 362.05,
+        fp8_tflops: Some(733.),
+        usd_hour: 1.09,
+    },
+];
+pub fn gpu(id: &str) -> Option<Gpu> {
+    GPUS.into_iter().find(|g| g.id == id)
+}

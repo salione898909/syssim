@@ -1,0 +1,7 @@
+cluster budget {
+ host fleet { cpu_cores: 8 ram: 16GB }
+ node api service on fleet { replicas: 8 workers_per_replica: 2 timeout: 100ms }
+ node store postgres on fleet { pool_max: 8 max_iops: 200 }
+ link sql api -> store { latency: 200us }
+ route /buy { api -> store }
+}

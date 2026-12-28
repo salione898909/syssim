@@ -1,0 +1,1 @@
+scenario burst { duration: 210s workload /orders constant 100rps workload /orders window 30s..150s constant 400rps assert p99 <= 80ms }

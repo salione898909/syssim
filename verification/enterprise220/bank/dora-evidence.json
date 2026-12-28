@@ -1,0 +1,189 @@
+{
+  "CLOSED_LOOP_VERIFIED": true,
+  "created_utc": "2026-12-28T10:00:33Z",
+  "kind": "simulation",
+  "models": {
+    "baseline": "47f2b4e1d0d28a18195b9a2105d6761752c40b37698618579eb50e0780c5ccee",
+    "remediated": "30ee2b949b7213ac64d40fda98f22ac5b9e38d4168a9b0a928aa1bea7cd27ef4"
+  },
+  "policy": {
+    "baseline": [
+      "P013 api SPOT_WITHOUT_PDB_OR_FALLBACK. Set pdb_min_available: 80% on_demand_fallback: true"
+    ],
+    "introduced": [],
+    "remediated": [],
+    "resolved": [
+      "P013 api SPOT_WITHOUT_PDB_OR_FALLBACK. Set pdb_min_available: 80% on_demand_fallback: true"
+    ],
+    "rules": [
+      "P001",
+      "P002",
+      "P003",
+      "P004",
+      "P005",
+      "P006",
+      "P007",
+      "P008",
+      "P009",
+      "P010",
+      "P011",
+      "P012",
+      "P013"
+    ]
+  },
+  "targets": {
+    "max_error_bps": 10,
+    "rpo_target_writes": 0,
+    "rto_target_ms": 5000
+  },
+  "tests": [
+    {
+      "baseline": {
+        "error_bps": 0.0,
+        "errors": 0,
+        "gateway": null,
+        "monthly_usd": 581.82,
+        "p99_us": 1000,
+        "pass": true,
+        "recovered": true,
+        "requests": 4000,
+        "rpo_writes": 0,
+        "rto_ms": 0,
+        "spot": {
+          "spot_blackout_ms": 0,
+          "spot_effective_monthly_usd": 75.07,
+          "spot_evictions_simultaneous": 0,
+          "spot_fallback_activations": 0,
+          "spot_monthly_savings_usd": 175.18,
+          "spot_reclaims_total": 0
+        }
+      },
+      "duration_us": 200000000,
+      "faults": [],
+      "hypothesis": "interruption / control",
+      "remediated": {
+        "error_bps": 0.0,
+        "errors": 0,
+        "gateway": null,
+        "monthly_usd": 581.82,
+        "p99_us": 1000,
+        "pass": true,
+        "recovered": true,
+        "requests": 4000,
+        "rpo_writes": 0,
+        "rto_ms": 0,
+        "spot": {
+          "spot_blackout_ms": 0,
+          "spot_effective_monthly_usd": 75.07,
+          "spot_evictions_simultaneous": 0,
+          "spot_fallback_activations": 0,
+          "spot_monthly_savings_usd": 175.18,
+          "spot_reclaims_total": 0
+        }
+      },
+      "seed": 41
+    },
+    {
+      "baseline": {
+        "error_bps": 0.0,
+        "errors": 0,
+        "gateway": null,
+        "monthly_usd": 590.84,
+        "p99_us": 1000,
+        "pass": true,
+        "recovered": true,
+        "requests": 12000,
+        "rpo_writes": 0,
+        "rto_ms": 0,
+        "spot": {
+          "spot_blackout_ms": 0,
+          "spot_effective_monthly_usd": 75.07,
+          "spot_evictions_simultaneous": 0,
+          "spot_fallback_activations": 0,
+          "spot_monthly_savings_usd": 175.18,
+          "spot_reclaims_total": 0
+        }
+      },
+      "duration_us": 200000000,
+      "faults": [],
+      "hypothesis": "interruption / 3x surge",
+      "remediated": {
+        "error_bps": 0.0,
+        "errors": 0,
+        "gateway": null,
+        "monthly_usd": 590.84,
+        "p99_us": 1000,
+        "pass": true,
+        "recovered": true,
+        "requests": 12000,
+        "rpo_writes": 0,
+        "rto_ms": 0,
+        "spot": {
+          "spot_blackout_ms": 0,
+          "spot_effective_monthly_usd": 75.07,
+          "spot_evictions_simultaneous": 0,
+          "spot_fallback_activations": 0,
+          "spot_monthly_savings_usd": 175.18,
+          "spot_reclaims_total": 0
+        }
+      },
+      "seed": 41
+    },
+    {
+      "baseline": {
+        "error_bps": 2250.0,
+        "errors": 900,
+        "gateway": null,
+        "monthly_usd": 580.81,
+        "p99_us": 1000,
+        "pass": false,
+        "recovered": true,
+        "requests": 4000,
+        "rpo_writes": 0,
+        "rto_ms": 45001,
+        "spot": {
+          "spot_blackout_ms": 45000,
+          "spot_effective_monthly_usd": 75.07,
+          "spot_evictions_simultaneous": 10,
+          "spot_fallback_activations": 0,
+          "spot_monthly_savings_usd": 175.18,
+          "spot_reclaims_total": 10
+        }
+      },
+      "duration_us": 200000000,
+      "faults": [
+        {
+          "at": 10000000,
+          "count": null,
+          "end": 0,
+          "fault": "SpotReclaim",
+          "target": 0,
+          "value": 1000000
+        }
+      ],
+      "hypothesis": "interruption / declared fault",
+      "remediated": {
+        "error_bps": 0.0,
+        "errors": 0,
+        "gateway": null,
+        "monthly_usd": 686.93,
+        "p99_us": 1000,
+        "pass": true,
+        "recovered": true,
+        "requests": 4000,
+        "rpo_writes": 0,
+        "rto_ms": 0,
+        "spot": {
+          "spot_blackout_ms": 0,
+          "spot_effective_monthly_usd": 180.18,
+          "spot_evictions_simultaneous": 0,
+          "spot_fallback_activations": 1,
+          "spot_monthly_savings_usd": 70.07,
+          "spot_reclaims_total": 10
+        }
+      },
+      "seed": 41
+    }
+  ],
+  "version": "2.2.0"
+}

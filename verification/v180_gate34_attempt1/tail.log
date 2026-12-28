@@ -1,0 +1,45 @@
+ |                                                        | | ====================================................... | 
+ |                                                        | | Replica Lag      0.00 ms     peak    0.00 ms            | 
+ |                                                        | | ....................................................... | 
+ |                                                        | | ....................................................... | 
+ |                                                        | | Active Replicas    1.00        peak    1.00             | 
+ |                                                        | | ####################################################### | 
+ |                                                        | | ======================================================= | 
+ +--------------------------------------------------------+ +---------------------------------------------------------+ 
+ Summary: POLICY FAIL - 450 RPS across 1 region (p99 8.69 ms, $944.03/mo). Ctrl+P for actions.                          
+ + REPLAY ---------------------------------------------------- [t=00s] STEADY 450 rps | p99 8.69ms | 0 bps -----------+ 
+ | [ Play ]   0 / 3s   No active fault                                                                                | 
+ | |----------------------------------------------------------------------------------------------------------------- | 
+ +--------------------------------------------------------------------------------------------------------------------+ 
+ [ Help ] [ Preset ] [ Re-run ] [ Quit ] [ Open ] [ Save Report ] [ Actions ] Ready                                     
+ Ctrl+P actions | 1-7 tabs | Space play | Arrows scrub | ? Help | q Quit                                                
+
+Studio badge assertions ran in the inherited offline Chromium tests.
+Gate 34 | Fresh loopback process, precommit, holdouts and recovery
+$ cargo build --locked --release -p syssim-live --bin ref_server
+   Compiling syssim-catalog v1.8.0 (/workspace/scratch/13f08c795a84/v18/syssim/crates/syssim-catalog)
+   Compiling syssim-cal v1.8.0 (/workspace/scratch/13f08c795a84/v18/syssim/crates/syssim-cal)
+   Compiling syssim-ir v1.8.0 (/workspace/scratch/13f08c795a84/v18/syssim/crates/syssim-ir)
+   Compiling syssim-cost v1.8.0 (/workspace/scratch/13f08c795a84/v18/syssim/crates/syssim-cost)
+   Compiling syssim-lang v1.8.0 (/workspace/scratch/13f08c795a84/v18/syssim/crates/syssim-lang)
+   Compiling syssim-core v1.8.0 (/workspace/scratch/13f08c795a84/v18/syssim/crates/syssim-core)
+   Compiling syssim-live v1.8.0 (/workspace/scratch/13f08c795a84/v18/syssim/crates/syssim-live)
+    Finished `release` profile [optimized] target(s) in 25.75s
+
+$ target/release/syssim blind-test --scoring-profile v13-audit benchmarks/blind_test_stack/legacy.infra --profile benchmarks/blind_test_stack/stack.prof benchmarks/blind_test_stack/blind.op --target-url http://127.0.0.1:40105/api/order --low-rps 80,120,160 --high-rps 480 --max-rps 900 --fault-trigger-url http://127.0.0.1:40105/admin/kill-cache --fault-restore-url http://127.0.0.1:40105/admin/restore-cache --lock-out verification/blind_prediction.lock.json --calibrated-prof verification/blind_calibrated.prof --json verification/blind_test_report.json --md verification/blind_test_report.md
+1/4 Low-load calibration only
+low-load probe already violates SLA. Reduce --low-rps
+
+Traceback (most recent call last):
+  File "/workspace/scratch/13f08c795a84/v18/syssim/../resume3", line 9, in <module>
+    regress(tmp)
+  File "/workspace/scratch/13f08c795a84/v18/syssim/verify_v13.py", line 38, in regress
+    previous.blind()
+  File "/workspace/scratch/13f08c795a84/v18/syssim/verify_v11.py", line 44, in blind
+    g.cli(*args)
+  File "/workspace/scratch/13f08c795a84/v18/syssim/verify_v04.py", line 48, in cli
+    return run(sim, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/13f08c795a84/v18/syssim/verify_v04.py", line 42, in run
+    raise RuntimeError(f'{cmd[0]} returned {proc.returncode}, expected {want}')
+RuntimeError: target/release/syssim returned 2, expected 0

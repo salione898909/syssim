@@ -1,4 +1,4 @@
-"""Run the 74 inherited gates and four v1.6.1 checks without publishing anything."""
+"""Run the 74 inherited gates and four v2.2.0 checks without publishing anything."""
 from pathlib import Path
 import hashlib
 import json
@@ -12,8 +12,8 @@ from verify_v16 import g, v, regress, complete, launch
 from scripts.audit151 import check
 from scripts.replay161 import replay
 
-FROZEN = ['docker-evidence','docker-v151-b','docker-v160-c','third-party-bench/evidence']
-DIST = Path('dist/syssim-v1.6.1')
+FROZEN = ['docker-evidence','docker-v151-b','docker-v160-c','third-party-bench/evidence','third-party-bench/evidence-v161']
+DIST = Path('dist/syssim-v2.2.0')
 
 
 def checkout(tmp):
@@ -63,8 +63,8 @@ def additions(tmp):
             p=subprocess.run([*cmd,'kutt',phase],cwd=dst,capture_output=True,timeout=20)
             assert p.returncode!=0 and b'index.lock' in p.stderr and lock.read_bytes()==b'stale-lock-fixture',p
             g.say(cmd[0],phase,'blocked before publishing, lock intact')
-    dest=g.root.parent/'syssim-v1.6.1.zip'
-    g.package(dest,'v1.6.1 candidate | all local gates executed, hosted jobs and new trials pending',15)
+    dest=tmp/'inherited.zip'
+    g.package(dest,'v2.2.0 candidate | all local gates executed, hosted jobs and new trials pending',15)
     with ZipFile(dest) as z:
         for folder in FROZEN:
             for path in Path(folder).rglob('*'):

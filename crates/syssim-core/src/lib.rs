@@ -1,10 +1,106 @@
+mod forecast;
+pub use forecast::{forecast, Forecast};
 fn zero(v: &u64) -> bool {
     *v == 0
+}
+mod agent;
+pub use agent::Economics;
+mod gateway;
+mod spot;
+pub use gateway::GatewayMetrics;
+pub use spot::SpotMetrics;
+const GATEWAY_RETRY: u8 = 18;
+mod scale;
+const PRIMARY: u8 = 17;
+#[derive(Default)]
+struct Standby {
+    blackout_until: u64,
+    fresh: u32,
+    unapplied: VecDeque<(u64, u64)>,
+    replay: u64,
+    epoch: u64,
+}
+impl Standby {
+    fn drain(&mut self, t: u64) {
+        while self.unapplied.front().is_some_and(|v| v.0 <= t) {
+            self.unapplied.pop_front();
+        }
+    }
+    fn apply(&mut self, t: u64, writes: u64, d: &Durability) -> u64 {
+        let at = self
+            .replay
+            .max(t.saturating_add(d.delay_us))
+            .saturating_add(transfer(writes, d.replay_iops as u64));
+        self.replay = at;
+        at
+    }
+}
+#[derive(Debug, Clone, serde::Deserialize)]
+pub struct Arrival {
+    pub timestamp_us: u64,
+    pub endpoint: String,
+    pub prompt_tokens: Option<u32>,
+    pub output_tokens: Option<u32>,
+    pub tenant_id: Option<u32>,
+    pub response_bytes: Option<u64>,
+}
+pub fn replay(ir: &SysSimIr, arrivals: &[Arrival]) -> Result<Report, String> {
+    replay_observed(ir, arrivals, 42, |_| {})
+}
+pub fn replay_observed(
+    ir: &SysSimIr,
+    arrivals: &[Arrival],
+    seed: u64,
+    observe: impl FnMut(Observation),
+) -> Result<Report, String> {
+    if arrivals.is_empty() || arrivals.len() > 1_000_000 {
+        return Err("expected 1..1000000 arrivals".into());
+    }
+    let start = arrivals[0].timestamp_us;
+    let span = arrivals.last().unwrap().timestamp_us.saturating_sub(start);
+    if span > 86_400 * SEC
+        || arrivals
+            .windows(2)
+            .any(|x| x[0].timestamp_us > x[1].timestamp_us)
+    {
+        return Err("invalid trace interval or order".into());
+    }
+    let mut s = ScenarioIr {
+        duration_us: (span + 1).max(SEC),
+        seed,
+        ..Default::default()
+    };
+    for e in &ir.endpoints {
+        s.workloads.push(WorkloadIr {
+            target: e.id,
+            ..Default::default()
+        })
+    }
+    for a in arrivals {
+        if matches!(a.prompt_tokens, Some(0 | 10_000_001..))
+            || matches!(a.output_tokens, Some(0 | 1_000_001..))
+            || a.response_bytes.is_some_and(|b| b > 1 << 50)
+            || !ir.endpoints.iter().any(|e| e.path == a.endpoint)
+        {
+            return Err("invalid trace fields or endpoint".into());
+        }
+    }
+    simulate::<true>(
+        ir,
+        &s,
+        s.seed,
+        DEFAULT_MAX_INFLIGHT,
+        DbExecution::Parallel,
+        observe,
+        arrivals,
+    )
 }
 pub mod storm;
 use hdrhistogram::Histogram;
 use rand_core::{RngCore, SeedableRng};
 use rand_pcg::Pcg64;
+pub use scale::Metrics;
+use scale::*;
 use serde::Serialize;
 use std::{
     cmp::Reverse,
@@ -122,6 +218,14 @@ pub struct Memory {
 }
 #[derive(Default, Serialize, Debug)]
 pub struct Report {
+    #[serde(flatten)]
+    pub scale: Option<Metrics>,
+    #[serde(flatten)]
+    pub agent: Option<Economics>,
+    #[serde(flatten)]
+    pub gateway: Option<GatewayMetrics>,
+    #[serde(flatten)]
+    pub spot: Option<SpotMetrics>,
     pub cost: syssim_cost::Cost,
     pub timeseries: Vec<Bucket>,
     pub async_accepted: u64,
@@ -147,6 +251,16 @@ pub struct Report {
     pub retries: u64,
     #[serde(skip_serializing_if = "zero")]
     pub retries_suppressed_by_budget: u64,
+    #[serde(skip_serializing_if = "zero")]
+    pub circuit_open_rejects: u64,
+    #[serde(skip_serializing_if = "zero")]
+    pub max_queue_depth: u64,
+    #[serde(skip_serializing_if = "zero")]
+    pub max_consumer_lag_us: u64,
+    #[serde(skip_serializing_if = "zero")]
+    pub dlq_count: u64,
+    #[serde(skip_serializing_if = "zero")]
+    pub cache_offline_errors: u64,
     pub shed: u64,
     pub http_429: u64,
     pub http_503: u64,
@@ -161,6 +275,59 @@ pub struct Report {
     pub bottleneck: String,
     pub assertions: Vec<(String, u64, bool)>,
     pub pass: bool,
+}
+#[derive(Default)]
+struct Circuit {
+    outcomes: VecDeque<(u64, bool)>,
+    errors: u64,
+    generation: u64,
+    retry_at: Option<u64>,
+    sent: u32,
+    passed: u32,
+    active: u32,
+}
+impl Circuit {
+    fn admit(&mut self, t: u64, b: &BreakerIr) -> bool {
+        if let Some(at) = self.retry_at {
+            if t < at || self.sent >= b.half_open_probes {
+                return false;
+            }
+            self.sent += 1;
+        }
+        true
+    }
+    fn finish(&mut self, b: &BreakerIr, generation: u64, t: u64, failed: bool) {
+        if generation != self.generation {
+            return;
+        }
+        if self.retry_at.is_some() {
+            if !failed {
+                self.passed += 1;
+                if self.passed < b.half_open_probes {
+                    return;
+                }
+            }
+        } else {
+            while self.outcomes.front().is_some_and(|x| t - x.0 >= b.window) {
+                self.errors -= self.outcomes.pop_front().unwrap().1 as u64;
+            }
+            self.outcomes.push_back((t, failed));
+            self.errors += failed as u64;
+            let count = self.outcomes.len() as u64;
+            if count < b.min_requests as u64
+                || self.errors * 10000 < count * b.failure_threshold as u64
+            {
+                return;
+            }
+        }
+        self.retry_at =
+            (self.retry_at.is_none() || failed).then(|| t.saturating_add(b.open_duration));
+        self.generation += 1;
+        self.sent = 0;
+        self.passed = 0;
+        self.errors = 0;
+        self.outcomes.clear();
+    }
 }
 #[derive(Default)]
 struct Node {
@@ -224,6 +391,9 @@ impl Request {
     }
 }
 fn fraction(n: u64, x: u64, d: u64) -> u64 {
+    if x == d && d != 0 {
+        return n;
+    }
     if let Some(product) = n.checked_mul(x) {
         return product / d;
     }
@@ -558,7 +728,47 @@ pub fn run_with_db_execution(
     seed: u64,
     limit: usize,
     execution: DbExecution,
+    observe: impl FnMut(Observation),
+) -> Result<Report, String> {
+    if ir.nodes.iter().any(|n| n.policy.agent.is_some()) {
+        let mut out = simulate::<true>(ir, s, seed, limit, execution, observe, &[])?;
+        if !s.chaos_events.is_empty() {
+            let mut healthy = s.clone();
+            healthy.chaos_events.clear();
+            let base = simulate::<true>(ir, &healthy, seed, limit, execution, |_| {}, &[])?;
+            if let (Some(a), Some(b)) = (&mut out.agent, base.agent) {
+                a.runaway_cost_multiplier = (b.agent_avg_usd_per_task > 0.)
+                    .then(|| a.agent_avg_usd_per_task / b.agent_avg_usd_per_task);
+            }
+        }
+        return Ok(out);
+    }
+    let extended = ir.nodes.iter().any(|n| {
+        n.policy.llm_gateway.is_some()
+            || n.policy.spot_pool.is_some()
+            || n.policy.gpu.is_some()
+            || n.policy.hpa.is_some()
+            || n.policy.cells.is_some()
+            || n.policy.durability.is_some()
+            || !n.policy.writes.is_empty()
+            || !n.policy.billing.is_empty()
+    });
+    // Dispatch once so ordinary streams pay no per-event token or routing cost.
+    if extended {
+        simulate::<true>(ir, s, seed, limit, execution, observe, &[])
+    } else {
+        simulate::<false>(ir, s, seed, limit, execution, observe, &[])
+    }
+}
+
+fn simulate<const EXTENDED: bool>(
+    ir: &SysSimIr,
+    s: &ScenarioIr,
+    seed: u64,
+    limit: usize,
+    execution: DbExecution,
     mut observe: impl FnMut(Observation),
+    trace: &[Arrival],
 ) -> Result<Report, String> {
     macro_rules! emit {
         ($r:expr,$id:expr,$time:expr,$node:expr,$event:expr,$work:expr) => {
@@ -613,6 +823,17 @@ pub fn run_with_db_execution(
     if buckets > 1_000_000 || buckets.saturating_mul(width as u64) > 4_000_000 {
         return Err("E013 telemetry budget exceeded".into());
     }
+    let mut pools = spot::Plan::default();
+    let mut gateways = gateway::Gateways::default();
+    let has_spot = EXTENDED && ir.nodes.iter().any(|n| n.policy.spot_pool.is_some());
+    let has_gw = EXTENDED && ir.nodes.iter().any(|n| n.policy.llm_gateway.is_some());
+    let adjusted;
+    let s = if has_spot {
+        adjusted = pools.prepare(ir, s);
+        &adjusted
+    } else {
+        s
+    };
     let mut expanded;
     let s = if s
         .chaos_events
@@ -662,6 +883,24 @@ pub fn run_with_db_execution(
             _ => None,
         })
         .collect();
+    let mut dbs: Vec<Standby> = ir.nodes.iter().map(|_| Standby::default()).collect();
+    let mut traffic = vec![0u128; ir.links.len()];
+    let explicit = ir.nodes.iter().any(|n| !n.policy.billing.is_empty());
+    let mut per_slot = Vec::<usize>::new();
+    let mut pending = std::collections::BTreeMap::<u32, (u64, u64, bool)>::new();
+    let mut cursor = 0;
+    let mut batches: Vec<Batch> = ir.nodes.iter().map(|_| Batch::default()).collect();
+    let mut controllers: Vec<Controller> = ir.nodes.iter().map(|_| Controller::default()).collect();
+    let mut token_stats = TokensStats::default();
+    let mut done = Vec::new();
+    let mut metrics = Metrics::default();
+    let mut router = if EXTENDED {
+        ir.nodes
+            .iter()
+            .find_map(|n| n.policy.cells.as_ref().map(|c| Router::new(n.id, c, seed)))
+    } else {
+        None
+    };
     let mut usage = vec![(0u64, 0u64); ir.nodes.len()];
     let alternatives = ir
         .endpoints
@@ -670,6 +909,8 @@ pub fn run_with_db_execution(
     let initial = limit.min(1024);
     let mut egress = vec![0u64; ir.hosts.len()];
     let mut rng = Pcg64::seed_from_u64(seed);
+    let mut ledger = agent::Ledger::default();
+    let mut tasks = std::collections::BTreeMap::<u32, agent::Task>::new();
     let mut out = Report {
         seed,
         hosts: ir.hosts.iter().map(|_| Memory::default()).collect(),
@@ -747,10 +988,25 @@ pub fn run_with_db_execution(
     for h in 0..ir.hosts.len() {
         memory(ir, h, &mut out.hosts[h], &mut nodes, 0);
     }
+    for &(i, _) in &autos {
+        if let Some(h) = &ir.nodes[i].policy.hpa {
+            let ready = nodes[i].replicas;
+            controllers[i].cpu.resize(ready as usize, 0);
+            metrics.scale_timeline.push((0, i as u32, ready, 0));
+            metrics.peak_replicas = metrics.peak_replicas.max(ready);
+            let first = h.sync_period - h.metric_delay % h.sync_period;
+            if first < s.duration_us {
+                schedule!(first, i as u32, SAMPLE)
+            }
+        }
+    }
     if !autos.is_empty() && s.duration_us > SEC {
         schedule!(SEC, 0, TICK)
     }
     for c in &s.chaos_events {
+        if c.fault == Fault::Primary {
+            schedule!(c.at, c.target, PRIMARY)
+        }
         if c.fault == Fault::Kill {
             schedule!(c.at, c.target, RESIZE);
             if c.end <= s.duration_us {
@@ -769,9 +1025,19 @@ pub fn run_with_db_execution(
     let mut interval = Histogram::<u64>::new_with_bounds(1, 1 << 56, 3).unwrap();
     let mut errors = 0u64;
     let mut carry = vec![0; s.workloads.len()];
-    for i in 0..s.workloads.len() {
-        schedule!(s.workloads[i].start_us, i as u32, ARRIVE)
+    if EXTENDED && !trace.is_empty() {
+        schedule!(0, 0, ARRIVE)
+    } else {
+        for i in 0..s.workloads.len() {
+            schedule!(s.workloads[i].start_us, i as u32, ARRIVE)
+        }
     }
+    let policies = ir
+        .nodes
+        .iter()
+        .any(|n| n.policy.max_inflight > 0 || n.policy.breaker.is_some());
+    let mut circuits: Vec<Circuit> = ir.nodes.iter().map(|_| Circuit::default()).collect();
+    let mut admissions = std::collections::BTreeMap::<u32, Vec<(usize, u64)>>::new();
     let mut arena = Vec::<Request>::with_capacity(initial);
     let mut free = Vec::with_capacity(initial);
     let mut hist = Histogram::<u64>::new_with_bounds(1, 1 << 56, 3).unwrap();
@@ -799,6 +1065,9 @@ pub fn run_with_db_execution(
         seq: ticket,
     }) = queue.pop()
     {
+        if EXTENDED && action == TIMEOUT && arena[id as usize].waiting != Some(ticket) {
+            continue;
+        }
         // A slot may be reused before an old pool deadline fires.
         if action == EXPIRE && arena[id as usize].waiting != Some(ticket) {
             continue;
@@ -833,8 +1102,84 @@ pub fn run_with_db_execution(
                 .extend(enabled.iter().map(|&j| s.chaos_events[j].clone()));
             next_edge = edges.peek().map_or(u64::MAX, |e| e.0);
         }
+        if EXTENDED && action == PRIMARY {
+            let i = id as usize;
+            let d = ir.nodes[i]
+                .policy
+                .durability
+                .as_ref()
+                .ok_or("missing durability")?;
+            let db = &mut dbs[i];
+            db.drain(t);
+            metrics.rpo_lost_writes += db.unapplied.drain(..).map(|x| x.1).sum::<u64>();
+            db.replay = t;
+            db.epoch += 1;
+            db.blackout_until = t + d.election_ms as u64 * 1000;
+            metrics.failover_blackout_ms += d.election_ms as u64;
+            if let PostgresCluster { pool_max, .. } = ir.nodes[i].kind {
+                db.fresh = pool_max;
+            }
+            continue;
+        }
+        if EXTENDED && action == GPU {
+            let idx = id as usize;
+            let gpu = ir.nodes[idx].policy.gpu.as_ref().unwrap();
+            if let Some(at) =
+                batches[idx].tick(gpu, t, &mut metrics, &mut token_stats, &mut done)?
+            {
+                schedule!(at, id, GPU)
+            }
+            for slot in done.drain(..) {
+                arena[slot as usize].waiting = None;
+                schedule!(t, slot, SEND)
+            }
+            continue;
+        }
+        if EXTENDED && action == TIMEOUT {
+            let r = &mut arena[id as usize];
+            r.waiting = None;
+            let i = ir.endpoints[r.ep as usize].steps[r.pos].node as usize;
+            if batches[i].expire(id) {
+                metrics.kv_cache_oom_rejects += 1
+            }
+            action = FAIL;
+        }
+        if EXTENDED && matches!(action, SAMPLE | RECONCILE | READY) {
+            let i = id as usize;
+            let c = &mut controllers[i];
+            let spec = &ir.nodes[i];
+            let h = spec.policy.hpa.as_ref().unwrap();
+            if action == SAMPLE {
+                c.sample();
+                let at = t.saturating_add(h.metric_delay);
+                if at < s.duration_us {
+                    schedule!(at, id, RECONCILE)
+                }
+                let next = t.saturating_add(h.sync_period);
+                if next < s.duration_us {
+                    schedule!(next, id, SAMPLE)
+                }
+            } else {
+                if let Some(at) = c.update(
+                    t,
+                    spec,
+                    &mut nodes[i].replicas,
+                    &mut metrics,
+                    action == RECONCILE,
+                ) {
+                    if at < s.duration_us {
+                        schedule!(at, id, READY)
+                    }
+                }
+                resize(ir, &active, i, t, &mut nodes, &mut out);
+            }
+            continue;
+        }
         if action == TICK {
             for &(j, cfg) in &autos {
+                if ir.nodes[j].policy.hpa.is_some() {
+                    continue;
+                }
                 let n = &mut nodes[j];
                 let before = n.replicas;
                 let load = out
@@ -893,17 +1238,54 @@ pub fn run_with_db_execution(
                 ..
             } = ir.nodes[id as usize].kind
             {
+                let ttl = ir.nodes[id as usize].policy.message_ttl;
                 if n.busy.len() >= max_depth as usize || live(&active, t, id, 1) == 0 {
+                    add!(out.dlq_count, 1);
                     add!(out.async_dropped, 1)
                 } else {
                     let lane = n.lanes.iter_mut().min().unwrap();
-                    *lane = (*lane).max(t).saturating_add(ack_latency_us);
-                    n.busy.push(Reverse(*lane));
+                    let lag = lane.saturating_sub(t);
+                    let age = lag.min(s.duration_us.saturating_sub(t));
+                    let expired = ttl > 0 && lag >= ttl && age >= ttl;
+                    out.max_consumer_lag_us =
+                        out.max_consumer_lag_us.max(if expired { ttl } else { age });
+                    if expired {
+                        add!(out.dlq_count, 1);
+                        add!(out.async_dropped, 1);
+                        n.busy.push(Reverse(t.saturating_add(ttl)));
+                    } else {
+                        let start = (*lane).max(t);
+                        // A queue-to-DB link models a dedicated consumer's synchronous write.
+                        let work = ir
+                            .links
+                            .iter()
+                            .filter(|l| l.from == id)
+                            .filter_map(|l| {
+                                if let PostgresCluster { max_iops, .. } =
+                                    ir.nodes[l.to as usize].kind
+                                {
+                                    Some(
+                                        SEC.div_ceil(max_iops.max(1) as u64)
+                                            .saturating_add(l.base_latency_us)
+                                            .saturating_add(
+                                                effect(&active, start, Fault::Delay, l.id)
+                                                    .unwrap_or(0),
+                                            ),
+                                    )
+                                } else {
+                                    None
+                                }
+                            })
+                            .fold(ack_latency_us, u64::saturating_add);
+                        *lane = start.saturating_add(work);
+                        n.busy.push(Reverse(*lane));
+                        add!(out.async_accepted, 1);
+                    }
+                    out.max_queue_depth = out.max_queue_depth.max(n.busy.len() as u64);
                     bucket.node_load_pct[id as usize] = bucket.node_load_pct[id as usize]
                         .max(fraction(n.busy.len() as u64, 100, max_depth as u64));
                     bucket.consumer_lag[id as usize] =
                         bucket.consumer_lag[id as usize].max(n.busy.len() as u64);
-                    add!(out.async_accepted, 1)
                 }
             }
             continue;
@@ -974,15 +1356,51 @@ pub fn run_with_db_execution(
             id = slot;
             action = VISIT;
         }
-        if action == ARRIVE {
+        if action == ARRIVE || (EXTENDED && action == NOISE) {
             add!(bucket.rps, 1);
-            let w = &s.workloads[id as usize];
+            let row = if EXTENDED { trace.get(cursor) } else { None };
+            let w = if let Some(a) = row {
+                &s.workloads[ir
+                    .endpoints
+                    .iter()
+                    .position(|e| e.path == a.endpoint)
+                    .ok_or("unknown endpoint")?]
+            } else {
+                &s.workloads[(id & 4095) as usize]
+            };
             let end = if w.end_us == 0 {
                 s.duration_us
             } else {
                 w.end_us
             };
-            let a = next(w, t, end, &mut carry[id as usize], &mut rng);
+            let mut tenant = 0;
+            if let Some(c) = router.as_mut() {
+                if action == NOISE {
+                    tenant = id >> 12;
+                } else {
+                    tenant = row
+                        .and_then(|a| a.tenant_id)
+                        .unwrap_or(c.next % c.cfg.tenants);
+                    if tenant >= c.cfg.tenants {
+                        return Err("tenant outside cell pool".into());
+                    }
+                    c.next += 1;
+                    for fault in active
+                        .chaos_events
+                        .iter()
+                        .filter(|x| x.fault == Fault::Noisy && x.count == Some(tenant))
+                    {
+                        for _ in 1..fault.value {
+                            schedule!(t, id | (tenant << 12), NOISE)
+                        }
+                    }
+                }
+            }
+            let a = if EXTENDED && (action == NOISE || row.is_some()) {
+                end
+            } else {
+                next(w, t, end, &mut carry[id as usize], &mut rng)
+            };
             if a < end {
                 schedule!(a, id, ARRIVE)
             }
@@ -995,6 +1413,17 @@ pub fn run_with_db_execution(
                 arena.push(Request::default());
                 arena.len() as u32 - 1
             };
+            if let Some(c) = router.as_mut() {
+                c.owners.insert(id, tenant);
+            }
+            if EXTENDED && row.is_some() {
+                per_slot.resize(per_slot.len().max(id as usize + 1), 0);
+                per_slot[id as usize] = cursor;
+                cursor += 1;
+                if let Some(a) = trace.get(cursor) {
+                    schedule!(a.timestamp_us - trace[0].timestamp_us, 0, ARRIVE)
+                }
+            }
             arena[id as usize] = Request {
                 start: t,
                 deadline: u64::MAX,
@@ -1006,6 +1435,24 @@ pub fn run_with_db_execution(
         }
         let r = &mut arena[id as usize];
         let e = &ir.endpoints[r.ep as usize];
+        let workflow = if EXTENDED {
+            ir.nodes[e.steps[0].node as usize].policy.agent.as_ref()
+        } else {
+            None
+        };
+        if let Some(a) = workflow {
+            if r.pos == 0 && action == VISIT {
+                r.deadline = r.start.saturating_add(1000 * a.max_wall_ms)
+            }
+        }
+        let arrival = if EXTENDED && !trace.is_empty() {
+            per_slot.get(id as usize).and_then(|&j| trace.get(j))
+        } else {
+            None
+        };
+        let response = arrival
+            .and_then(|x| x.response_bytes)
+            .unwrap_or(e.payload_out_bytes);
         if action == EXPIRE {
             if t < r.expiry() {
                 continue;
@@ -1024,6 +1471,28 @@ pub fn run_with_db_execution(
             action = FAIL;
         }
         if let Some((i, gen)) = r.db.take() {
+            if EXTENDED {
+                if let Some((writes, epoch, reconnect)) = pending.remove(&id) {
+                    let db = &mut dbs[i];
+                    if epoch != db.epoch {
+                        action = FAIL
+                    }
+                    if action == FAIL && reconnect {
+                        metrics.reconnect_storm_errors += 1
+                    }
+                    if action == SEND && writes > 0 {
+                        if let Some(d) = ir.nodes[i].policy.durability.as_ref().filter(|d| !d.sync)
+                        {
+                            db.drain(t);
+                            let at = db.apply(t, writes, d);
+                            db.unapplied.push_back((at, writes));
+                            metrics.wal_lag_us = metrics.wal_lag_us.max(at - t);
+                            bucket.repl_lag_us = bucket.repl_lag_us.max(at - t);
+                            out.max_repl_lag_us = out.max_repl_lag_us.max(at - t);
+                        }
+                    }
+                }
+            }
             let held = t.saturating_sub(r.db_acquired_at);
             add!(out.db_busy_us, held);
             if action == FAIL {
@@ -1091,7 +1560,7 @@ pub fn run_with_db_execution(
                 && r.pos == 0
                 && chance(&mut rng, e.base_err_bps));
         let mut shed = false;
-        if !failed && action == SEND {
+        if !failed && action == SEND && workflow.is_none() {
             while !r.mirror && r.pos + 1 < e.steps.len() {
                 add!(r.pos, 1);
                 if matches!(e.steps[r.pos].call, Call::Canary(_)) {
@@ -1153,10 +1622,13 @@ pub fn run_with_db_execution(
                     break;
                 } else {
                     let end = q.back().copied().unwrap_or(t).saturating_add(transfer(
-                        e.payload_in_bytes.saturating_add(e.payload_out_bytes),
+                        e.payload_in_bytes.saturating_add(response),
                         l.bandwidth_bytes_per_sec,
                     ));
                     q.push_back(end);
+                    if EXTENDED && explicit {
+                        traffic[li as usize] += e.payload_in_bytes as u128 + response as u128;
+                    }
                     let a = end
                         .saturating_add(l.base_latency_us)
                         .saturating_add(rng.next_u64() % l.jitter_us.saturating_add(1))
@@ -1178,7 +1650,7 @@ pub fn run_with_db_execution(
                 }
             }
         }
-        if !failed && (action == VISIT || action == WAKE) {
+        if !failed && (action == VISIT || action == WAKE || (EXTENDED && action == GATEWAY_RETRY)) {
             let step = &e.steps[r.pos];
             let key = step.node;
             let i = key as usize;
@@ -1215,12 +1687,53 @@ pub fn run_with_db_execution(
                     }
                 }
             }
-            if dead {
+            if EXTENDED && spec.policy.hpa.is_some() {
+                controllers[i].demand = controllers[i].demand.saturating_add(e.cpu_cost_us);
+            }
+            if policies
+                && action == VISIT
+                && (spec.policy.max_inflight > 0 || spec.policy.breaker.is_some())
+            {
+                let c = &mut circuits[i];
+                if spec.policy.max_inflight > 0 && c.active >= spec.policy.max_inflight {
+                    failed = true;
+                    shed = true;
+                    add!(out.shed, 1);
+                    add!(out.http_503, 1);
+                } else if spec.policy.breaker.as_ref().is_some_and(|b| !c.admit(t, b)) {
+                    failed = true;
+                    shed = true;
+                    add!(out.circuit_open_rejects, 1);
+                    add!(out.http_503, 1);
+                } else {
+                    c.active += 1;
+                    admissions.entry(id).or_default().push((i, c.generation));
+                }
+            }
+            if shed {
+                emit!(r, id, t, key, "rejected", None);
+            } else if dead {
                 if let Redis {
                     offline_latency_us, ..
                 } = spec.kind
                 {
-                    if offline_latency_us > 0 {
+                    if spec.policy.outage_mode == OutageMode::FailClosed {
+                        let remaining = r.deadline.saturating_sub(t);
+                        delay = if offline_latency_us == 0 {
+                            if r.deadline == u64::MAX {
+                                SEC
+                            } else {
+                                remaining
+                            }
+                        } else {
+                            offline_latency_us.min(remaining)
+                        };
+                        add!(out.cache_offline_overhead_us, delay);
+                        add!(out.cache_offline_errors, 1);
+                        emit!(r, id, t, key, "cache_offline", Some(delay));
+                        schedule!(t.saturating_add(delay), id, FAIL);
+                        continue;
+                    } else if offline_latency_us > 0 {
                         delay = offline_latency_us.min(r.deadline.saturating_sub(t));
                         add!(out.cache_offline_overhead_us, delay);
                         if t.saturating_add(offline_latency_us) >= r.deadline {
@@ -1231,6 +1744,47 @@ pub fn run_with_db_execution(
                     failed = true;
                 }
                 r.hit = false
+            } else if let Some(config) = spec.policy.llm_gateway.as_ref().filter(|_| EXTENDED) {
+                match gateways.route(config, key, id, e, r, t, arrival, &mut rng) {
+                    gateway::Decision::Retry(at) => {
+                        schedule!(at, id, GATEWAY_RETRY);
+                        add!(out.retries, 1);
+                    }
+                    gateway::Decision::Done(at, ok) => {
+                        let next = if ok { SEND } else { FAIL };
+                        schedule!(at, id, next);
+                    }
+                }
+                continue;
+            } else if let Some(gpu) = spec.policy.gpu.as_ref().filter(|_| EXTENDED) {
+                if let Service { timeout_us, .. } = spec.kind {
+                    if timeout_us > 0 {
+                        r.deadline = r.deadline.min(t.saturating_add(timeout_us))
+                    }
+                }
+                let override_tokens = workflow.map(|a| Arrival {
+                    timestamp_us: t,
+                    endpoint: String::new(),
+                    prompt_tokens: Some(tasks[&id].prompt),
+                    output_tokens: Some(a.tokens as u32),
+                    response_bytes: None,
+                    tenant_id: None,
+                });
+                let arrival = override_tokens.as_ref().or(arrival);
+                if batches[i].enqueue(gpu, r, id, (seed, t), &mut token_stats, arrival) {
+                    if r.deadline < u64::MAX {
+                        schedule!(r.deadline, id, TIMEOUT);
+                        r.waiting = Some(seq);
+                    }
+                    if !batches[i].scheduled {
+                        batches[i].scheduled = true;
+                        schedule!(t, key, GPU)
+                    }
+                    continue;
+                }
+                metrics.kv_cache_oom_rejects += 1;
+                failed = true;
+                shed = true;
             } else {
                 match spec.kind {
                     Cdn {
@@ -1309,6 +1863,14 @@ pub fn run_with_db_execution(
                             n.count = 0
                         }
                         add!(n.count, 1);
+                        if EXTENDED && spec.policy.cells.is_some() {
+                            delay =
+                                router
+                                    .as_mut()
+                                    .unwrap()
+                                    .reserve(id, t, e.cpu_cost_us, r.deadline)
+                                    - t;
+                        }
                         let bypass = circuit_breaker
                             && (n.open_until > t || n.probe)
                             && alternatives
@@ -1417,7 +1979,11 @@ pub fn run_with_db_execution(
                             );
                             let cost = service_time(&mut rng, cost, e.service_sigma);
                             // All lanes free at the current event time are equivalent.
-                            let lanes = &mut cpu[h];
+                            let lanes = if EXTENDED && spec.policy.hpa.is_some() {
+                                &mut controllers[i].cpu
+                            } else {
+                                &mut cpu[h]
+                            };
                             let idx =
                                 lanes
                                     .iter()
@@ -1427,11 +1993,20 @@ pub fn run_with_db_execution(
                                     });
                             let lane = &mut lanes[idx];
                             add!(bucket.host_cpu_us[h], cost);
-                            let finish = (*lane).max(ready).saturating_add(cost);
+                            let finish = if EXTENDED && spec.policy.cells.is_some() {
+                                router
+                                    .as_mut()
+                                    .unwrap()
+                                    .reserve(id, ready, cost, r.deadline)
+                            } else {
+                                (*lane).max(ready).saturating_add(cost)
+                            };
                             if capped {
                                 n.busy.push(Reverse(ready.max(finish.min(r.deadline))))
                             }
-                            *lane = (*lane).max(finish.min(r.deadline));
+                            if !EXTENDED || spec.policy.cells.is_none() {
+                                *lane = (*lane).max(finish.min(r.deadline));
+                            }
                             delay = (finish - t).saturating_add(memory(ir, h, m, &mut nodes, t));
                             failed = nodes[i].generation != generation;
                         }
@@ -1504,8 +2079,29 @@ pub fn run_with_db_execution(
                         ..
                     } => {
                         let reads = if r.hit { 0 } else { e.db_reads as u64 };
-                        let writes = e.db_writes as u64;
-                        if reads + writes > 0 {
+                        let profile = if EXTENDED {
+                            spec.policy.writes.iter().find(|p| p.endpoint == r.ep)
+                        } else {
+                            None
+                        };
+                        let ratio = profile.and_then(|p| p.ratio);
+                        let writes = ratio.map_or(e.db_writes as u64, |bps| {
+                            u64::from(
+                                scale::mix(seed ^ r.start ^ (id as u64).rotate_left(31)) % 10000
+                                    < bps as u64,
+                            )
+                        });
+                        let reads = if ratio.is_some() && writes > 0 {
+                            0
+                        } else {
+                            reads
+                        };
+                        if EXTENDED
+                            && dbs[i].blackout_until > t
+                            && (writes > 0 || !read_from_replicas)
+                        {
+                            failed = true
+                        } else if reads + writes > 0 {
                             if n.workers >= pool_max || (action != WAKE && !n.waiters.is_empty()) {
                                 let exp = if pool_acquire_timeout_us > 0 {
                                     t.saturating_add(pool_acquire_timeout_us).min(r.deadline)
@@ -1555,6 +2151,26 @@ pub fn run_with_db_execution(
                                 } else {
                                     t
                                 };
+                                let mut ready = ready;
+                                if EXTENDED {
+                                    let db = &mut dbs[i];
+                                    let reconnect = db.fresh > 0;
+                                    if reconnect {
+                                        db.fresh -= 1;
+                                        metrics.reconnect_handshakes += 1;
+                                        ready = ready.saturating_add(
+                                            spec.policy.durability.as_ref().unwrap().handshake_us
+                                                as u64,
+                                        )
+                                    }
+                                    pending.insert(id, (writes, db.epoch, reconnect));
+                                    if let Some(li) = step.link {
+                                        traffic[li as usize] += profile.map_or(0, |w| w.wal_bytes)
+                                            as u128
+                                            * writes as u128
+                                            * replica_count as u128;
+                                    }
+                                }
                                 let mut end = ready;
                                 for (range, ops) in [
                                     (0..primary, writes + if replica { 0 } else { reads }),
@@ -1604,19 +2220,30 @@ pub fn run_with_db_execution(
                                     }
                                 }
                                 if writes > 0 && replica_count > 0 && end <= r.deadline {
-                                    n.wal = n
-                                        .wal
-                                        .max(end)
-                                        .checked_add(transfer(
-                                            writes
-                                                .checked_mul(e.payload_in_bytes.max(1))
-                                                .ok_or("WAL payload overflow")?,
-                                            wal_bytes_per_sec,
-                                        ))
-                                        .ok_or("WAL time overflow")?;
-                                    n.lag = n.lag.max(n.wal - end);
-                                    bucket.repl_lag_us = bucket.repl_lag_us.max(n.wal - end);
-                                    out.max_repl_lag_us = out.max_repl_lag_us.max(n.lag)
+                                    if let Some(d) = spec.policy.durability.as_ref() {
+                                        if d.sync {
+                                            let ack = dbs[i].apply(end, writes, d);
+                                            metrics.wal_lag_us = metrics.wal_lag_us.max(ack - end);
+                                            out.max_repl_lag_us =
+                                                out.max_repl_lag_us.max(ack - end);
+                                            bucket.repl_lag_us = bucket.repl_lag_us.max(ack - end);
+                                            end = ack;
+                                        }
+                                    } else {
+                                        n.wal = n
+                                            .wal
+                                            .max(end)
+                                            .checked_add(transfer(
+                                                writes
+                                                    .checked_mul(e.payload_in_bytes.max(1))
+                                                    .ok_or("WAL payload overflow")?,
+                                                wal_bytes_per_sec,
+                                            ))
+                                            .ok_or("WAL time overflow")?;
+                                        n.lag = n.lag.max(n.wal - end);
+                                        bucket.repl_lag_us = bucket.repl_lag_us.max(n.wal - end);
+                                        out.max_repl_lag_us = out.max_repl_lag_us.max(n.lag)
+                                    }
                                 }
                                 let gen = n.generation;
                                 delay = (end - t).saturating_add(memory(
@@ -1737,6 +2364,17 @@ pub fn run_with_db_execution(
                 schedule!(t, key, WAKE)
             }
         }
+        if policies {
+            if let Some(held) = admissions.remove(&id) {
+                for (i, generation) in held {
+                    let c = &mut circuits[i];
+                    c.active -= 1;
+                    if let Some(b) = &ir.nodes[i].policy.breaker {
+                        c.finish(b, generation, t, failed)
+                    }
+                }
+            }
+        }
         if let Some(g) = r.gateway {
             let n = &mut nodes[g];
             if let Gateway {
@@ -1768,7 +2406,51 @@ pub fn run_with_db_execution(
         }
         let service = r.leases[..r.held].last().map(|x| x.0 as usize);
         release(ir, r, &mut nodes, &mut out, failed, t);
-        if failed && !shed && !killed {
+        if has_gw && failed {
+            gateways.cancel(id)
+        }
+        if let Some(a) = workflow {
+            if let Some(stage) = tasks.entry(id).or_default().advance(
+                a,
+                ir,
+                r,
+                t,
+                &mut failed,
+                &mut rng,
+                &mut ledger,
+            )? {
+                if failed {
+                    out.retries += 1
+                }
+                r.deadline = stage.deadline;
+                r.pos = stage.pos;
+                r.waiting = None;
+                r.wait_deadline = 0;
+                r.gateway = None;
+                let mut at = t + stage.delay;
+                let mut next = if r.pos == 0 { SEND } else { VISIT };
+                if let Some(k) = e.steps[r.pos].link {
+                    let l = &ir.links[k as usize];
+                    let bytes = e.payload_in_bytes.saturating_add(response);
+                    traffic[k as usize] += bytes as u128;
+                    at = at
+                        .saturating_add(l.base_latency_us)
+                        .saturating_add(transfer(bytes, l.bandwidth_bytes_per_sec));
+                    if effect(&active, t, Fault::Partition, k).is_some()
+                        || chance(&mut rng, l.loss_bps)
+                    {
+                        next = FAIL
+                    }
+                }
+                if at >= r.deadline {
+                    at = r.deadline;
+                    next = FAIL
+                }
+                schedule!(at, id, next);
+                continue;
+            }
+            tasks.remove(&id);
+        } else if failed && !shed && !killed {
             if let Some(i) = service {
                 if let Service {
                     max_retries,
@@ -1799,7 +2481,9 @@ pub fn run_with_db_execution(
         }
         if !failed {
             let h = ir.nodes[e.steps[0].node as usize].host_id as usize;
-            add!(egress[h], e.payload_out_bytes)
+            if !EXTENDED || !explicit {
+                add!(egress[h], response)
+            }
         }
         emit!(
             r,
@@ -1815,6 +2499,9 @@ pub fn run_with_db_execution(
             },
             None
         );
+        if let Some(c) = router.as_mut() {
+            c.record(id, t - r.start, failed)
+        }
         add!(out.errors, failed as u64);
         add!(errors, failed as u64);
         interval.record(t - r.start).map_err(|e| e.to_string())?;
@@ -1852,6 +2539,10 @@ pub fn run_with_db_execution(
     }
     let mut averages = vec![None; ir.nodes.len()];
     for (j, _) in autos {
+        if ir.nodes[j].policy.hpa.is_some() {
+            averages[j] = Some(controllers[j].average(s.duration_us, nodes[j].replicas));
+            continue;
+        }
         let integral: u128 = out
             .timeseries
             .iter()
@@ -1898,6 +2589,57 @@ pub fn run_with_db_execution(
             }
         }
     }
+    if EXTENDED {
+        syssim_cost::itemize(
+            &mut out.cost,
+            ir,
+            &traffic,
+            s.duration_us,
+            out.requests - out.errors,
+        );
+        if ir.nodes.iter().any(|n| n.policy.agent.is_some()) {
+            let a = ledger.finish(s.duration_us);
+            out.cost.monthly_usd += a.agent_monthly_usd;
+            if let Some(b) = &mut out.cost.breakdown {
+                b.agent_monthly_usd = a.agent_monthly_usd
+            }
+            if out.requests > out.errors {
+                out.cost.usd_per_million_success = Some(
+                    out.cost.monthly_usd * s.duration_us as f64
+                        / 2592e6
+                        / (out.requests - out.errors) as f64
+                        * 1000.,
+                )
+            }
+            out.agent = Some(a);
+        }
+        if has_spot {
+            out.spot = Some(pools.finish(ir, &mut out.cost))
+        }
+        if has_gw {
+            let m = gateways.finish(s.duration_us);
+            out.cost.monthly_usd += m.gateway_monthly_usd;
+            if let Some(b) = &mut out.cost.breakdown {
+                b.gateway_monthly_usd = m.gateway_monthly_usd
+            }
+            out.gateway = Some(m)
+        }
+        if (has_spot || has_gw) && out.requests > out.errors {
+            out.cost.usd_per_million_success = Some(
+                out.cost.monthly_usd * s.duration_us as f64
+                    / (2592e3 * (out.requests - out.errors) as f64),
+            )
+        }
+        token_stats.finish(&mut metrics, s.duration_us, out.cost.monthly_usd);
+        if !metrics.scale_timeline.is_empty() {
+            metrics.overload_window_ms = overload(ir, s, &metrics);
+        }
+        if let Some(c) = router {
+            let price = out.cost.nodes[c.node as usize];
+            c.finish(s, &mut metrics, price)
+        }
+        out.scale = Some(metrics);
+    }
     for a in &s.assertions {
         let x = match a.metric {
             Metric::MaxLag(n) => out
@@ -1912,6 +2654,9 @@ pub fn run_with_db_execution(
                 .map(|b| b.active_replicas[n as usize] as u64)
                 .max()
                 .unwrap_or(0),
+            Metric::QueueDepth => out.max_queue_depth,
+            Metric::ConsumerLag => out.max_consumer_lag_us,
+            Metric::DlqCount => out.dlq_count,
             Metric::PoolTimeouts => out.pool_timeouts,
             Metric::SpofCount => ir
                 .nodes
@@ -1929,6 +2674,11 @@ pub fn run_with_db_execution(
             Metric::MonthlyCost => (out.cost.monthly_usd * 100.).round() as u64,
             Metric::P50 => out.p50_us,
             Metric::P95 => out.p95_us,
+            Metric::Ttft => out.scale.as_ref().map_or(0, |m| m.ttft_p99_us),
+            Metric::Rpo => out.scale.as_ref().map_or(0, |m| m.rpo_lost_writes),
+            Metric::Blackout => out.scale.as_ref().map_or(0, |m| m.failover_blackout_ms),
+            Metric::WalLag => out.max_repl_lag_us,
+            Metric::Tpot => out.scale.as_ref().map_or(0, |m| m.tpot_p99_us),
             Metric::P99 => out.p99_us,
             Metric::ErrorRate => out.error_rate_bps,
             Metric::MaxRam(i) => out.hosts[i as usize].peak_ram_bytes,
@@ -1936,14 +2686,15 @@ pub fn run_with_db_execution(
             Metric::Lag(i) => nodes[i as usize].lag,
         };
         let y = a.value;
-        let pass = match a.op {
-            Op::Lt => x < y,
-            Op::Le => x <= y,
-            Op::Ne => x != y,
-            Op::Eq => x == y,
-            Op::Ge => x >= y,
-            Op::Gt => x > y,
-        };
+        let pass = (!matches!(a.metric, Metric::Ttft | Metric::Tpot) || x > 0)
+            && match a.op {
+                Op::Lt => x < y,
+                Op::Le => x <= y,
+                Op::Ne => x != y,
+                Op::Eq => x == y,
+                Op::Ge => x >= y,
+                Op::Gt => x > y,
+            };
         out.assertions
             .push((format!("{:?} {:?} {}", a.metric, a.op, y), x, pass))
     }
@@ -2017,4 +2768,30 @@ fn mixed_calendar_matches_heap() {
         assert_eq!(queue.pop(), Some(e))
     }
     assert_eq!(queue.pop(), None);
+}
+
+#[test]
+fn breaker_window_and_probe_epochs() {
+    let b = BreakerIr {
+        failure_threshold: 5000,
+        min_requests: 2,
+        window: 10,
+        open_duration: 100,
+        half_open_probes: 2,
+    };
+    let mut c = Circuit::default();
+    c.finish(&b, 0, 0, true);
+    c.finish(&b, 0, 10, false);
+    assert!(c.admit(11, &b));
+    c.finish(&b, 0, 11, true);
+    assert!(!c.admit(110, &b));
+    assert!(c.admit(111, &b) && c.admit(112, &b) && !c.admit(113, &b));
+    c.finish(&b, 1, 114, true);
+    c.finish(&b, 1, 115, false);
+    assert!(!c.admit(213, &b));
+    assert!(c.admit(214, &b) && c.admit(214, &b));
+    c.finish(&b, 2, 215, false);
+    assert!(!c.admit(215, &b));
+    c.finish(&b, 2, 216, false);
+    assert!(c.retry_at.is_none() && c.admit(216, &b));
 }

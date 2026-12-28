@@ -1,0 +1,1 @@
+scenario checkout { seed: 45 duration: 4s workload /buy constant 300rps chaos at 1s delay sql 8ms for 1s assert p99 <= 30ms assert error_rate <= 1% }

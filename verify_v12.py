@@ -31,7 +31,7 @@ def server(**options):
         witness=proc.communicate(timeout=5)[0].strip()
         if witness: g.say('Server witness',witness)
     if 'SYSSIM_WITNESS' in options:
-        assert witness=='before holdout request 1081: '+previous.sha(lock)
+        assert witness=='before holdout request 1101: '+previous.sha(lock)
 
 def rigorous(tmp):
     g.say('Gate 36 | 10 sequential holdouts, independently scheduled HTTP requests, one DB connection')
@@ -82,6 +82,10 @@ def storms(tmp):
             return ['--md',v/(prefix+suffix+'.md'),'--json',v/(prefix+suffix+'.json')]
         assert expected in g.cli('diff',stack/'base.infra',*args,'--metastable',*paths('metastable_pr'),want=want)
         assert expected in g.cli('hunt',*args,'--metastable',want=want)
+        # Let the preceding overload fixture drain before starting a new baseline.
+        if suffix:
+            import time
+            time.sleep(10)
         with server(SYSSIM_STORM='1') as url:
             assert expected in g.cli('live',*args,'--target-url',url+'/api/order','--reproduce-metastable',*paths('live_metastable'),want=want)
         for prefix in ['metastable_pr','live_metastable']:
@@ -120,9 +124,9 @@ def finish(tmp):
         if tab=='blast': assert '[ Metastable ]' in frame
         (v/('tui_v12_'+tab+'.txt')).write_text(frame)
         g.say(tab,'non_ascii == 0')
-    assert '1.6.1' in g.cli('--version')
+    assert '2.2.0' in g.cli('--version')
     g.run('python3','scripts/release_bundle.py')
-    dest=Path('dist/syssim-v1.6.1')
+    dest=Path('dist/syssim-v2.2.0')
     assert (dest/f/'social.infra').is_file()
     for line in (dest/'SHA256SUMS.txt').read_text().splitlines():
         sha,file=line.split('  ',1)

@@ -511,6 +511,10 @@ function render() {
     )
     .join("");
   $("metrics").lastChild.onclick = cost;
+  let scale = document.getElementById("scale-metrics");
+  if (!scale) { scale=document.createElement("div"); scale.id="scale-metrics"; $("metrics").after(scale); }
+  scale.hidden = report.ttft_p99_us === undefined;
+  if (!scale.hidden) scale.textContent = ["kv_transfer_p99_us","prefix_cache_saved_tokens","prefill_gpu_util_pct","decode_gpu_util_pct","wal_lag_us","rpo_lost_writes","failover_blackout_ms","reconnect_storm_errors","reconnect_handshakes","ttft_p50_us","ttft_p95_us","ttft_p99_us","tpot_p50_us","tpot_p95_us","tpot_p99_us","kv_cache_peak_pct","kv_cache_oom_rejects","output_tokens_per_sec","usd_per_1m_output_tokens","autoscale_scale_events","warming_replicas_peak","peak_replicas","overload_window_ms","impacted_tenant_pct","unaffected_tenant_p99_us","impacted_tenant_p99_us","isolation_cost_overhead_usd"].map(k=>k+" "+(report[k]==null?"n/a":Number(report[k].toFixed(3)))).join("  ·  ");
   topology(b, faults);
   const sum = (a) => a.reduce((x, y) => x + y, 0);
   const charts = [
@@ -718,7 +722,7 @@ $("export").onclick = () => {
   $("download").onclick = () => download(names[fmt.value], view.textContent);
 };
 controls(false);
-setup()
+const studioReady=setup()
   .then(preset)
   .catch((e) => status(e.msg || String(e), "fail"));
 

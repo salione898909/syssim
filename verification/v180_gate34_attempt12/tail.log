@@ -1,0 +1,45 @@
+high simulated DB busy 216710 us, doomed 0 us (0.0000%). Success count predicted 1440, measured [1440].
+
+fault simulated DB busy 4777622 us, doomed 0 us (0.0000%). Success count predicted 1440, measured [1435].
+
+- Trial 1 invalid. Capacity not bracketed or low load exceeded 35%.
+- Trial 1 High p99_us predicted 18991, observed 28239 (32.749% absolute deviation).
+- Trial 1 High ok_p99_us predicted 18991, observed 28239 (32.749% absolute deviation).
+- Trial 1 Capacity max_sustainable_rps predicted 600, observed 300 (100.000% absolute deviation).
+- Capacity outside ±50 RPS, observed 300–300 RPS.
+- Trial 1 Cache offline p99_us predicted 22063, observed 34015 (35.137% absolute deviation).
+- Trial 1 Cache offline ok_p99_us predicted 22063, observed 33887 (34.892% absolute deviation).
+
+Traceback (most recent call last):
+  File "/workspace/scratch/13f08c795a84/v18/syssim/../resume18", line 18, in <module>
+    if start<=34:previous.blind()
+                 ^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/13f08c795a84/v18/syssim/verify_v11.py", line 44, in blind
+    g.cli(*args)
+  File "/workspace/scratch/13f08c795a84/v18/syssim/verify_v04.py", line 48, in cli
+    return run(sim, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/13f08c795a84/v18/syssim/verify_v04.py", line 42, in run
+    raise RuntimeError(f'{cmd[0]} returned {proc.returncode}, expected {want}')
+RuntimeError: target/release/syssim returned 1, expected 0
+Resume at gate 34 unchanged thresholds. Earlier attempts retained.
+Gate 34 | Fresh loopback process, precommit, holdouts and recovery
+$ cargo build --locked --release -p syssim-live --bin ref_server
+    Finished `release` profile [optimized] target(s) in 0.20s
+
+$ target/release/syssim blind-test --scoring-profile v13-audit benchmarks/blind_test_stack/legacy.infra --profile benchmarks/blind_test_stack/stack.prof benchmarks/blind_test_stack/blind.op --target-url http://127.0.0.1:45635/api/order --low-rps 80,120,160 --high-rps 480 --max-rps 900 --fault-trigger-url http://127.0.0.1:45635/admin/kill-cache --fault-restore-url http://127.0.0.1:45635/admin/restore-cache --lock-out verification/blind_prediction.lock.json --calibrated-prof verification/blind_calibrated.prof --json verification/blind_test_report.json --md verification/blind_test_report.md
+1/4 Low-load calibration only
+low-load probe already violates SLA. Reduce --low-rps
+
+Traceback (most recent call last):
+  File "/workspace/scratch/13f08c795a84/v18/syssim/../resume18", line 18, in <module>
+    if start<=34:previous.blind()
+                 ^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/13f08c795a84/v18/syssim/verify_v11.py", line 44, in blind
+    g.cli(*args)
+  File "/workspace/scratch/13f08c795a84/v18/syssim/verify_v04.py", line 48, in cli
+    return run(sim, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/13f08c795a84/v18/syssim/verify_v04.py", line 42, in run
+    raise RuntimeError(f'{cmd[0]} returned {proc.returncode}, expected {want}')
+RuntimeError: target/release/syssim returned 2, expected 0

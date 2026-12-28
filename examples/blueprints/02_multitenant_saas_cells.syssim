@@ -1,0 +1,13 @@
+cluster saas {
+ host fleet { cpu_cores: 8 ram: 32GB }
+ node api service on fleet { workers_per_replica: 512 timeout: 50ms
+  cell_pool { cells: 25 shuffle_shard: 2 tenants: 100 }
+ }
+ route /query: api
+}
+profile workload { endpoint /query { cpu_cost: 1ms } }
+scenario burst {
+ seed: 42 duration: 20s workload /query constant 960rps
+ at 5s noisy_neighbor tenant 0 multiplier 25x duration 10s
+ assert p99 <= 5ms
+}

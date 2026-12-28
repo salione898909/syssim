@@ -3978,6 +3978,8 @@
   "p99_us": 718,
   "p999_us": 859,
   "retries": 454,
+  "max_queue_depth": 11,
+  "max_consumer_lag_us": 395,
   "shed": 52848,
   "http_429": 0,
   "http_503": 0,

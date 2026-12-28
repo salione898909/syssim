@@ -1,0 +1,4 @@
+profile shop {
+ endpoint /cart { cpu_cost: 25ms }
+ endpoint /buy { cpu_cost: 40ms }
+}

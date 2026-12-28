@@ -1,0 +1,17 @@
+cluster bank {
+ host fleet { cpu_cores: 16 ram: 32GB }
+ node api service on fleet {
+  replicas: 10 workers_per_replica: 10 timeout: 100ms
+  spot_pool {
+   spot_ratio: 1.0 spot_discount_pct: 70.0 reclaim_notice_ms: 120000
+   node_provision_ms: 45000 pod_drain_ms: 5000
+   pdb_min_available: 80% on_demand_fallback: true instance_diversity: 1
+  }
+ }
+ route /pay: api
+}
+profile payments { endpoint /pay { cpu_cost: 1ms } }
+scenario interruption {
+ seed: 41 duration: 200s workload /pay constant 20rps
+ spot_reclaim_wave api { at_ms: 10000 reclaim_fraction: 1.0 }
+}

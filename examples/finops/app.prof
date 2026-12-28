@@ -1,0 +1,1 @@
+profile checkout { endpoint /buy { cpu_cost: 1ms db_reads: 1 } }

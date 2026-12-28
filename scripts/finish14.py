@@ -112,7 +112,7 @@ def finish(tmp,results,live,patch=False):
     if not patch:report(live)
     for file in ['README.md','docs/ACCURACY_REPORT.md']:assert Path(file).read_text().startswith('> **Early Access')
     g.run(sys.executable,'scripts/release_bundle.py')
-    version='1.6.1' if patch else '1.4.0-rc.1'
+    version='2.2.0' if patch else '1.4.0-rc.1'
     dist=Path('dist/syssim-v'+version)
     assert g.run(dist/'syssim','--version').strip()=='syssim-cli '+version
     assert (dist/'syssim.exe').read_bytes()[:2]==b'MZ'
@@ -127,7 +127,7 @@ def finish(tmp,results,live,patch=False):
     log=Path(g.log.name).read_text()
     assert int(re.search(r'^(\d+) tests passed',log,re.M)[1])>=102
     runs=re.findall(r'10M requests · ([.\d]+) s · peak child RSS (\d+) KiB',log)
-    assert len(runs)>=2 and all(float(s)<4 and int(k)<=16384 for s,k in runs)
+    assert len(runs)>=2 and all(float(s)<3.5 and int(k)<=16384 for s,k in runs)
     g.say(len(hashes),'release digests verified, non_ascii == 0')
     missed=[i for i,ok in enumerate([*results,live],43) if ok is False]
     marker='SysSim v1.4 gates 1-46 passed (historical v1.2 FAIL and v1.3 Gate 40 INCONCLUSIVE preserved)' if not missed else f'SysSim v1.4 gates not passed {missed}. Original evidence preserved.'

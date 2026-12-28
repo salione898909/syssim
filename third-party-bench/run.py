@@ -7,7 +7,7 @@ root=here.parent
 sys.path.insert(0,str(root/'benchmarks/blind_test_stack'))
 from run_docker_blind_test import digest,append_record,timestamp,reserve,record_verdict
 base='http://127.0.0.1:18316'
-out=here/'evidence-v161'
+out=here/'evidence-v170'
 binary=root/'target/release'/('syssim.exe' if os.name=='nt' else 'syssim')
 model=out/'stack.infra'
 profile=out/'calibrated.prof'
@@ -16,7 +16,7 @@ witness=out/'WITNESS_POST.md'
 probe=out/'healthy.json'
 spec=root/'docs/SCORING_SPEC_V14_1.md'
 stack=root/'benchmarks/blind_test_stack'
-compose=['docker','compose','-p','syssim-kutt-161','-f',str(here/'compose.yml')]
+compose=['docker','compose','-p','syssim-kutt-170','-f',str(here/'compose.yml')]
 def dc(*cmd,text=None):
     return subprocess.check_output([*compose,*cmd],input=text,text=True,timeout=900).strip()
 def get(path,data=None):
@@ -33,9 +33,9 @@ def containers():
     return {s:dc('ps','-q',s) for s in ('server','redis','postgres')}
 def manifest():
     paths=[lock,model,profile,probe,here/'UPSTREAM_PIN.json',here/'compose.yml',here/'run.py',stack/'blind.op',stack/'stack.prof',stack/'stack.infra',spec,binary]
-    return '# SysSim v1.6.1 Kutt prediction\n\nHealthy calibration only. Kutt info lookup, 480 RPS, 10 trials. Frozen v14.1 scoring with a different target and calibration procedure. All attempts including invalid runs will be published.\n\n'+''.join(f'- {p.relative_to(root).as_posix()} SHA-256 `{digest(p)}`\n' for p in paths)
+    return '# SysSim v1.7.0 Kutt prediction\n\nHealthy calibration only. Low RPS '+args.low_rps+'. Kutt info lookup, 480 RPS, 10 trials. Frozen v14.1 scoring with a different target and calibration procedure. All attempts including invalid runs will be published.\n\n'+''.join(f'- {p.relative_to(root).as_posix()} SHA-256 `{digest(p)}`\n' for p in paths)
 def command(address):
-    return [binary,'blind-test',model,'--target-url',base+'/'+address+'+','--scoring-profile','v14.1','--step-rps','25','--low-rps','80,120,160','--high-rps','480','--max-rps','1000']
+    return [binary,'blind-test',model,'--target-url',base+'/'+address+'+','--scoring-profile','v14.1','--step-rps','25','--low-rps',args.low_rps,'--high-rps','480','--max-rps','1000']
 def calibrate():
     out.mkdir()
     if dc('ps','-aq'):raise RuntimeError('Use a fresh isolated project')
@@ -46,7 +46,7 @@ def calibrate():
             subprocess.run(['git','init','-q',td],check=True)
             subprocess.run(['git','-C',td,'fetch','--depth','1',pin['repository']+'.git',pin['commit']],check=True)
             subprocess.run(['git','-C',td,'checkout','-q','FETCH_HEAD'],check=True)
-            subprocess.run(['docker','build','-t','syssim-kutt-161-server',td],check=True)
+            subprocess.run(['docker','build','-t','syssim-kutt-170-server',td],check=True)
         dc('up','-d','--no-build')
     else:
         dc('up','-d','--build')
@@ -64,7 +64,7 @@ def calibrate():
     if len(times)!=11 or min(times)<=0:raise RuntimeError('Invalid SQL timing')
     iops=max(1,round(1000/statistics.median(times[1:])))
     probe.write_text(json.dumps(dict(address=address,containers=containers(),query=q,warmup_ms=times[0],samples_ms=times[1:],iops=iops),indent=2))
-    model.write_text((stack/'stack.infra').read_text().replace('max_iops: 300',f'max_iops: {iops}').replace('pool_max: 1 pool_acquire_timeout: 35ms','pool_max: 10 pool_discipline: fifo').replace('hit_rate: 95%','hit_rate: 100%').replace('replica_count: 1','replica_count: 0').replace('read_from_replicas: true','read_from_replicas: false'))
+    model.write_text((stack/'stack.infra').read_text().replace('max_iops: 300',f'max_iops: {iops}').replace('pool_max: 1 pool_acquire_timeout: 35ms','pool_max: 10 pool_discipline: fifo').replace('hit_rate: 95%','hit_rate: 100% outage_mode: fail_closed').replace('replica_count: 1','replica_count: 0').replace('read_from_replicas: true','read_from_replicas: false'))
     subprocess.run([*command(address),'--profile',stack/'stack.prof',stack/'blind.op','--lock-only','--lock-out',lock,'--calibrated-prof',profile],check=True)
     witness.write_text(manifest())
     print(witness.read_text())
@@ -90,7 +90,7 @@ def score(args):
     row.update(event='FINISH',status='CRASHED')
     try:
         if not re.fullmatch(r'https://github.com/salione898909/syssim/issues/[1-9][0-9]*',args.witness_url or '') or not re.fullmatch('[a-f0-9]{40}',args.commit_ref or ''):raise ValueError('Public witness and full commit required')
-        if witness.read_text()!=manifest() or subprocess.check_output(['git','show',args.commit_ref+':third-party-bench/evidence-v161/WITNESS_POST.md'],cwd=root)!=witness.read_bytes():raise RuntimeError('Witness inputs changed')
+        if witness.read_text()!=manifest() or subprocess.check_output(['git','show',args.commit_ref+':third-party-bench/evidence-v170/WITNESS_POST.md'],cwd=root)!=witness.read_bytes():raise RuntimeError('Witness inputs changed')
         data=json.loads(probe.read_text())
         if data['containers']!=containers():raise RuntimeError('Project changed')
         with ThreadingHTTPServer(('127.0.0.1',0),Control) as srv:
@@ -106,6 +106,7 @@ def score(args):
     finally:append_record(log,dict(row,finished_utc=timestamp()))
 if __name__=='__main__':
     p=argparse.ArgumentParser(allow_abbrev=False)
+    p.add_argument('--low-rps',default='40,80,120')
     p.add_argument('phase',choices=['lock','score'])
     p.add_argument('--commit-ref')
     p.add_argument('--witness-url')

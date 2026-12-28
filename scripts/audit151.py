@@ -23,7 +23,7 @@ def check():
     for p in sorted(Path('docker-evidence').rglob('*'), key=lambda p: p.as_posix()):
         if p.is_file():digest.update(p.as_posix().encode()+b'\0'+hashlib.sha256(p.read_bytes()).digest())
     assert digest.hexdigest()==EVIDENCE,f"Original Docker evidence changed: expected {EVIDENCE}, got {digest.hexdigest()}"
-    for directory, expected in {'docker-v151-b': 'e8b47b35802ceab8e56cecce7bd1edc5fa49fb236555f7af82266f3f0ee407a0', 'docker-v160-c': '9c712d7a41db2b76b1dee7afcbf6945ebae54a5b431ac7f23d4dd5cd4d807ae6', 'third-party-bench/evidence': '52f44c7e1bc3bc345522e3bf197c9a93f128006e44ca32c89d3b019665ca2998'}.items():
+    for directory, expected in {'third-party-bench/evidence-v161':'5367ac16ec57de18445715deabd5199cbf98861802192871f57f0c606f97f7eb','docker-v151-b': 'e8b47b35802ceab8e56cecce7bd1edc5fa49fb236555f7af82266f3f0ee407a0', 'docker-v160-c': '9c712d7a41db2b76b1dee7afcbf6945ebae54a5b431ac7f23d4dd5cd4d807ae6', 'third-party-bench/evidence': '52f44c7e1bc3bc345522e3bf197c9a93f128006e44ca32c89d3b019665ca2998'}.items():
         tree=hashlib.sha256()
         for p in sorted(Path(directory).rglob('*'),key=lambda p:p.as_posix()):
             if p.is_file():tree.update(p.as_posix().encode()+b'\0'+hashlib.sha256(p.read_bytes()).digest())
@@ -81,7 +81,7 @@ cp "$FIXTURE/${1##*/}" "$3"
     (tmp/'SHA256SUMS.txt').write_text(sha(archive)+'  '+archive.name+'\n')
     home=tmp/'user'
     env=dict(PATH=str(mock)+':'+os.environ['PATH'],HOME=str(home),FIXTURE=str(tmp),SYSSIM_LOCAL_DIR='')
-    for version,path in [('', 'latest/download'),('v1.6.1','download/v1.6.1')]:
+    for version,path in [('', 'latest/download'),('v2.2.0','download/v2.2.0')]:
         env.update(SYSSIM_VERSION=version,EXPECTED_BASE=REPO+'/releases/'+path)
         g.run('bash','install.sh',env=env)
         assert sha(home/'.local/bin/syssim')==sha(Path(g.sim))
@@ -95,7 +95,7 @@ def production(tmp):
     g.say('Gate 59 | package metadata, legal and trust documents')
     check()
     packages=json.loads(g.run('cargo','metadata','--no-deps','--locked','--format-version','1'))['packages']
-    assert len(packages)==15 and all(p['version']=='1.6.1' and p['license']=='MIT' and p['repository']==p['homepage']==REPO for p in packages)
+    assert len(packages)==15 and all(p['version']=='2.2.0' and p['license']=='MIT' and p['repository']==REPO and p['homepage'] is None for p in packages)
     for file in ['LICENSE','CONTRIBUTING.md','SECURITY.md']:assert Path(file).stat().st_size>100
     g.cli('init',tmp/'quickstart')
     demo=tmp/'quickstart'
@@ -119,18 +119,18 @@ def production(tmp):
     g.say('Gate 63 | verified installer, mock downloads and corrupt archive rejection')
     installer(tmp)
     g.say('Gate 64 | final archive, cross-build, memory and time')
-    dist=Path('dist/syssim-v1.6.1')
+    dist=Path('dist/syssim-v2.2.0')
     hashes={s[66:]:s[:64] for s in (dist/'SHA256SUMS.txt').read_text().splitlines()}
     assert {'syssim','syssim.exe','LICENSE','CONTRIBUTING.md','SECURITY.md'}<=hashes.keys()
     assert hashes['docs/SCORING_SPEC_V14_1.md']==SPEC
     assert hashes=={p.relative_to(dist).as_posix():sha(p) for p in dist.rglob('*') if p.is_file() and p.name!='SHA256SUMS.txt'}
     results=g.run(sys.executable,v/'stream.py')
     runs=re.findall(r'10M requests · ([.\d]+) s · peak child RSS (\d+) KiB',results)
-    assert len(runs)==2 and all(float(t)<=3.5 and int(m)<=16384 for t,m in runs)
+    assert len(runs)==2 and all(float(t)<3.5 and int(m)<=16384 for t,m in runs)
     check()
     g.say(len(hashes),'checksums verified | non_ascii == 0 | 10M seconds and KiB',runs)
     dest=tmp/'inherited64.zip'
-    g.package(dest,'SysSim v1.6.1 | 64/64 engineering gates passed | fresh v1.6.1 witnesses pending',15)
+    g.package(dest,'SysSim v2.2.0 | 64/64 engineering gates passed | fresh v2.2.0 witnesses pending',15)
     with ZipFile(dest) as z:
         assert not any({'target','.git','__pycache__','node_modules'}&set(Path(f).parts) for f in z.namelist())
         for file,digest in hashes.items():assert hashlib.sha256(z.read('syssim/'+dist.as_posix()+'/'+file)).hexdigest()==digest

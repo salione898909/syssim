@@ -6,7 +6,7 @@ root = Path(__file__).resolve().parents[1]
 os.chdir(root)
 subprocess.run(['cargo','build','--release','--locked','-p','syssim-cli'],check=True)
 name = 'syssim.exe' if os.name=='nt' else 'syssim'
-dest = root/'dist/syssim-v1.6.1'
+dest = root/'dist/syssim-v2.2.0'
 dest.parent.mkdir(exist_ok=True)
 with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
     stage = Path(tmp)/dest.name
@@ -24,11 +24,14 @@ with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
         shutil.copy2(src, stage/src)
     from vsix import build
     build(stage/'syssim.vsix')
-    for src in ('docs/CLI_REFERENCE.md','docs/LAUNCH_POSTS.md','packaging/homebrew/syssim.rb','docs/WITNESS_16.md'):
+    for src in ('docs/CLI_REFERENCE.md','docs/SCALE_18.md','docs/PLATFORM_20.md','docs/ADOPTION_21.md','docs/ENTERPRISE_22.md','action.yml','packaging/winget/salione898909.SysSim.yaml','docs/MCP_SERVER.md','docs/LAUNCH_POSTS.md','packaging/homebrew/syssim.rb','docs/WITNESS_16.md'):
         (stage/src).parent.mkdir(exist_ok=True,parents=True)
         shutil.copy2(src,stage/src)
+    if (stage/'syssim.exe').exists():
+        import portable
+        portable.package(stage)
     lines=[]
-    for path in sorted(stage.rglob('*')):
+    for path in sorted(stage.rglob('*'),key=lambda p:p.as_posix()):
         if path.is_file():
             lines.append(hashlib.sha256(path.read_bytes()).hexdigest()+'  '+path.relative_to(stage).as_posix()+'\n')
     (stage/'SHA256SUMS.txt').write_bytes(''.join(lines).encode())

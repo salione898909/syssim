@@ -148,8 +148,8 @@ fn probe(c: &Client, rate: u32, seconds: u32, batch: u32) -> Result<Reading> {
         .collect::<Vec<_>>();
 
     let (h, bad, elapsed, ok) = c.bench(&schedule, workers)?;
-    if h.is_empty() || bad == schedule.len() {
-        return Err("no successful HTTP responses".into());
+    if h.is_empty() {
+        return Err("no HTTP attempts recorded".into());
     }
     Ok(Reading {
         ok_count: ok.len(),
@@ -201,7 +201,11 @@ fn predict_observed(
         s.chaos_events.push(ChaosEventIr {
             target: cache.id,
             fault: Fault::Kill,
-            end: s.duration_us,
+            end: if cache.policy.outage_mode == syssim_ir::OutageMode::FailClosed {
+                u64::MAX
+            } else {
+                s.duration_us
+            },
             ..Default::default()
         })
     }
@@ -316,7 +320,7 @@ fn fit_low(ir: &mut SysSimIr, low: &[Probe]) -> Result<String> {
         endpoint.db_writes
     ))
 }
-pub(super) fn hash(data: &[u8]) -> String {
+pub fn hash(data: &[u8]) -> String {
     format!("{:x}", Sha256::digest(data))
 }
 fn write(path: &str, data: &[u8]) -> io::Result<()> {
@@ -445,10 +449,14 @@ pub fn run(mut ir: SysSimIr, mut o: Options) -> Result<bool> {
             }
             rows
         } else {
+            let _warmup = probe(&c, 20, 1, 1)?;
             let mut low = vec![];
             for (j, &rate) in rates.iter().enumerate() {
                 let batch = j as u32 + 1;
                 let r = probe(&c, rate, 3, batch)?;
+                if r.ok_count == 0 {
+                    return Err("no successful HTTP responses".into());
+                }
                 if !r.sustainable() {
                     return Err("low-load probe already violates SLA. Reduce --low-rps".into());
                 }
@@ -819,6 +827,14 @@ pub fn run(mut ir: SysSimIr, mut o: Options) -> Result<bool> {
                         .iter()
                         .any(|x| x[phase]["ok_count"].as_u64().unwrap_or(0) < 50))
             {
+                if lock[phase]["ok_count"] == 0 || trials.iter().any(|x| x[phase]["ok_count"] == 0)
+                {
+                    scores.push(json!({"phase":phase,"metric":metric,"status":"CENSORED","reason":"zero successes"}));
+                    md += &format!(
+                        "{label} | {metric} | - | - | - | - | - | - | CENSORED (zero successes)\n"
+                    );
+                    continue;
+                }
                 scores.push(json!({"phase":phase,"metric":metric,"status":"INSUFFICIENT_OK"}));
                 md += &format!("{label} | {metric} | - | - | - | - | - | - | INSUFFICIENT_OK\n");
                 continue;
@@ -941,7 +957,8 @@ pub fn run(mut ir: SysSimIr, mut o: Options) -> Result<bool> {
     }
     let incomplete = scores.iter().any(|r| {
         r["metric"] == "p99_us" && r["status"] == "CENSORED" && !(via && r["phase"] == "fault")
-            || r["metric"] == "ok_p99_us" && r["status"] == "INSUFFICIENT_OK"
+            || r["metric"] == "ok_p99_us"
+                && (r["status"] == "INSUFFICIENT_OK" || r["status"] == "CENSORED")
     });
     let outcome = if !valid {
         "INVALID"
@@ -987,7 +1004,7 @@ pub fn run(mut ir: SysSimIr, mut o: Options) -> Result<bool> {
     println!("4/4 {md}");
     Ok(pass)
 }
-pub(super) fn utc() -> Result<String> {
+pub fn utc() -> Result<String> {
     let t = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)?
         .as_secs();
@@ -1226,4 +1243,22 @@ mod v141 {
             "SEVERE_UNDERPREDICTION"
         );
     }
+}
+
+#[test]
+fn zero_2xx_probe() {
+    let server = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let c = client(&format!("http://{}/", server.local_addr().unwrap()), "GET").unwrap();
+    let task = std::thread::spawn(move || {
+        use std::io::{Read, Write};
+        let (mut s, _) = server.accept().unwrap();
+        let mut buf = [0; 1024];
+        assert!(s.read(&mut buf).unwrap() > 0);
+        s.write_all(b"HTTP/1.1 503 Unavailable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+            .unwrap();
+    });
+    let row = probe(&c, 1, 1, 1).unwrap();
+    task.join().unwrap();
+    assert_eq!((row.ok_count, row.error_bps), (0, 10000));
+    assert!(!row.sustainable());
 }

@@ -1,0 +1,7 @@
+scenario chat {
+ duration: 10s seed: 94
+ workload /interactive constant 6rps
+ workload /context constant 1rps
+ assert error_rate == 0%
+ assert tpot_p99 <= 1s
+}

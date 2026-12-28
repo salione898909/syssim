@@ -1,0 +1,45 @@
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Traceback (most recent call last):
+  File "/workspace/scratch/13f08c795a84/v22/syssim/../resume22", line 49, in <module>
+    else:enterprise(tmp)
+         ^^^^^^^^^^^^^^^
+  File "/workspace/scratch/13f08c795a84/v22/syssim/scripts/enterprise220.py", line 246, in enterprise
+    gate(work)
+  File "/workspace/scratch/13f08c795a84/v22/syssim/scripts/enterprise220.py", line 217, in package
+    stream=g.run(sys.executable,'verification/stream.py')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/13f08c795a84/v22/syssim/verify_v04.py", line 42, in run
+    raise RuntimeError(f'{cmd[0]} returned {proc.returncode}, expected {want}')
+RuntimeError: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python returned 1, expected 0
+Resume at gate 116 unchanged thresholds. Earlier attempts retained.
+Gate 116 | Final 10M replay, peak RSS, distribution parity and ZIP integrity
+$ /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python verification/stream.py
+Confidence: ESTIMATE (uncalibrated catalog defaults - run 'syssim blind-test' to calibrate)
+circuit_open_rejects 0 max_queue_depth 0 max_consumer_lag_us 0 dlq_count 0
+stream  seed 42  10000000 requests  0 errors (0 bps)
+p50 153 us  p95 153 us  p99 153 us  p99.9 153 us
+bottleneck api  OOM 0  max repl lag 0 us  retries 0  shed 0  pool timeouts 0
+PASS  ErrorRate Eq 0                   actual 0
+PASS  P99 Lt 5000                      actual 153
+Monthly USD $45689.68 · per 1M successes $0.173857
+Host linux $45689.68
+Node edge $24.82
+Node api $102.57
+Trial 1 · 10M requests · 3.5424 s · peak child RSS 8960 KiB
+Traceback (most recent call last):
+  File "/workspace/scratch/13f08c795a84/v22/syssim/verification/stream.py", line 18, in <module>
+    assert seconds < 3.5 and peak <= 16384
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+Traceback (most recent call last):
+  File "/workspace/scratch/13f08c795a84/v22/syssim/../resume22", line 48, in <module>
+    package(tmp)
+  File "/workspace/scratch/13f08c795a84/v22/syssim/scripts/enterprise220.py", line 217, in package
+    stream=g.run(sys.executable,'verification/stream.py')
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/13f08c795a84/v22/syssim/verify_v04.py", line 42, in run
+    raise RuntimeError(f'{cmd[0]} returned {proc.returncode}, expected {want}')
+RuntimeError: /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python returned 1, expected 0

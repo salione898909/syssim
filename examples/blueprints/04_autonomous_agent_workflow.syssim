@@ -1,0 +1,22 @@
+cluster support {
+ host h { cpu_cores: 8 ram: 32GB }
+ node search_api service on h { replicas: 1 timeout: 200ms max_inflight: 25 }
+ node sql_runner postgres on h { pool_max: 2 max_iops: 400 }
+ node agent agent_workflow on h {
+  llm_cluster: hosted llm_latency_ms: 30
+  input_usd_per_1m: 3 output_usd_per_1m: 12 cached_input_usd_per_1m: 1
+  base_prompt_tokens: 1000 tokens_per_step_growth: 500 output_tokens_per_step: 200
+  avg_steps: 2 loop_probability: 0%
+  max_steps: 10 max_tokens_per_task: 100000 max_usd_per_task: 1.0 max_wall_ms: 5000
+  tools: [search_api { call_prob: 100% retry_on_error_prob: 100% tool_timeout_ms: 200 }
+          sql_runner { call_prob: 80% retry_on_error_prob: 50% tool_timeout_ms: 100 }]
+ }
+ link search agent -> search_api { latency: 1ms }
+ link sql agent -> sql_runner { latency: 100us }
+ route /task: agent
+}
+profile support { endpoint /task { cpu_cost: 100us db_reads: 1 } }
+scenario storm {
+ seed: 11 duration: 4s workload /task constant 5rps
+ chaos at 0s kill search_api for 5s
+}

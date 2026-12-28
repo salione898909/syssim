@@ -1,0 +1,11 @@
+cluster payments {
+ host h { cpu_cores: 16 ram: 32GB }
+ node api service on h { replicas: 3 workers_per_replica: 128 timeout: 100ms }
+ node pg_main : PostgresCluster on h {
+  pool_max: 12 replica_count: 2 max_iops: 500
+  replication: async critical_writes: true
+  wal_replay_iops: 400 failover_election_ms: 4000 reconnect_handshake_us: 110000
+ }
+ link sql api -> pg_main { latency: 100us link_billing: cross_region }
+ route /pay { api -> pg_main }
+}

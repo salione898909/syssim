@@ -23,7 +23,7 @@ fn exact_frames_and_monochrome() {
     let mut s = app();
     s.mono = true;
     s.ascii = true;
-    s.name = "Hà Nội\t".into();
+    s.name = "H\u{e0} N\u{1ed9}i\t".into();
     for (n, title) in [
         "TOPOLOGY",
         "BLAST RADIUS",

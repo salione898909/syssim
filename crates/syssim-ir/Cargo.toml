@@ -1,9 +1,8 @@
 [package]
 license = "MIT"
 repository = "https://github.com/salione898909/syssim"
-homepage = "https://github.com/salione898909/syssim"
 name="syssim-ir"
-version="1.6.1"
+version="2.2.0"
 edition="2021"
 [dependencies]
 syssim-catalog={path="../syssim-catalog"}

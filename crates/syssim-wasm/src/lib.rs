@@ -112,11 +112,19 @@ pub fn compare_infra(base: &str, candidate: &str, prof: &str, op: &str) -> Resul
         b.badge(),
         b.confidence()
     );
+    let mut pass = true;
     for (sa, sb) in a.scenarios.iter().zip(&b.scenarios) {
         let x = syssim_core::run(&a, sa, sa.seed).map_err(diagnostic)?;
         let y = syssim_core::run(&b, sb, sa.seed).map_err(diagnostic)?;
-        out += &syssim_hunt::comparison::compare(&sa.name, &x, &y).1
+        let (ok, md, _) = syssim_hunt::comparison::compare(&sa.name, &x, &y);
+        pass &= ok;
+        out += &md;
     }
+    out += if pass {
+        "\n**Policy PASS**\n"
+    } else {
+        "\n**Policy FAIL**\n"
+    };
     Ok(out)
 }
 
@@ -167,4 +175,17 @@ pub fn terraform_files(infra: &str) -> Result<JsValue, JsValue> {
     syssim_emit::terraform::render(&parse(infra, "", "")?)
         .map(js)
         .map_err(diagnostic)
+}
+
+#[wasm_bindgen]
+pub fn playground(src: &str) -> Result<JsValue, JsValue> {
+    let i = syssim_lang::blueprint(src).map_err(diagnostic)?;
+    let s = i
+        .scenarios
+        .first()
+        .ok_or_else(|| diagnostic("missing workload".into()))?;
+    let (r, f) = syssim_core::forecast(&i, s, 0.999, 250., 30).map_err(diagnostic)?;
+    Ok(js(
+        json!({"p99":r.p99_us,"errors":r.errors,"requests":r.requests,"cost":r.cost.monthly_usd,"burn":f.burn_rate,"metrics":r.scale,"agent":r.agent,"gateway":r.gateway,"spot":r.spot,"waits":r.pool_waits}),
+    ))
 }

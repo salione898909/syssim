@@ -1,1 +1,0 @@
-profile ai_inference_pipeline { endpoint /api { cpu_cost: 2ms  } }

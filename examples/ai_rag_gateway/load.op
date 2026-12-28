@@ -1,0 +1,9 @@
+scenario rag {
+ seed: 42 duration: 12s
+ workload /ask constant 2rps
+ workload /long window 4s..7s constant 2rps
+ chaos at 4s kill semantic for 3s
+ assert ttft_p99 <= 5s
+ assert tpot_p99 <= 2s
+ assert error_rate == 0%
+}

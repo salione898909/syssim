@@ -1,0 +1,9 @@
+cluster checkout {
+ host shop { cpu_cores: 8 ram: 8GB }
+ node api service on shop { workers_per_replica: 32 }
+ node events queue on shop { partitions: 2 max_depth: 128 message_ttl: 100ms ack_latency: 1ms }
+ node orders postgres on shop { max_iops: 500 pool_max: 4 }
+ link publish api -> events { latency: 100us }
+ link persist events -> orders { latency: 100us }
+ route /checkout { async api -> events }
+}

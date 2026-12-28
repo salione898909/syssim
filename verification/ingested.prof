@@ -1,9 +1,11 @@
+# Confidence: INGESTED_TELEMETRY
 profile observed {
   provenance: "telemetry_ingested"
   # Async orders -> events_queue
   # Sync edge -> orders
   # Sync orders -> cache
   # Sync orders -> db
+  # /order exclusive span time (CPU proxy) p50=285us p95=325us p99=325us mean_storage_fanout=2.750 inferred_cache_hit=0.00%
   endpoint /order {
     cpu_cost: 290us payload_in: 1024B payload_out: 2048B
     redis_ops: 1 db_reads: 1 db_writes: 1

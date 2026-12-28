@@ -1,6 +1,16 @@
-> **Early Access (`v1.6.1 candidate`).** SysSim is calibrated and verified on local test servers and is ready for early-access evaluation with platform teams—not yet claimed as validated across arbitrary production stacks. On our own v1.3 unseen server it underpredicted outage errors by about half (3.88% vs 8.575%), which drove the stricter v1.4 error gate and Redis offline-timeout physics documented below. Real Docker and third-party stack accuracy are measured and reported separately.
+> **Early Access (v2.0.0 candidate).** Hosted CI and new operator witnesses are pending.
 
-# SysSim 1.6.1 accuracy report
+# SysSim 2.0.0 accuracy report
+The v2.0 platform models are uncalibrated estimates. The bundled trace is a controlled local capture. Historical public verdicts below remain unchanged.
+
+
+## Issue 5 and the fail-closed model
+
+[Issue #5](https://github.com/salione898909/syssim/issues/5) crashed during the v1.6.1 Kutt outage. The runner received no successful HTTP responses. The supplied operator diagnosis points to ioredis offline queueing during Redis timeout and DNS errors. The crash left no completed score. The original evidence remains in third-party-bench/evidence-v161. Issue #3 was a separate Git lock failure before outage traffic.
+
+For v1.7.0 the Kutt candidate assumes mandatory Redis. Synthetic all-failure observations exercise censorship and the error gate. Even an exact error match cannot earn a latency pass at zero successes. The frozen protocol leaves the result INCONCLUSIVE unless another gate fails or the trial is invalid. Kutt and Go are staged only. The model change follows the prior observation and is not independent evidence of accuracy.
+
+The deterministic retry-storm test illustrates a tradeoff. A breaker cut doomed slot time from 531,726 to 138,190 microseconds and successful recovery p99 from 49,806 to 10,456 microseconds. It raised total errors from 76 to 92. These figures describe one synthetic schedule.
 
 ## Historical evidence through v1.3
 

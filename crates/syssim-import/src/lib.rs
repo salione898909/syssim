@@ -1,9 +1,11 @@
 pub mod envoy;
+pub mod plan;
 use serde::Deserialize;
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 #[derive(Default, Debug)]
 struct Unit {
+    cpu: u32,
     name: String,
     image: String,
     replicas: u64,
@@ -52,7 +54,16 @@ fn size(raw: &str, default: u64) -> u64 {
         .parse::<f64>()
         .map_or(default, |x| (x * scale as f64) as u64)
 }
-fn role(image: &str) -> String {
+fn cores(v: &Value) -> u32 {
+    let s = val(v);
+    let x = if let Some(m) = s.strip_suffix('m') {
+        m.parse::<f64>().unwrap_or_default() / 1000.
+    } else {
+        s.parse().unwrap_or_default()
+    };
+    x.ceil().clamp(0., 65535.) as u32
+}
+fn role(image: &str, ports: &Value) -> String {
     let i = image
         .rsplit('/')
         .next()
@@ -62,6 +73,8 @@ fn role(image: &str) -> String {
         ("envoy", "gateway"),
         ("nginx", "gateway"),
         ("traefik", "gateway"),
+        ("valkey", "redis"),
+        ("mysql", "postgres"),
         ("redis", "redis"),
         ("postgres", "postgres"),
         ("rabbitmq", "queue"),
@@ -69,6 +82,25 @@ fn role(image: &str) -> String {
     ] {
         if i.contains(k) {
             return kind.into();
+        }
+    }
+    for x in ports.as_array().into_iter().flatten() {
+        let s = val(x
+            .get("target")
+            .or_else(|| x.get("containerPort"))
+            .unwrap_or(x));
+        match s
+            .split('/')
+            .next()
+            .unwrap_or_default()
+            .rsplit(':')
+            .next()
+            .unwrap_or_default()
+        {
+            "6379" => return "redis".into(),
+            "5432" | "3306" => return "postgres".into(),
+            "5672" | "9092" => return "queue".into(),
+            _ => (),
         }
     }
     "service".into()
@@ -160,6 +192,54 @@ pub fn convert_with_envoy(
         }
         docs.push(v)
     }
+    if k8s {
+        let mut cpu = BTreeSet::new();
+        let mut auto = BTreeSet::new();
+        for doc in &docs {
+            let s = &doc["spec"];
+            let Some(name) = s["scaleTargetRef"]["name"]
+                .as_str()
+                .or_else(|| s["targetRef"]["name"].as_str())
+            else {
+                continue;
+            };
+            let key = (
+                doc["metadata"]["namespace"].as_str().unwrap_or("default"),
+                name,
+            );
+            if doc["kind"] == "HorizontalPodAutoscaler"
+                && (s["metrics"].as_array().is_none_or(|m| {
+                    m.iter().any(|x| {
+                        x["resource"]["name"] == "cpu" || x["containerResource"]["name"] == "cpu"
+                    })
+                }) || s["targetCPUUtilizationPercentage"].is_number())
+            {
+                cpu.insert(key);
+            }
+            if doc["kind"] == "VerticalPodAutoscaler"
+                && matches!(
+                    s["updatePolicy"]["updateMode"].as_str(),
+                    None | Some("Auto" | "Recreate" | "InPlaceOrRecreate" | "InPlace")
+                )
+                && s["resourcePolicy"]["containerPolicies"]
+                    .as_array()
+                    .is_none_or(|m| {
+                        m.is_empty()
+                            || m.iter().any(|c| {
+                                c["mode"] != "Off"
+                                    && c["controlledResources"]
+                                        .as_array()
+                                        .is_none_or(|r| r.iter().any(|x| x == "cpu"))
+                            })
+                    })
+            {
+                auto.insert(key);
+            }
+        }
+        if let Some((_, name)) = cpu.intersection(&auto).next() {
+            return Err(format!("P009 {name}: CPU HPA and automatic CPU VPA form a feedback loop. Use VPA Off or an external HPA metric."));
+        }
+    }
     for d in docs {
         if k8s {
             if !matches!(
@@ -188,6 +268,9 @@ pub fn convert_with_envoy(
                 flat(&c["args"]),
                 flat(&c["env"])
             );
+            for e in c["env"].as_array().into_iter().flatten() {
+                cmd += &format!(" {}={}", val(&e["name"]), val(&e["value"]));
+            }
             for from in c["envFrom"].as_array().into_iter().flatten() {
                 if let Some(conf) = configs.get(&val(&from["configMapRef"]["name"])) {
                     cmd.push(' ');
@@ -198,7 +281,8 @@ pub fn convert_with_envoy(
                 name.clone(),
                 Unit {
                     name,
-                    role: role(&image),
+                    cpu: cores(&c["resources"]["limits"]["cpu"]),
+                    role: role(&image, &c["ports"]),
                     image,
                     replicas: spec["replicas"].as_u64().unwrap_or(1),
                     mem: size(&val(&c["resources"]["limits"]["memory"]), 256 << 20),
@@ -237,7 +321,8 @@ pub fn convert_with_envoy(
                     name.clone(),
                     Unit {
                         name: name.clone(),
-                        role: role(&image),
+                        cpu: cores(&v["deploy"]["resources"]["limits"]["cpus"]),
+                        role: role(&image, &v["ports"]),
                         image,
                         replicas: v["deploy"]["replicas"]
                             .as_u64()
@@ -295,6 +380,13 @@ pub fn convert_with_envoy(
     }
     units.retain(|k, _| !aliases.contains_key(k));
     let mut text = String::new();
+
+    let env = |key: &str| {
+        units
+            .values()
+            .filter(|v| v.role == "service")
+            .find_map(|u| arg(&u.cmd, key))
+    };
     let mut ram = 8u64 << 30;
     let mut links = BTreeSet::new();
     for (name, u) in &units {
@@ -328,10 +420,16 @@ pub fn convert_with_envoy(
                 )
             }
             "postgres" => {
-                let pool = ["max_connections", "POOL_MAX=", "POSTGRES_MAX_CONNECTIONS="]
-                    .iter()
-                    .find_map(|k| arg(&u.cmd, k)?.parse::<u32>().ok())
-                    .unwrap_or(100);
+                let pool = [
+                    "DB_MAX_OPEN_CONNS=",
+                    "PGPOOL_MAX=",
+                    "POOL_MAX=",
+                    "max_connections",
+                    "POSTGRES_MAX_CONNECTIONS=",
+                ]
+                .iter()
+                .find_map(|k| arg(&u.cmd, k).or_else(|| env(k))?.parse::<u32>().ok())
+                .unwrap_or(100);
                 format!(
                     "primary_count: {replicas} replica_count: {} pool_max: {pool}",
                     counts.get(name).copied().unwrap_or(0)
@@ -340,7 +438,19 @@ pub fn convert_with_envoy(
             _ => String::new(),
         };
         if u.role == "redis" {
-            if let Some(raw) = arg(&u.cmd, "REDIS_CLIENT_TIMEOUT_MS=") {
+            if let Some(mode) =
+                arg(&u.cmd, "REDIS_OUTAGE_MODE=").or_else(|| env("REDIS_OUTAGE_MODE="))
+            {
+                if !matches!(mode, "fail_open" | "fail_closed") {
+                    return Err("invalid Redis outage mode".into());
+                }
+                properties += &format!(" outage_mode: {mode}");
+            }
+            if let Some(raw) = arg(&u.cmd, "REDIS_CLIENT_TIMEOUT_MS=")
+                .or_else(|| env("REDIS_TIMEOUT="))
+                .or_else(|| arg(&u.cmd, "REDIS_TIMEOUT="))
+            {
+                let raw = raw.strip_suffix("ms").unwrap_or(raw);
                 let ms = raw.parse::<u64>().map_err(|_| "invalid Redis timeout")?;
                 if ms > 0 {
                     properties += &format!(" offline_latency: {ms}ms");
@@ -366,10 +476,18 @@ pub fn convert_with_envoy(
                 }
             }
         }
-        text += &format!(
-            "  node {name} {} on imported_host {{ {properties} }}\n",
-            u.role
-        );
+        let host = if u.cpu > 0 {
+            let h = format!("limits_{name}");
+            text += &format!(
+                "  host {h} {{ cpu_cores: {} ram: {}B }}\n",
+                u.cpu,
+                u.mem.saturating_mul(replicas.max(1)).max(1)
+            );
+            h
+        } else {
+            "imported_host".into()
+        };
+        text += &format!("  node {name} {} on {host} {{ {properties} }}\n", u.role);
         for t in u
             .refs
             .split(|c: char| !c.is_alphanumeric() && !"_-".contains(c))
@@ -445,6 +563,11 @@ pub fn convert_with_envoy(
         deps.sort_by_key(|(_, b)| units[b].role != "redis");
         let mut cache = false;
         for (_, b) in deps {
+            if units[b].role == "redis"
+                && arg(&units[&n].cmd, "REDIS_ENABLED=").is_some_and(|v| matches!(v, "false" | "0"))
+            {
+                continue;
+            }
             let kind = &units[b].role;
             let prefix = match kind.as_str() {
                 "queue" => "async ",

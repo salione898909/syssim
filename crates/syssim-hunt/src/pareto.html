@@ -1,0 +1,19 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>SysSim · cost frontier</title>
+<style>body{max-width:900px;margin:5vh auto;background:#101926;color:#e8eef4;font:16px/1.5 system-ui;padding:1em}h1{letter-spacing:-1px}svg{width:100%;background:#152236;border-radius:14px}text{fill:#bed1e3;font:14px monospace}circle{cursor:pointer;stroke:#101926}circle:hover,circle:focus{stroke:white;stroke-width:3}label,#summary{color:#81e7ce}#tip{min-height:3em}table{width:100%;text-align:right;font-variant-numeric:tabular-nums}td,th{padding:6px;border-bottom:1px solid #345}</style>
+<h1>Cost and latency frontier</h1><p id="summary"></p><label><input type="checkbox" id="all"> Show dominated samples</label> · Green passes all scenarios. Coral fails.
+<svg viewBox="0 0 850 400" id="plot"></svg><p id="tip" aria-live="polite"></p>
+<table><thead><tr><th>Replicas<th>Pool<th>Cap<th>USD/month<th>Latency µs<th>Error bps<th>SLO<tbody id="rows"></table>
+<script>
+const d=DATA_HERE, f=d.frontier, a=d.candidates, vals=a.map(p=>p.monthly_usd), lo=Math.min(...vals), hi=Math.max(...vals), topY=Math.max(1,...a.map(p=>p.latency_us));
+const x=p=>105+695*(p.monthly_usd-lo)/(hi-lo||1), y=p=>327-p.latency_us/topY*285;
+const desc=p=>p?'$'+p.monthly_usd.toFixed(2)+'/mo · '+p.latency_us+' µs · replicas '+p.replicas+' · pool '+p.pool_max+' · cap '+p.max_inflight+' · '+p.verdict:'none';
+summary.textContent=d.confidence+' · '+d.evaluated+' sampled of '+d.search_space+' · '+d.objective;
+function draw(){
+plot.replaceChildren();function add(tag,attrs,content=''){const el=document.createElementNS(plot.namespaceURI,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);el.textContent=content;plot.append(el);return el}
+for(let i=0;i<=4;i++){let v=327-i*285/4;add('line',{x1:100,x2:805,y1:v,y2:v,stroke:'#32445e'});add('text',{x:91,y:v+5,'text-anchor':'end'},Math.round(topY*i/4));add('text',{x:105+i*695/4,y:353,'text-anchor':'middle'},(lo+i*(hi-lo)/4).toFixed(2))}
+add('text',{x:20,y:23},'Latency (µs)');add('text',{x:390,y:384},'Monthly USD');add('polyline',{points:f.map(p=>x(p)+','+y(p)).join(' '),fill:'none',stroke:'#8ca4cd'});
+for(let p of (document.getElementById('all').checked?a.concat(f):f)){let el=add('circle',{cx:x(p),cy:y(p),r:f.includes(p)?7:4,opacity:f.includes(p)?1:0.45,tabindex:0,fill:p.pass?'#64e4ba':'#ff9476','aria-label':desc(p)});el.onfocus=el.onmouseenter=el.onclick=()=>tip.textContent=desc(p)}
+}
+document.getElementById('all').onchange=draw;draw();tip.textContent='Cheapest passing · '+desc(d.cheapest_passing)+' | Lowest latency · '+desc(d.lowest_latency);
+for(const p of f){let tr=rows.insertRow();for(const v of [p.replicas,p.pool_max,p.max_inflight,p.monthly_usd.toFixed(2),p.latency_us,p.error_bps,p.verdict])tr.insertCell().textContent=v}
+</script>

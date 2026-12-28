@@ -480,6 +480,11 @@ predefined_metric_type = "ECSServiceAverageCPUUtilization"
                 eviction_lru,
                 ..
             } => {
+                let mode = if n.policy.outage_mode == syssim_ir::OutageMode::FailClosed {
+                    "fail_closed"
+                } else {
+                    "fail_open"
+                };
                 let gb = maxmemory_bytes.div_ceil(1 << 30).max(1);
                 let eviction = if eviction_lru {
                     "allkeys-lru"
@@ -487,7 +492,7 @@ predefined_metric_type = "ECSServiceAverageCPUUtilization"
                     "noeviction"
                 };
                 if g {
-                    resource("google_redis_instance","",format!("name = {name}\nregion = var.region\nmemory_size_gb = {gb}\nredis_configs = {{ maxmemory-policy = \"{eviction}\" }}"));
+                    resource("google_redis_instance","",format!("name = {name}\nregion = var.region\nmemory_size_gb = {gb}\nlabels = {{ syssim_outage_mode = \"{mode}\" }}\nredis_configs = {{ maxmemory-policy = \"{eviction}\" }}"));
                     output("endpoint", format!("google_redis_instance.{id}.host"))
                 } else {
                     let tier = match gb {
@@ -502,7 +507,7 @@ predefined_metric_type = "ECSServiceAverageCPUUtilization"
                         _ => return Err("Redis needs sharding".into()),
                     };
                     resource("aws_elasticache_parameter_group","",format!("name = {name}\nfamily = \"redis7\"\nparameter {{\nname = \"maxmemory-policy\"\nvalue = \"{eviction}\"\n}}"));
-                    resource("aws_elasticache_replication_group","",format!("replication_group_id = {name}\ndescription = {name}\nengine = \"redis\"\nengine_version = \"7.1\"\nnode_type = \"cache.{tier}\"\nnum_cache_clusters = 1\nparameter_group_name = aws_elasticache_parameter_group.{id}.name"));
+                    resource("aws_elasticache_replication_group","",format!("replication_group_id = {name}\ntags = {{ syssim_outage_mode = \"{mode}\" }}\ndescription = {name}\nengine = \"redis\"\nengine_version = \"7.1\"\nnode_type = \"cache.{tier}\"\nnum_cache_clusters = 1\nparameter_group_name = aws_elasticache_parameter_group.{id}.name"));
                     output(
                         "endpoint",
                         format!("aws_elasticache_replication_group.{id}.primary_endpoint_address"),

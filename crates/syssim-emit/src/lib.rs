@@ -1,3 +1,5 @@
+pub mod evidence;
+pub mod slo;
 pub mod terraform;
 use serde_json::{json, Value};
 use syssim_ir::{NodeKindIr::*, *};
@@ -168,6 +170,9 @@ pub fn render(ir: &SysSimIr, target: &str) -> Result<(&'static str, String), Str
                 } => {
                     if offline_latency_us > 0 {
                         env = json!({"REDIS_CLIENT_TIMEOUT_MS":offline_latency_us.div_ceil(1000).to_string()});
+                    }
+                    if n.policy.outage_mode == syssim_ir::OutageMode::FailClosed {
+                        env["REDIS_OUTAGE_MODE"] = json!("fail_closed");
                     }
                     args = vec![
                         "redis-server".into(),

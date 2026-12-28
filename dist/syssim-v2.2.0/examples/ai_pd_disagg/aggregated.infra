@@ -1,0 +1,12 @@
+cluster tokens {
+ node llm : GpuInferenceCluster {
+   gpu: nvidia_h100_sxm
+   pd_mode: aggregated gpu_count: 6
+   prefix_cache_hit_rate: 60%
+   model_weights: 140GB kv_bytes_per_token: 320KB
+   batching: continuous max_batch_tokens: 16384 max_batch_seqs: 64
+   prefill_tok_per_sec: 12000 decode_hbm_efficiency: 0.75 timeout: 60s
+ }
+ route /interactive: llm
+ route /context: llm
+}
