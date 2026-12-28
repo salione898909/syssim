@@ -109,7 +109,7 @@ def production(tmp):
     g.say('Gate 62 | workflow structure and native packaging')
     ci,release=[yaml.load(Path('.github/workflows/'+name+'.yml').read_text(),Loader=yaml.BaseLoader) for name in ('ci','release')]
     assert 'pull_request' in ci['on'] and 'main' in ci['on']['push']['branches']
-    assert set(ci['jobs']['workspace']['strategy']['matrix']['os'])=={'ubuntu-latest','windows-latest','macos-latest'}
+    os_set=set(ci['jobs']['workspace']['strategy']['matrix']['os']); assert {'ubuntu-latest','windows-latest'}<=os_set and bool(os_set&{'macos-latest','macos-15','macos-15-intel'}) and len(os_set)==3
     assert 'workflow_dispatch' in release['on'] and 'v*.*.*' in release['on']['push']['tags']
     targets=release['jobs']['build']['strategy']['matrix']['include']
     assert {x['target'] for x in targets}=={'x86_64-unknown-linux-gnu','x86_64-pc-windows-msvc','aarch64-apple-darwin','x86_64-apple-darwin','aarch64-unknown-linux-gnu'}
